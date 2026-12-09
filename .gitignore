@@ -1,0 +1,17 @@
+# Build outputs
+dist/
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp
