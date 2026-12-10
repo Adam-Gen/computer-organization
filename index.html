@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>计算机组成原理 · Apple 风格交互式复习平台</title>
+  <title>计算机组成原理 · 离线复习与刷题</title>
   <meta name="description" content="离线计算机组成原理课程精学与刷题平台：涵盖 10 章 4 大模块、76 核心考点、157 道精选题库、259 张课件原图与交互式硬件原理可视化实验。" />
   <meta name="author" content="Adam Gentle" />
   <meta name="theme-color" content="#fbfbfd" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="计算机组成原理 · Apple 风格交互式复习平台" />
+  <meta property="og:title" content="计算机组成原理 · 离线复习与刷题" />
   <meta property="og:description" content="10 章 76 个核心考点、157 道精解例题与真题、259 张课件原图及交互式 Cache / IEEE 754 实验，支持完全离线运行。" />
   <meta property="og:url" content="https://adam-gen.github.io/computer-organization/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -37,10 +37,10 @@
       <nav class="seg-nav" id="mainNav" aria-label="主导航">
         <span class="seg-nav__pill" id="navPill" aria-hidden="true"></span>
         <button class="seg-nav__item is-active" data-view="home" aria-current="page" type="button">概览</button>
-        <button class="seg-nav__item" data-view="knowledge" type="button">章节精学</button>
-        <button class="seg-nav__item" data-view="practice" type="button">精题演练</button>
-        <button class="seg-nav__item" data-view="lab" type="button">交互实验</button>
-        <button class="seg-nav__item" data-view="notebook" type="button">复习记录</button>
+        <button class="seg-nav__item" data-view="knowledge" type="button">章节</button>
+        <button class="seg-nav__item" data-view="practice" type="button">刷题</button>
+        <button class="seg-nav__item" data-view="lab" type="button">实验</button>
+        <button class="seg-nav__item" data-view="notebook" type="button">记录</button>
       </nav>
 
       <div class="nav-actions">
@@ -50,7 +50,7 @@
             <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/>
           </svg>
           <span class="spotlight-trigger__label">搜索</span>
-          <kbd class="kbd">⌘K</kbd>
+          <kbd class="kbd" id="searchShortcut">Ctrl+K</kbd>
         </button>
 
         <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="切换浅色或深色外观" title="切换浅色 / 深色模式">
@@ -70,17 +70,17 @@
   </header>
 
   <!-- Main Stage -->
-  <main id="appRoot" class="app-stage" role="main" aria-live="polite"></main>
+  <main id="appRoot" class="app-stage" tabindex="-1"></main>
 
   <!-- Apple Spotlight Search Modal -->
-  <div class="overlay-backdrop" id="searchModal" hidden>
-    <div class="spotlight-dialog" role="dialog" aria-modal="true" aria-label="全局搜索考点与题目">
+  <dialog class="overlay-backdrop" id="searchModal" aria-label="全局搜索考点与题目">
+    <div class="spotlight-dialog">
       <div class="spotlight-dialog__input-row">
         <svg class="spotlight-dialog__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7.5"/>
           <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/>
         </svg>
-        <input id="globalSearchInput" type="search" placeholder="搜索知识点、公式、例题，如 Cache、Booth、汉明码、DMA、微程序..." autocomplete="off" aria-label="输入关键词搜索" />
+        <input id="globalSearchInput" type="search" autofocus placeholder="搜索知识点、公式、例题，如 Cache、Booth、汉明码、DMA、微程序..." autocomplete="off" aria-label="输入关键词搜索" />
         <button class="icon-btn icon-btn--sm" id="closeSearchBtn" type="button" aria-label="关闭搜索">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -93,17 +93,17 @@
         <span><kbd class="kbd">ESC</kbd> 关闭</span>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- iOS-Style Slide-Over Sheet: Linked Knowledge Point Quick Read -->
-  <div class="sheet-backdrop" id="kpDrawer" hidden>
-    <aside class="sheet-panel" role="dialog" aria-modal="true" aria-label="关联考点速查">
+  <dialog class="sheet-backdrop" id="kpDrawer" aria-label="关联考点速查">
+    <aside class="sheet-panel">
       <div class="sheet-panel__header">
         <div>
           <div class="sheet-panel__eyebrow" id="kpDrawerEyebrow">关联考点</div>
           <h3 class="sheet-panel__title" id="kpDrawerTitle"></h3>
         </div>
-        <button class="icon-btn icon-btn--sm" id="closeKpDrawerBtn" type="button" aria-label="关闭抽屉">
+        <button class="icon-btn icon-btn--sm" id="closeKpDrawerBtn" autofocus type="button" aria-label="关闭抽屉">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -111,17 +111,17 @@
       </div>
       <div class="sheet-panel__body" id="kpDrawerBody"></div>
     </aside>
-  </div>
+  </dialog>
 
   <!-- iOS-Style Slide-Over Sheet: Question Navigator -->
-  <div class="sheet-backdrop" id="sheetDrawer" hidden>
-    <aside class="sheet-panel sheet-panel--narrow" role="dialog" aria-modal="true" aria-label="题号总览">
+  <dialog class="sheet-backdrop" id="sheetDrawer" aria-label="题号总览">
+    <aside class="sheet-panel sheet-panel--narrow">
       <div class="sheet-panel__header">
         <div>
           <div class="sheet-panel__eyebrow">题号导航</div>
           <h3 class="sheet-panel__title" id="sheetDrawerTitle"></h3>
         </div>
-        <button class="icon-btn icon-btn--sm" id="closeSheetDrawerBtn" type="button" aria-label="关闭题号导航">
+        <button class="icon-btn icon-btn--sm" id="closeSheetDrawerBtn" autofocus type="button" aria-label="关闭题号导航">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -129,10 +129,10 @@
       </div>
       <div class="sheet-panel__body" id="sheetDrawerBody"></div>
     </aside>
-  </div>
+  </dialog>
 
   <!-- High-DPI Slide & Diagram Lightbox -->
-  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="课件原图预览" hidden>
+  <dialog class="lightbox-backdrop" id="lightboxModal" aria-label="课件原图预览">
     <div class="lightbox__bar">
       <div class="lightbox__caption" id="lightboxCaption"></div>
       <div class="lightbox__controls">
@@ -144,14 +144,14 @@
         <output class="lightbox__zoom" id="lightboxZoom">100%</output>
         <button class="lightbox__btn" id="zoomInBtn" type="button" aria-label="放大">+</button>
         <button class="lightbox__btn lightbox__btn--text" id="resetZoomBtn" type="button">重置</button>
-        <button class="lightbox__btn lightbox__btn--close" id="closeLightboxBtn" type="button" aria-label="关闭预览">✕</button>
+        <button class="lightbox__btn lightbox__btn--close" id="closeLightboxBtn" autofocus type="button" aria-label="关闭预览">✕</button>
       </div>
     </div>
     <div class="lightbox__stage" id="lightboxStage">
       <img id="lightboxImg" alt="课件原图" draggable="false" />
     </div>
     <div class="lightbox__hint">滚轮缩放 · 拖动查看细节 · 左右方向键切换 · 双击重置</div>
-  </div>
+  </dialog>
 
   <!-- Toast Feedback -->
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>

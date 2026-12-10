@@ -55,7 +55,7 @@
       answers: {},      // { [qid]: { choice?, grade: 'ok'|'warn'|'bad', ts } }
       bookmarks: {},
       scratchpads: {},
-      lastChapterId: CHAPTERS[0] ? CHAPTERS[0].id : 'ch01'
+      lastChapterId: null
     };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -89,6 +89,7 @@
     practiceIndex: 0,
     practiceDir: '', // 'next' | 'prev' | ''
     revealedMap: {},
+    retainedQuestion: null,
     notebookTab: 'progress', // 'progress' | 'mistakes' | 'bookmarks'
     lightbox: { list: [], idx: 0, scale: 1, tx: 0, ty: 0 }
   };
@@ -155,28 +156,42 @@
     }, 2000);
   }
 
+  function isMistake(record) {
+    return record?.grade === 'bad' && !record.dismissed;
+  }
+
   function computeMetrics() {
     const totalKps = KP_BY_ID.size;
     let masteredCount = 0;
     KP_BY_ID.forEach((_, id) => { if (store.masteredKps[id]) masteredCount++; });
 
     let answered = 0;
-    let correct = 0;
+    let objectiveAnswered = 0;
+    let objectiveCorrect = 0;
+    let subjectiveAssessed = 0;
+    let subjectiveMastered = 0;
     let wrong = 0;
     let bookmarked = 0;
     QUESTIONS.forEach((q) => {
       const a = store.answers[q.id];
       if (a) {
         answered++;
-        if (a.grade === 'ok') correct++;
-        if (a.grade === 'bad') wrong++;
+        if (isObjective(q)) {
+          objectiveAnswered++;
+          if (a.choice === q.answer) objectiveCorrect++;
+        } else {
+          subjectiveAssessed++;
+          if (a.grade === 'ok') subjectiveMastered++;
+        }
+        if (isMistake(a)) wrong++;
       }
       if (store.bookmarks[q.id]) bookmarked++;
     });
 
     const masteryPct = totalKps ? Math.round((masteredCount / totalKps) * 100) : 0;
-    const accuracyPct = answered ? Math.round((correct / answered) * 100) : 0;
-    return { totalKps, masteredCount, masteryPct, totalQs: QUESTIONS.length, answered, correct, wrong, bookmarked, accuracyPct };
+    const accuracy = objectiveAnswered ? `${Math.round(100 * objectiveCorrect / objectiveAnswered)}%（${objectiveCorrect}/${objectiveAnswered}）` : '待作答';
+    const selfAssessment = subjectiveAssessed ? `${subjectiveMastered}/${subjectiveAssessed} 题自评掌握` : '待自评';
+    return { totalKps, masteredCount, masteryPct, totalQs: QUESTIONS.length, answered, wrong, bookmarked, accuracy, selfAssessment };
   }
 
   // Theme Control
@@ -239,6 +254,7 @@
 
   function navigate(view, opts = {}) {
     const viewChanged = ui.view !== view;
+    if (viewChanged && ui.view === 'lab') returnFromLab = null;
     ui.view = view;
     if (opts.chapterId && CHAPTER_BY_ID.has(opts.chapterId)) {
       ui.chapterId = opts.chapterId;
@@ -254,8 +270,10 @@
     updateNavPill();
 
     runWithTransition(() => {
-      renderCurrentView();
+      if (view === 'practice') renderPracticeView(opts.retainQuestion);
+      else renderCurrentView();
       if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+      if (opts.afterRender) requestAnimationFrame(opts.afterRender);
       if (opts.scrollToId) {
         requestAnimationFrame(() => {
           const target = document.getElementById(opts.scrollToId);
@@ -270,8 +288,9 @@
     if (opts.chapterId !== undefined) ui.practiceChapter = opts.chapterId;
     if (opts.setId !== undefined) ui.practiceSet = opts.setId;
     if (opts.kpId !== undefined) ui.practiceKpId = opts.kpId;
-    if (opts.type !== undefined) ui.practiceType = opts.type;
-    if (opts.status !== undefined) ui.practiceStatus = opts.status;
+    ui.practiceType = opts.type ?? '全部';
+    ui.practiceStatus = opts.status ?? 'all';
+    ui.practiceDiff = opts.diff ?? 'all';
     ui.practiceIndex = 0;
     ui.practiceDir = '';
     if (opts.questionId) {
@@ -364,35 +383,14 @@
       <section class="hero-showcase" id="heroShowcase">
         <div class="hero-showcase__aura" id="heroAura" aria-hidden="true"></div>
         <div class="container hero-showcase__inner">
-          <div class="hero-badge">
-            <span class="hero-badge__dot"></span>
-            <span>22 份完整授课课件精炼 · 纯静态离线运行</span>
-          </div>
-          <h1 class="hero-title">计算机组成原理<br/><span class="hero-title__grad">精学、精练与考前冲刺</span></h1>
-          <p class="hero-lead">覆盖全书 10 章 4 大知识模块，融合 76 项核心考点、157 道精解例题与真题、259 张高清课件原图及交互式硬件原理沙盒。</p>
+          <h1 class="hero-title">计算机组成原理<br/><span class="hero-title__grad">复习与刷题</span></h1>
+          <p class="hero-lead">按章节复习考点，做题后对照解析，再用课件原图和实验弄懂难点。</p>
           <div class="hero-cta">
-            <button type="button" class="btn btn--primary" id="heroStartStudyBtn">继续精学 ${MD.escapeHtml((CHAPTER_BY_ID.get(ui.chapterId) || CHAPTERS[0]).title)}</button>
-            <button type="button" class="btn btn--surface" id="heroSprintBtn">进入典型例题专练</button>
-            <button type="button" class="btn btn--tinted" id="heroLabBtn">打开交互实验室</button>
+            <button type="button" class="btn btn--primary" id="heroStartStudyBtn">${store.lastChapterId ? `继续第 ${(CHAPTER_BY_ID.get(ui.chapterId) || CHAPTERS[0]).number} 章` : '开始复习'}</button>
+            <button type="button" class="btn btn--surface" id="heroSprintBtn">${m.wrong ? `复习 ${m.wrong} 道错题` : '练典型例题'}</button>
+            <button type="button" class="btn btn--tinted" id="heroExamBtn">查看考前重点</button>
           </div>
-          <div class="hero-metrics">
-            <div class="metric-tile">
-              <div class="metric-tile__num">${DATA.stats.totalChapters} 章</div>
-              <div class="metric-tile__label">四大模块系统归类</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-tile__num">${DATA.stats.totalKeyPoints}</div>
-              <div class="metric-tile__label">精炼核心知识点</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-tile__num">${DATA.stats.totalQuestions}</div>
-              <div class="metric-tile__label">真题例题与自测</div>
-            </div>
-            <div class="metric-tile">
-              <div class="metric-tile__num">${DATA.stats.totalImages}</div>
-              <div class="metric-tile__label">高清课件原图直连</div>
-            </div>
-          </div>
+          <p class="hero-resources">${DATA.stats.totalChapters} 章 · ${DATA.stats.totalKeyPoints} 个考点 · ${DATA.stats.totalQuestions} 道题 · ${DATA.stats.totalImages} 张课件原图 · 支持离线</p>
         </div>
       </section>
 
@@ -401,7 +399,6 @@
         <section class="section">
           <div class="bento-grid">
             <div class="apple-card bento-card" data-reveal>
-              <div class="section-eyebrow">My Mastery</div>
               <h2 class="section-title" style="font-size:22px;margin-bottom:18px;">复习进度总览</h2>
               <div class="ring-panel">
                 <div class="activity-ring">
@@ -424,7 +421,8 @@
                 <div class="ring-stats">
                   <div class="ring-stat-row"><span>已掌握考点</span><strong>${m.masteredCount} / ${m.totalKps}</strong></div>
                   <div class="ring-stat-row"><span>已演练题目</span><strong>${m.answered} / ${m.totalQs}</strong></div>
-                  <div class="ring-stat-row"><span>答题正确率</span><strong style="color:var(--green);">${m.answered ? m.accuracyPct + '%' : '待开始'}</strong></div>
+                  <div class="ring-stat-row"><span>客观题正确率</span><strong>${m.accuracy}</strong></div>
+                  <div class="ring-stat-row"><span>主观题自评</span><strong>${m.selfAssessment}</strong></div>
                   <div class="ring-stat-row"><span>待攻克错题</span><strong style="color:${m.wrong ? 'var(--red)' : 'var(--ink-muted)'};">${m.wrong} 题</strong></div>
                 </div>
               </div>
@@ -434,10 +432,10 @@
               </div>
             </div>
 
-            <div class="apple-card bento-card" data-reveal>
+            <div class="apple-card bento-card" id="examBlueprint" tabindex="-1" data-reveal>
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
                 <div>
-                  <div class="section-eyebrow">Exam Blueprint · 源自《复习课》</div>
+                  <div class="section-eyebrow">源自《复习课》</div>
                   <h2 class="section-title" style="font-size:22px;">期末题型结构与分值分布</h2>
                 </div>
                 <button type="button" class="btn btn--ghost btn--sm" id="toggleHighFreqBtn">
@@ -501,8 +499,14 @@
     }
 
     document.getElementById('heroStartStudyBtn').addEventListener('click', () => navigate('knowledge', { chapterId: ui.chapterId }));
-    document.getElementById('heroSprintBtn').addEventListener('click', () => openPractice({ mode: 'set', setId: 'classic-examples' }));
-    document.getElementById('heroLabBtn').addEventListener('click', () => navigate('lab'));
+    document.getElementById('heroSprintBtn').addEventListener('click', () => openPractice(m.wrong
+      ? { chapterId: 'all', status: 'wrong' }
+      : { mode: 'set', setId: 'classic-examples' }));
+    document.getElementById('heroExamBtn').addEventListener('click', () => {
+      const exam = document.getElementById('examBlueprint');
+      exam.focus({ preventScroll: true });
+      exam.scrollIntoView();
+    });
     document.getElementById('homeGoNotebookBtn').addEventListener('click', () => navigate('notebook'));
     const wrongBtn = document.getElementById('homeDrillWrongBtn');
     if (wrongBtn) wrongBtn.addEventListener('click', () => openPractice({ mode: 'chapter', chapterId: 'all', status: 'wrong' }));
@@ -536,6 +540,10 @@
   // VIEW 2: KNOWLEDGE STUDIO (4 Modules -> 10 Chapters -> 76 Key Points)
   // ========================================================================
   function renderKpInnerHtml(kp, inDrawer = false) {
+    const labLink = {
+      'ch04-kp09': ['cacheLab', '打开 Cache 地址映射实验'],
+      'ch06-kp03': ['ieeeLab', '打开 IEEE 754 编码实验']
+    }[kp.id];
     const formulasHtml = (kp.formulas && kp.formulas.length) ? `
       <div class="callout-box callout-box--formula">
         <div class="callout-box__title">核心公式与定量关系</div>
@@ -597,6 +605,7 @@
 
     return `
       <div class="kp-card__body">${MD.renderMarkdown(kp.contentMarkdown)}</div>
+      ${labLink ? `<button type="button" class="btn btn--tinted btn--sm" data-open-lab="${labLink[0]}">${labLink[1]}</button>` : ''}
       <div class="kp-blocks">
         ${formulasHtml}
         ${stepsHtml}
@@ -782,6 +791,7 @@
       btn.addEventListener('click', () => openPractice({ mode: 'kp', kpId: btn.getAttribute('data-practice-kp'), type: '全部', status: 'all' }));
     });
 
+    bindLabLinks(appRoot);
     bindDiagramClicks(appRoot, (group) => {
       const kp = KP_BY_ID.get(group);
       return kp ? (kp.images || []).map((im) => ({ src: imgSrc(im), caption: `${kp.title} · ${imgLabel(im)}` })) : [];
@@ -808,14 +818,17 @@
       if (ui.practiceType !== '全部' && q.type !== ui.practiceType) return false;
       if (ui.practiceDiff !== 'all' && String(q.difficulty) !== String(ui.practiceDiff)) return false;
       if (ui.practiceStatus === 'unanswered' && store.answers[q.id]) return false;
-      if (ui.practiceStatus === 'wrong' && (!store.answers[q.id] || store.answers[q.id].grade !== 'bad')) return false;
+      if (ui.practiceStatus === 'wrong' && !isMistake(store.answers[q.id])) return false;
       if (ui.practiceStatus === 'bookmarked' && !store.bookmarks[q.id]) return false;
       return true;
     });
   }
 
-  function renderPracticeView() {
+  function renderPracticeView(retain = null) {
     const list = getFilteredQuestions();
+    const matchingCount = list.length;
+    ui.retainedQuestion = retain && !list.includes(retain) ? retain : null;
+    if (ui.retainedQuestion) list.splice(ui.practiceIndex, 0, retain);
     if (ui.practiceIndex >= list.length) ui.practiceIndex = Math.max(0, list.length - 1);
     const q = list[ui.practiceIndex] || null;
 
@@ -859,14 +872,14 @@
     } else {
       const rec = store.answers[q.id] || null;
       const isBookmarked = !!store.bookmarks[q.id];
-      const revealed = isObjective(q) ? !!rec : (!!ui.revealedMap[q.id] || !!rec);
+      const revealed = isObjective(q) ? !!rec : (ui.revealedMap[q.id] ?? !!rec);
       const diffText = q.difficulty === 3 ? '拔高大题' : (q.difficulty === 2 ? '中等' : '基础');
       const animClass = ui.practiceDir === 'next' ? 'runner-anim--next' : (ui.practiceDir === 'prev' ? 'runner-anim--prev' : 'view-enter');
 
       let bodyControlHtml = '';
       if (isObjective(q)) {
         bodyControlHtml = `
-          <div class="option-list" role="radiogroup" aria-label="题目选项">
+          <div class="option-list" role="group" aria-label="题目选项">
             ${(q.options || []).map((opt, idx) => {
               const key = q.type === '判断题' ? opt : (opt.match(/^([A-Z])\s*[.、．]/) ? opt.match(/^([A-Z])/)[1] : String.fromCharCode(65 + idx));
               const cleanText = q.type === '判断题' ? opt : opt.replace(/^[A-Z]\s*[.、．]\s*/, '');
@@ -876,7 +889,7 @@
                 else if (rec.choice === key) cls = 'is-wrong';
               }
               return `
-                <button type="button" class="option-btn ${cls}" data-choose-opt="${MD.escapeHtml(key)}">
+                <button type="button" class="option-btn ${cls}" aria-pressed="${rec?.choice === key}" data-choose-opt="${MD.escapeHtml(key)}">
                   <span class="option-btn__key">${MD.escapeHtml(q.type === '判断题' ? (idx === 0 ? '✓' : '✕') : key)}</span>
                   <span>${MD.renderInline(cleanText)}</span>
                 </button>
@@ -888,9 +901,9 @@
         const savedDraft = store.scratchpads[q.id] || '';
         bodyControlHtml = `
           <div class="subjective-pad">
-            <textarea class="scratchpad-input" id="subjectiveScratch" placeholder="在此写下你的推导思路、公式或要点（自动保存草稿）...">${MD.escapeHtml(savedDraft)}</textarea>
+            <textarea class="scratchpad-input" id="subjectiveScratch" aria-label="答题草稿" placeholder="在此写下你的推导思路、公式或要点（自动保存草稿）...">${MD.escapeHtml(savedDraft)}</textarea>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-              <button type="button" class="btn btn--primary btn--sm" id="toggleRevealBtn">${revealed ? '收起参考答案与精解' : '查看参考答案与分步精解'}</button>
+              <button type="button" class="btn btn--primary btn--sm" id="toggleRevealBtn" aria-expanded="${revealed}">${revealed ? '收起参考答案与精解' : '查看参考答案与分步精解'}</button>
               ${revealed ? `
                 <div class="self-grade-row">
                   <span style="font-size:12.5px;color:var(--ink-muted);">自评掌握：</span>
@@ -922,6 +935,7 @@
 
       const analysisHtml = revealed ? `
         <div class="analysis-panel">
+          ${isObjective(q) ? `<div class="analysis-panel__label" role="status">${rec.choice === q.answer ? '回答正确' : '回答有误'} · 你的答案：${MD.escapeHtml(rec.choice ?? '')}</div>` : ''}
           <div class="analysis-panel__label">标准答案</div>
           <div class="analysis-panel__answer">${MD.renderMarkdown(q.answer)}</div>
           <div class="analysis-panel__label">分步精解</div>
@@ -932,7 +946,7 @@
 
       runnerHtml = `
         <div class="runner-wrap">
-          <article class="apple-card question-card ${animClass}" id="activeQuestionCard">
+          <article class="apple-card question-card ${animClass}" id="activeQuestionCard" tabindex="-1">
             <div class="question-card__top">
               <div class="question-card__badges">
                 <span class="question-card__counter">${ui.practiceIndex + 1} / ${list.length}</span>
@@ -962,7 +976,7 @@
           <div class="runner-nav">
             <button type="button" class="btn btn--surface" id="prevQBtn" ${ui.practiceIndex <= 0 ? 'disabled' : ''}>← 上一题</button>
             <span style="font-size:12.5px;color:var(--ink-muted);">快捷键：← / → 切题 · 1-4 选答案 · Enter 展开解析</span>
-            <button type="button" class="btn btn--primary" id="nextQBtn" ${ui.practiceIndex >= list.length - 1 ? 'disabled' : ''}>下一题 →</button>
+            <button type="button" class="btn btn--primary" id="nextQBtn" ${ui.practiceIndex >= list.length - 1 && !(ui.retainedQuestion && !matchingCount) ? 'disabled' : ''}>${ui.retainedQuestion && !matchingCount ? '结束本轮' : '下一题 →'}</button>
           </div>
         </div>
       `;
@@ -997,7 +1011,7 @@
             <div class="chip-bar">
               ${Q_TYPES.map((t) => `<button type="button" class="chip ${ui.practiceType === t ? 'is-active' : ''}" data-prac-type="${t}">${t}</button>`).join('')}
             </div>
-            <span style="font-size:13px;color:var(--ink-muted);">共匹配 <strong>${list.length}</strong> 题${ui.practiceMode === 'set' && activeSet ? ' · ' + MD.escapeHtml(activeSet.source) : ''}</span>
+            <span style="font-size:13px;color:var(--ink-muted);">共匹配 <strong>${matchingCount}</strong> 题${ui.retainedQuestion ? ' · 已保留当前题供回顾' : ''}${ui.practiceMode === 'set' && activeSet ? ' · ' + MD.escapeHtml(activeSet.source) : ''}</span>
           </div>
         </div>
 
@@ -1046,8 +1060,7 @@
           const ok = choice === q.answer;
           store.answers[q.id] = { choice, grade: ok ? 'ok' : 'bad', ts: Date.now() };
           saveState();
-          ui.practiceDir = '';
-          renderPracticeView();
+          renderAfterAnswer(q, `[data-choose-opt="${CSS.escape(choice)}"]`);
         });
       });
 
@@ -1062,9 +1075,8 @@
       const revBtn = document.getElementById('toggleRevealBtn');
       if (revBtn) {
         revBtn.addEventListener('click', () => {
-          ui.revealedMap[q.id] = !ui.revealedMap[q.id];
-          ui.practiceDir = '';
-          renderPracticeView();
+          ui.revealedMap[q.id] = revBtn.getAttribute('aria-expanded') !== 'true';
+          renderAfterAnswer(q, '#toggleRevealBtn');
         });
       }
 
@@ -1075,8 +1087,7 @@
           ui.revealedMap[q.id] = true;
           saveState();
           showToast(grade === 'ok' ? '已记录为完全掌握' : (grade === 'bad' ? '已加入错题本' : '已标记为模糊需复习'));
-          ui.practiceDir = '';
-          renderPracticeView();
+          renderAfterAnswer(q, `[data-self-grade="${grade}"]`);
         });
       });
 
@@ -1084,13 +1095,12 @@
         if (store.bookmarks[q.id]) { delete store.bookmarks[q.id]; showToast('已取消收藏'); }
         else { store.bookmarks[q.id] = true; showToast('已加入收藏夹'); }
         saveState();
-        ui.practiceDir = '';
-        renderPracticeView();
+        renderAfterAnswer(q, '#toggleBookmarkBtn');
       });
 
       document.getElementById('openSheetBtn').addEventListener('click', () => openSheetDrawer(list));
-      document.getElementById('prevQBtn').addEventListener('click', () => stepQuestion(-1, list.length));
-      document.getElementById('nextQBtn').addEventListener('click', () => stepQuestion(1, list.length));
+      document.getElementById('prevQBtn').addEventListener('click', () => stepQuestion(-1, list));
+      document.getElementById('nextQBtn').addEventListener('click', () => stepQuestion(1, list));
 
       appRoot.querySelectorAll('[data-open-kp-drawer]').forEach((btn) => {
         btn.addEventListener('click', () => openKpDrawer(btn.getAttribute('data-open-kp-drawer')));
@@ -1103,20 +1113,70 @@
     }
   }
 
-  function stepQuestion(delta, total) {
-    const next = ui.practiceIndex + delta;
-    if (next < 0 || next >= total) return;
-    ui.practiceIndex = next;
+  function renderAfterAnswer(question, control) {
+    ui.practiceDir = '';
+    renderPracticeView(question);
+    appRoot.querySelector(control)?.focus({ preventScroll: true });
+  }
+
+  function jumpQuestion(question) {
+    ui.practiceIndex = Math.max(0, getFilteredQuestions().indexOf(question));
+    renderPracticeView(question);
+    (document.getElementById('activeQuestionCard') || appRoot).focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function stepQuestion(delta, list) {
+    const next = list[ui.practiceIndex + delta];
+    if (!next && !(delta > 0 && ui.retainedQuestion && list.length === 1)) return;
     ui.practiceDir = delta > 0 ? 'next' : 'prev';
-    renderPracticeView();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    jumpQuestion(next);
   }
 
   // ========================================================================
   // VIEW 4: INTERACTIVE VISUAL LAB
   // ========================================================================
+  let returnFromLab = null;
+
+  function bindLabLinks(container, kpId) {
+    container.querySelectorAll('[data-open-lab]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const view = ui.view;
+        const scrollY = window.scrollY;
+        const retainQuestion = ui.retainedQuestion;
+        const labId = button.dataset.openLab;
+        const returnFocus = `[data-open-lab="${labId}"]`;
+        const opener = document.activeElement;
+        if (kpId) closeKpDrawer();
+        returnFromLab = () => navigate(view, { retainQuestion, afterRender: () => {
+          window.scrollTo(0, scrollY);
+          if (kpId) {
+            appRoot.querySelector(`[data-open-kp-drawer="${CSS.escape(kpId)}"]`)?.focus({ preventScroll: true });
+            openKpDrawer(kpId);
+          }
+          (opener.isConnected ? opener : container.querySelector(returnFocus))?.focus({ preventScroll: true });
+        } });
+        navigate('lab', { afterRender: () => {
+          const experiment = document.getElementById(labId);
+          experiment.querySelector('.section-head').append(document.getElementById('returnFromLabBtn'));
+          experiment.focus({ preventScroll: true });
+          experiment.scrollIntoView();
+        } });
+      });
+    });
+  }
+
   function renderLab() {
     appRoot.innerHTML = LAB.renderLabView();
+    if (returnFromLab) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn--surface btn--sm';
+      button.id = 'returnFromLabBtn';
+      button.textContent = '← 返回刚才的复习';
+      button.addEventListener('click', returnFromLab);
+      appRoot.querySelector('.section-head').append(button);
+    }
     LAB.mount(appRoot);
     observeReveals();
   }
@@ -1126,7 +1186,7 @@
   // ========================================================================
   function renderNotebookView() {
     const m = computeMetrics();
-    const mistakes = QUESTIONS.filter((q) => store.answers[q.id] && store.answers[q.id].grade === 'bad');
+    const mistakes = QUESTIONS.filter((q) => isMistake(store.answers[q.id]));
     const bookmarks = QUESTIONS.filter((q) => store.bookmarks[q.id]);
 
     let bodyHtml = '';
@@ -1136,7 +1196,7 @@
           <div class="section-head" style="margin-bottom:16px;">
             <div>
               <h2 class="section-title" style="font-size:21px;">分章掌握度与刷题统计</h2>
-              <p class="section-sub">共 ${m.totalKps} 个考点（已掌握 ${m.masteredCount}），共 ${m.totalQs} 道题（已做 ${m.answered}，正确率 ${m.answered ? m.accuracyPct + '%' : '0%'}）。</p>
+              <p class="section-sub">已掌握 ${m.masteredCount}/${m.totalKps} 个考点 · 已做 ${m.answered}/${m.totalQs} 题<br>客观题正确率：${m.accuracy} · 主观题自评：${m.selfAssessment}</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn--surface btn--sm" id="exportProgressBtn">导出进度 JSON</button>
@@ -1266,7 +1326,7 @@
     appRoot.querySelectorAll('[data-nb-clear-wrong]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-nb-clear-wrong');
-        if (store.answers[id]) store.answers[id].grade = 'ok';
+        if (store.answers[id]) store.answers[id].dismissed = true;
         saveState();
         showToast('已从错题本移出');
         renderNotebookView();
@@ -1303,6 +1363,9 @@
       rstBtn.addEventListener('click', () => {
         if (!window.confirm('确认清空所有考点掌握、答题记录与收藏夹吗？')) return;
         store.masteredKps = {}; store.answers = {}; store.bookmarks = {}; store.scratchpads = {};
+        store.lastChapterId = null;
+        ui.chapterId = CHAPTERS[0].id;
+        ui.revealedMap = {};
         saveState();
         showToast('已重置全部学习记录');
         renderNotebookView();
@@ -1321,17 +1384,23 @@
   // ========================================================================
   // SPOTLIGHT SEARCH MODAL (Ctrl+K)
   // ========================================================================
+  function showDialog(dialog) {
+    if (dialog.open) return;
+    dialog.showModal();
+    requestAnimationFrame(() => { if (dialog.open) dialog.classList.add('is-open'); });
+  }
+
+  function closeDialog(dialog) {
+    dialog.classList.remove('is-open');
+    dialog.close();
+  }
+
   function openSearch() {
-    searchModal.hidden = false;
-    requestAnimationFrame(() => searchModal.classList.add('is-open'));
     globalSearchInput.value = '';
     renderSearchResults('');
-    setTimeout(() => globalSearchInput.focus(), 40);
+    showDialog(searchModal);
   }
-  function closeSearch() {
-    searchModal.classList.remove('is-open');
-    setTimeout(() => { searchModal.hidden = true; }, 220);
-  }
+  function closeSearch() { closeDialog(searchModal); }
 
   function renderSearchResults(query) {
     const q = query.trim().toLowerCase();
@@ -1416,12 +1485,11 @@
     }
     bindDiagramClicks(body, () => (kp.images || []).map((im) => ({ src: imgSrc(im), caption: `${kp.title} · ${imgLabel(im)}` })));
 
-    kpDrawer.hidden = false;
-    requestAnimationFrame(() => kpDrawer.classList.add('is-open'));
+    bindLabLinks(body, kpId);
+    showDialog(kpDrawer);
   }
   function closeKpDrawer() {
-    kpDrawer.classList.remove('is-open');
-    setTimeout(() => { kpDrawer.hidden = true; }, 320);
+    closeDialog(kpDrawer);
   }
 
   function openSheetDrawer(list) {
@@ -1441,19 +1509,16 @@
     `;
     body.querySelectorAll('[data-sheet-idx]').forEach((b) => {
       b.addEventListener('click', () => {
-        ui.practiceIndex = Number(b.getAttribute('data-sheet-idx'));
+        const question = list[Number(b.getAttribute('data-sheet-idx'))];
         ui.practiceDir = '';
         closeSheetDrawer();
-        renderPracticeView();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (question !== ui.retainedQuestion) jumpQuestion(question);
       });
     });
-    sheetDrawer.hidden = false;
-    requestAnimationFrame(() => sheetDrawer.classList.add('is-open'));
+    showDialog(sheetDrawer);
   }
   function closeSheetDrawer() {
-    sheetDrawer.classList.remove('is-open');
-    setTimeout(() => { sheetDrawer.hidden = true; }, 320);
+    closeDialog(sheetDrawer);
   }
 
   // ========================================================================
@@ -1494,12 +1559,10 @@
     ui.lightbox.list = list;
     ui.lightbox.idx = Math.max(0, Math.min(idx, list.length - 1));
     renderLightboxItem();
-    lightboxModal.hidden = false;
-    requestAnimationFrame(() => lightboxModal.classList.add('is-open'));
+    showDialog(lightboxModal);
   }
   function closeLightbox() {
-    lightboxModal.classList.remove('is-open');
-    setTimeout(() => { lightboxModal.hidden = true; }, 220);
+    closeDialog(lightboxModal);
   }
 
   // Lightbox Zoom & Drag Interactions
@@ -1575,35 +1638,38 @@
   window.addEventListener('resize', updateNavPill);
 
   document.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    if (e.key === 'Escape') {
+      const dialog = [lightboxModal, sheetDrawer, kpDrawer, searchModal].find((item) => item.open);
+      if (dialog) {
+        e.preventDefault();
+        closeDialog(dialog);
+      }
+      return;
+    }
+    if (lightboxModal.open) {
+      if (e.key === 'ArrowLeft') document.getElementById('lightboxPrevBtn').click();
+      if (e.key === 'ArrowRight') document.getElementById('lightboxNextBtn').click();
+      return;
+    }
+    if (kpDrawer.open || sheetDrawer.open) return;
     const tag = (e.target && e.target.tagName) || '';
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      if (searchModal.hidden) openSearch(); else closeSearch();
+      if (searchModal.open) closeSearch(); else openSearch();
       return;
     }
-    if (e.key === 'Escape') {
-      if (!lightboxModal.hidden) closeLightbox();
-      else if (!searchModal.hidden) closeSearch();
-      else if (!kpDrawer.hidden) closeKpDrawer();
-      else if (!sheetDrawer.hidden) closeSheetDrawer();
-      return;
-    }
-    if (!lightboxModal.hidden) {
-      if (e.key === 'ArrowLeft') document.getElementById('lightboxPrevBtn').click();
-      if (e.key === 'ArrowRight') document.getElementById('lightboxNextBtn').click();
-      return;
-    }
-    if (typing || !searchModal.hidden) return;
+    if (typing || searchModal.open || e.ctrlKey || e.metaKey || e.altKey) return;
 
     if (e.key === '/') { e.preventDefault(); openSearch(); return; }
 
     if (ui.view === 'practice') {
-      const list = getFilteredQuestions();
-      if (e.key === 'ArrowLeft') stepQuestion(-1, list.length);
-      else if (e.key === 'ArrowRight') stepQuestion(1, list.length);
-      else if (e.key === 'Enter') {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        document.getElementById(e.key === 'ArrowLeft' ? 'prevQBtn' : 'nextQBtn')?.click();
+      } else if (e.key === 'Enter' && !e.target.closest?.('button, a')) {
         const rev = document.getElementById('toggleRevealBtn');
         if (rev) rev.click();
       } else if (['1', '2', '3', '4'].includes(e.key)) {
@@ -1614,7 +1680,29 @@
     }
   });
 
+  [searchModal, kpDrawer, sheetDrawer, lightboxModal].forEach((dialog) => {
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeDialog(dialog);
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), a[href]')]
+        .filter((control) => control.getClientRects().length);
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    });
+  });
+
   // Boot
+  if (/Mac/.test(navigator.platform)) {
+    document.getElementById('searchShortcut').textContent = '⌘K';
+    document.getElementById('openSearchBtn').title = '搜索 (⌘K)';
+  }
   applyTheme(store.theme);
   renderCurrentView();
   requestAnimationFrame(updateNavPill);

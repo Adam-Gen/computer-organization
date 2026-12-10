@@ -12,7 +12,7 @@
 
   function renderCacheLabHtml() {
     return `
-      <section class="apple-card lab-card" data-reveal>
+      <section class="apple-card lab-card" id="cacheLab" tabindex="-1" data-reveal>
         <div class="section-head" style="margin-bottom:8px;">
           <div>
             <div class="section-eyebrow">第 4 章 · 存储器交互实验</div>
@@ -99,7 +99,7 @@
 
   function renderIeeeLabHtml() {
     return `
-      <section class="apple-card lab-card" data-reveal>
+      <section class="apple-card lab-card" id="ieeeLab" tabindex="-1" data-reveal>
         <div class="section-head" style="margin-bottom:8px;">
           <div>
             <div class="section-eyebrow">第 6 章 · 计算机的运算方法交互实验</div>

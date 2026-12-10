@@ -1,0 +1,188 @@
+"""Offline browser regression checks. Requires Chrome and Python websockets."""
+import asyncio
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+import urllib.request
+import base64
+
+import websockets
+
+ROOT = Path(__file__).resolve().parents[1]
+CHROME = Path(os.environ.get('PROGRAMFILES', r'C:\Program Files')) / 'Google/Chrome/Application/chrome.exe'
+
+
+async def verify(url):
+    async with websockets.connect(url, max_size=8_000_000) as socket:
+        sequence = 0
+
+        async def command(method, **params):
+            nonlocal sequence
+            sequence += 1
+            await socket.send(json.dumps({'id': sequence, 'method': method, 'params': params}))
+            while True:
+                message = json.loads(await socket.recv())
+                if message.get('id') == sequence:
+                    assert 'error' not in message, message
+                    return message.get('result', {})
+
+        async def evaluate(expression):
+            result = await command('Runtime.evaluate', expression=expression, returnByValue=True)
+            assert 'exceptionDetails' not in result, result
+            return result.get('result', {}).get('value')
+
+        async def check(expression, description):
+            assert await evaluate(expression), description
+            print('PASS', description)
+
+        async def key(name, code, modifiers=0):
+            for kind in ['keyDown', 'keyUp']:
+                await command('Input.dispatchKeyEvent', type=kind, key=name, code=name,
+                              windowsVirtualKeyCode=code, modifiers=modifiers)
+            await asyncio.sleep(.1)
+
+        async def click(selector):
+            await evaluate(f'(()=>{{const element=document.querySelector({json.dumps(selector)});element.focus();element.click();}})()')
+            await asyncio.sleep(.45)
+
+        async def select(selector, value):
+            await evaluate(f"(()=>{{const s=document.querySelector({json.dumps(selector)});s.value={json.dumps(value)};s.dispatchEvent(new Event('change'));}})()")
+
+        await command('Page.enable')
+        await command('Page.addScriptToEvaluateOnNewDocument', source="window.qaErrors=[];addEventListener('error',e=>qaErrors.push(e.message));addEventListener('unhandledrejection',e=>qaErrors.push(String(e.reason)));")
+        site = ROOT / 'web/index.html'
+        if not site.exists():
+            site = ROOT / 'index.html'
+        await command('Page.navigate', url=site.as_uri())
+        await asyncio.sleep(1)
+        await check("heroStartStudyBtn.textContent==='开始复习'", 'first visit offers start')
+        await check("[...document.querySelectorAll('dialog')].every(d=>!d.open && getComputedStyle(d).display==='none')", 'closed dialogs hidden')
+        for width in [320, 390, 760, 1024, 1440]:
+            await command('Emulation.setDeviceMetricsOverride', width=width, height=900, deviceScaleFactor=1, mobile=width < 761)
+            await asyncio.sleep(.4)
+            await check("document.documentElement.scrollWidth<=innerWidth && innerWidth===" + str(width), f'homepage fits {width}px')
+            await check("[...document.querySelectorAll('.glass-nav__inner button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth})", f'navigation reachable {width}px')
+            if width == 390:
+                shot = await command('Page.captureScreenshot', format='png')
+                (Path(tempfile.gettempdir()) / 'co-review-mobile-after.png').write_bytes(base64.b64decode(shot['data']))
+        await click('#openSearchBtn')
+        await check("searchModal.open && document.activeElement===globalSearchInput", 'search takes focus')
+        await key('Tab', 9, 8)
+        await check("!!document.activeElement.closest('#searchModal')", 'reverse tab stays in search')
+        await key('Tab', 9)
+        await check("document.activeElement===globalSearchInput", 'tab wraps to search input')
+        await key('Escape', 27)
+        await asyncio.sleep(.1)
+        await check("!searchModal.open && document.activeElement===openSearchBtn", 'Escape restores opener')
+        await click('[data-view=practice]')
+        await select('#pracStatusSel', 'unanswered')
+        stem = await evaluate("document.querySelector('.question-stem').textContent")
+        await click('#toggleRevealBtn')
+        await click('[data-self-grade=ok]')
+        assert await evaluate("document.querySelector('.question-stem').textContent") == stem
+        await check("!!document.querySelector('.analysis-panel') && document.querySelector('.practice-controls').textContent.includes('已保留当前题供回顾')", 'self grade retains question and analysis')
+        await click('#toggleRevealBtn')
+        await check("!document.querySelector('.analysis-panel') && toggleRevealBtn.getAttribute('aria-expanded')==='false'", 'saved answer can collapse')
+        await click('#toggleRevealBtn')
+        await check("!!document.querySelector('.analysis-panel')", 'saved answer can reopen')
+        await click('#nextQBtn')
+        assert await evaluate("document.querySelector('.question-stem').textContent") != stem
+        print('PASS next question advances after review')
+        await click('#openSheetBtn')
+        await check("sheetDrawer.open && document.activeElement.id==='closeSheetDrawerBtn'", 'question navigator takes focus')
+        await key('Escape', 27)
+        await check("!sheetDrawer.open && document.activeElement.id==='openSheetBtn'", 'navigator restores focus')
+        await select('#pracStatusSel', 'all')
+        question_type = next(q['type'] for q in await evaluate('CO_REVIEW_DATA.questions.questions') if q.get('options'))
+        await click(f'[data-prac-type="{question_type}"]')
+        await select('#pracStatusSel', 'unanswered')
+        stem = await evaluate("document.querySelector('.question-stem').textContent")
+        await click('[data-choose-opt]')
+        assert await evaluate("document.querySelector('.question-stem').textContent") == stem
+        await check("!!document.querySelector('.analysis-panel') && document.querySelector('[aria-pressed=true]')!==null", 'objective answer retains analysis and selected state')
+        await click('[data-view=home]')
+        await check("document.querySelector('.ring-stats').textContent.includes('1/1 题自评掌握') && document.querySelector('.ring-stats').textContent.includes('/1）')", 'objective and subjective metrics separated')
+        await click('#heroStartStudyBtn')
+        await click('[data-select-ch=ch04]')
+        await click('[data-open-lab=cacheLab]')
+        await check("!!document.querySelector('#cacheLab #returnFromLabBtn') && !!document.querySelector('#cacheReadout')", 'Cache experiment has return action')
+        await click('#returnFromLabBtn')
+        await check("document.activeElement.matches('[data-open-lab=cacheLab]') && !!document.querySelector('#ch04-kp09')", 'experiment returns to chapter and focus')
+        await click('[data-view=home]')
+        await check("heroStartStudyBtn.textContent==='继续第 4 章'", 'home reflects last chapter')
+        await command('Page.reload')
+        await asyncio.sleep(.8)
+        await check("heroStartStudyBtn.textContent==='继续第 4 章' && document.querySelector('.ring-stats').textContent.includes('1/1 题自评掌握')", 'progress survives offline reload')
+        await click('#openSearchBtn')
+        await evaluate("globalSearchInput.value='Cache';globalSearchInput.dispatchEvent(new Event('input'))")
+        await click('[data-hit-q]')
+        await click('#openSheetBtn')
+        await key('Escape', 27)
+        # Reveal the selected question when subjective, then open its related point.
+        await evaluate("document.querySelector('#toggleRevealBtn')?.click()")
+        await click('[data-open-kp-drawer]')
+        await check("kpDrawer.open && document.activeElement.id==='closeKpDrawerBtn'", 'knowledge drawer takes focus')
+        await click('#kpDrawer [data-lightbox-group]')
+        await check("lightboxModal.open && kpDrawer.open && document.activeElement.id==='closeLightboxBtn'", 'nested image preview takes focus')
+        await key('Escape', 27)
+        await check("!lightboxModal.open && kpDrawer.open && !!document.activeElement.closest('#kpDrawer')", 'nested preview returns focus to drawer')
+        await key('Escape', 27)
+        await check("!kpDrawer.open && !!document.activeElement.closest('#appRoot')", 'drawer returns focus to question')
+        await click('[data-view=knowledge]')
+        await click('[data-select-ch=ch04]')
+        for width in [320, 390]:
+            await command('Emulation.setDeviceMetricsOverride', width=width, height=844, deviceScaleFactor=1, mobile=True)
+            for view in ['knowledge', 'practice', 'lab', 'notebook']:
+                await click(f'[data-view={view}]')
+                await check('document.documentElement.scrollWidth<=innerWidth', f'{view} fits {width}px')
+        await click('[data-view=home]')
+        await click('#themeToggleBtn')
+        await check("document.documentElement.dataset.theme==='dark'", 'dark mode toggles')
+        await click('#themeToggleBtn')
+        await click('#openSearchBtn')
+        await evaluate("globalSearchInput.value='IEEE 754';globalSearchInput.dispatchEvent(new Event('input'))")
+        await click('[data-hit-kp="ch06-kp03"]')
+        await click('[data-open-lab=ieeeLab]')
+        await check("!!document.querySelector('#ieeeLab #returnFromLabBtn')", 'IEEE experiment has local return action')
+        await click('#returnFromLabBtn')
+        await check("!!document.querySelector('#ch06-kp03')", 'IEEE experiment returns to chapter')
+        # Seed a nearly completed session in this disposable browser profile.
+        await evaluate("(()=>{const s=JSON.parse(localStorage.co_review_state_v1);CO_REVIEW_DATA.questions.questions.slice(1).forEach(q=>s.answers[q.id]={grade:'ok'});delete s.answers[CO_REVIEW_DATA.questions.questions[0].id];localStorage.co_review_state_v1=JSON.stringify(s);})()")
+        await command('Page.reload')
+        await asyncio.sleep(.8)
+        await click('[data-view=practice]')
+        await select('#pracStatusSel', 'unanswered')
+        await click('#toggleRevealBtn')
+        await click('[data-self-grade=ok]')
+        await check("nextQBtn.textContent==='结束本轮' && !nextQBtn.disabled && !!document.querySelector('.analysis-panel')", 'last answer retains review and finish action')
+        await click('#nextQBtn')
+        await check("document.querySelector('.empty-state__title').textContent.includes('没有匹配题目')", 'finish leaves completed filtered session')
+        await check('qaErrors.length===0', 'no JavaScript errors')
+        print('Screenshot:', Path(tempfile.gettempdir()) / 'co-review-mobile-after.png')
+
+
+def main():
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        browser = subprocess.Popen([str(CHROME), '--headless', '--disable-background-networking',
+                                    '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            port_file = Path(profile) / 'DevToolsActivePort'
+            for _ in range(100):
+                if port_file.exists():
+                    break
+                time.sleep(.1)
+            port = port_file.read_text().splitlines()[0]
+            with urllib.request.urlopen('http://127.0.0.1:' + port + '/json/list', timeout=10) as response:
+                target = json.load(response)[0]
+            asyncio.run(verify(target['webSocketDebuggerUrl']))
+        finally:
+            subprocess.run(['taskkill', '/T', '/F', '/PID', str(browser.pid)], capture_output=True)
+            browser.wait()
+
+
+if __name__ == '__main__':
+    main()
