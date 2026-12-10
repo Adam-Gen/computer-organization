@@ -604,7 +604,8 @@
     `;
 
     return `
-      <div class="kp-card__body">${MD.renderMarkdown(kp.contentMarkdown)}</div>
+      ${kp.importance === 3 ? '<p class="memory-note">重点记忆 · 金色标记为原文重点，青色为公式，朱红色为易错提醒。</p>' : ''}
+      <div class="kp-card__body ${kp.importance === 3 ? 'kp-card__body--priority' : ''}">${MD.renderMarkdown(kp.contentMarkdown)}</div>
       ${labLink ? `<button type="button" class="btn btn--tinted btn--sm" data-open-lab="${labLink[0]}">${labLink[1]}</button>` : ''}
       <div class="kp-blocks">
         ${formulasHtml}
