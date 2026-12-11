@@ -352,7 +352,7 @@
       return `
         <article class="apple-card apple-card--interactive chapter-card" data-reveal>
           <div class="chapter-card__head">
-            <span class="chapter-card__num">Chapter ${String(ch.number).padStart(2, '0')} · ${MD.escapeHtml(ch.module)}</span>
+            <span class="chapter-card__num">CH·${String(ch.number).padStart(2, '0')} · ${MD.escapeHtml(ch.module)}</span>
             <span class="pill ${weightClass(ch.examWeight)}">${weightLabel(ch.examWeight)}</span>
           </div>
           <h3 class="chapter-card__title">${MD.escapeHtml(ch.title)}</h3>
@@ -383,14 +383,32 @@
       <section class="hero-showcase" id="heroShowcase">
         <div class="hero-showcase__aura" id="heroAura" aria-hidden="true"></div>
         <div class="container hero-showcase__inner">
-          <h1 class="hero-title">计算机组成原理<br/><span class="hero-title__grad">复习与刷题</span></h1>
-          <p class="hero-lead">按章节复习考点，做题后对照解析，再用课件原图和实验弄懂难点。</p>
-          <div class="hero-cta">
-            <button type="button" class="btn btn--primary" id="heroStartStudyBtn">${store.lastChapterId ? `继续第 ${(CHAPTER_BY_ID.get(ui.chapterId) || CHAPTERS[0]).number} 章` : '开始复习'}</button>
-            <button type="button" class="btn btn--surface" id="heroSprintBtn">${m.wrong ? `复习 ${m.wrong} 道错题` : '练典型例题'}</button>
-            <button type="button" class="btn btn--tinted" id="heroExamBtn">查看考前重点</button>
+          <div class="hero-copy">
+            <h1 class="hero-title">计算机组成原理<br/><span class="hero-title__grad">复习与刷题</span></h1>
+            <p class="hero-lead">按章节复习考点，做题后对照解析，再用课件原图和实验弄懂难点。</p>
+            <div class="hero-cta">
+              <button type="button" class="btn btn--primary" id="heroStartStudyBtn">${store.lastChapterId ? `继续第 ${(CHAPTER_BY_ID.get(ui.chapterId) || CHAPTERS[0]).number} 章` : '开始复习'}</button>
+              <button type="button" class="btn btn--surface" id="heroSprintBtn">${m.wrong ? `复习 ${m.wrong} 道错题` : '练典型例题'}</button>
+              <button type="button" class="btn btn--tinted" id="heroExamBtn">查看考前重点</button>
+            </div>
+            <p class="hero-resources">${DATA.stats.totalChapters} 章 · ${DATA.stats.totalKeyPoints} 个考点 · ${DATA.stats.totalQuestions} 道题 · ${DATA.stats.totalImages} 张课件原图 · 支持离线</p>
           </div>
-          <p class="hero-resources">${DATA.stats.totalChapters} 章 · ${DATA.stats.totalKeyPoints} 个考点 · ${DATA.stats.totalQuestions} 道题 · ${DATA.stats.totalImages} 张课件原图 · 支持离线</p>
+          <aside class="hero-plate" aria-label="课程数据">
+            <div class="hero-plate__head">
+              <span>CO·REVIEW</span>
+              <span>数据面板</span>
+            </div>
+            <dl class="hero-plate__rows">
+              <div><dt>章节</dt><dd>${DATA.stats.totalChapters}</dd></div>
+              <div><dt>核心考点</dt><dd>${DATA.stats.totalKeyPoints}</dd></div>
+              <div><dt>精解题目</dt><dd>${DATA.stats.totalQuestions}</dd></div>
+              <div><dt>课件原图</dt><dd>${DATA.stats.totalImages}</dd></div>
+              <div><dt>已演练</dt><dd>${m.answered}</dd></div>
+            </dl>
+            <div class="hero-plate__foot">
+              <i aria-hidden="true"></i><span>离线数据包已载入</span>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -403,14 +421,8 @@
               <div class="ring-panel">
                 <div class="activity-ring">
                   <svg viewBox="0 0 112 112">
-                    <defs>
-                      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#0071e3"/>
-                        <stop offset="100%" stop-color="#30d158"/>
-                      </linearGradient>
-                    </defs>
                     <circle class="activity-ring__track" cx="56" cy="56" r="${r}"/>
-                    <circle class="activity-ring__fill" cx="56" cy="56" r="${r}" stroke="url(#ringGrad)"
+                    <circle class="activity-ring__fill" cx="56" cy="56" r="${r}" stroke="var(--blue)"
                       stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
                   </svg>
                   <div class="activity-ring__center">
@@ -931,7 +943,7 @@
 
       const kpLinksHtml = (q.keyPointIds || []).map((kpid) => {
         const kp = KP_BY_ID.get(kpid);
-        return kp ? `<button type="button" class="kp-link-chip" data-open-kp-drawer="${kp.id}">📖 ${MD.escapeHtml(kp.title)}</button>` : '';
+        return kp ? `<button type="button" class="kp-link-chip" data-open-kp-drawer="${kp.id}">${MD.escapeHtml(kp.title)}</button>` : '';
       }).join('');
 
       const analysisHtml = revealed ? `
