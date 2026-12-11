@@ -110,7 +110,7 @@ async def verify(url):
         await check("!!document.querySelector('.memory-note') && !!document.querySelector('.kp-card__body--priority strong')", 'priority points expose authored memory emphasis')
         await check("getComputedStyle(document.querySelector('.kp-card__body--priority strong')).color==='rgb(117, 64, 0)' && getComputedStyle(document.querySelector('.callout-box--pitfall')).color==='rgb(161, 44, 54)'", 'light memory and pitfall colors applied')
         await click('#themeToggleBtn')
-        await check("getComputedStyle(document.querySelector('.kp-card__body--priority strong')).color==='rgb(255, 223, 145)' && getComputedStyle(document.querySelector('.callout-box--formula')).color==='rgb(138, 226, 221)'", 'dark memory and formula colors applied')
+        await check("getComputedStyle(document.querySelector('.kp-card__body--priority strong')).color==='rgb(255, 223, 145)' && getComputedStyle(document.querySelector('.callout-box--formula')).color==='rgb(159, 204, 236)'", 'dark memory and formula colors applied')
         await click('#themeToggleBtn')
         await click('[data-open-lab=cacheLab]')
         await check("!!document.querySelector('#cacheLab #returnFromLabBtn') && !!document.querySelector('#cacheReadout')", 'Cache experiment has return action')
