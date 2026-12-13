@@ -691,7 +691,7 @@
                 <span class="kp-stars" title="重要度 ${kp.importance}/3">${stars(kp.importance)}</span>
                 ${(kp.tags || []).map((t) => `<span class="pill">${MD.escapeHtml(t)}</span>`).join('')}
               </div>
-              <h2 class="kp-card__title">${MD.escapeHtml(kp.title)}</h2>
+              <h2 class="kp-card__title" tabindex="-1">${MD.escapeHtml(kp.title)}</h2>
             </div>
             <button type="button" class="master-toggle ${isMastered ? 'is-mastered' : ''}" data-toggle-master="${kp.id}">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -722,7 +722,7 @@
               </div>
               <button type="button" class="btn btn--primary btn--sm" id="chGoPracticeBtn">刷本章 ${chQuestions.length} 题 →</button>
             </div>
-            <h1 class="chapter-hero__title">${MD.escapeHtml(ch.title)}</h1>
+            <h1 class="chapter-hero__title" tabindex="-1">${MD.escapeHtml(ch.title)}</h1>
             <p class="chapter-hero__summary">${MD.escapeHtml(ch.summary)}</p>
             <div class="mini-progress" style="margin-top:16px;"><div class="mini-progress__fill" style="width:${pct}%"></div></div>
             <div class="chapter-hero__bar">
@@ -847,6 +847,15 @@
 
     const activeSet = REVIEW_SETS.find((s) => s.id === ui.practiceSet);
     const activeKp = ui.practiceKpId ? KP_BY_ID.get(ui.practiceKpId) : null;
+    const returnKp = ui.practiceMode === 'kp' ? activeKp : null;
+    const selectedChapter = ui.practiceMode === 'chapter' && CHAPTER_BY_ID.get(ui.practiceChapter);
+    const returnChapter = CHAPTER_BY_ID.get(returnKp?.chapterId) || selectedChapter
+      || CHAPTER_BY_ID.get(q?.chapterId) || CHAPTER_BY_ID.get(ui.chapterId) || CHAPTERS[0];
+    const exitButton = `
+      <button type="button" class="btn btn--tinted btn--sm" data-exit-practice>
+        ← 退出演练，返回${returnKp ? '原考点' : `第 ${returnChapter.number} 章`}
+      </button>
+    `;
 
     let scopeSelectorHtml = '';
     if (ui.practiceMode === 'chapter') {
@@ -869,7 +878,7 @@
     } else if (activeKp) {
       scopeSelectorHtml = `
         <span class="pill pill--blue">关联考点：${MD.escapeHtml(activeKp.title)}</span>
-        <button type="button" class="btn btn--ghost btn--xs" id="clearKpScopeBtn">返回全部章节</button>
+        <button type="button" class="btn btn--ghost btn--xs" id="clearKpScopeBtn">切换到全部题目</button>
       `;
     }
 
@@ -988,9 +997,10 @@
 
           <div class="runner-nav">
             <button type="button" class="btn btn--surface" id="prevQBtn" ${ui.practiceIndex <= 0 ? 'disabled' : ''}>← 上一题</button>
-            <span style="font-size:12.5px;color:var(--ink-muted);">快捷键：← / → 切题 · 1-4 选答案 · Enter 展开解析</span>
+            ${exitButton}
             <button type="button" class="btn btn--primary" id="nextQBtn" ${ui.practiceIndex >= list.length - 1 && !(ui.retainedQuestion && !matchingCount) ? 'disabled' : ''}>${ui.retainedQuestion && !matchingCount ? '结束本轮' : '下一题 →'}</button>
           </div>
+          <div class="runner-shortcuts">快捷键：← / → 切题 · 1-4 选答案 · Enter 展开解析</div>
         </div>
       `;
     }
@@ -1000,6 +1010,7 @@
         <div class="apple-card practice-controls">
           <div class="practice-controls__row">
             <div class="chip-bar">
+              ${exitButton}
               <button type="button" class="chip ${ui.practiceMode === 'chapter' ? 'is-active' : ''}" data-prac-mode="chapter">按章节刷题</button>
               <button type="button" class="chip ${ui.practiceMode === 'set' ? 'is-active' : ''}" data-prac-mode="set">四大精选专练</button>
               ${activeKp ? `<button type="button" class="chip ${ui.practiceMode === 'kp' ? 'is-active' : ''}" data-prac-mode="kp">考点专项</button>` : ''}
@@ -1033,6 +1044,27 @@
     `;
 
     // Bind Practice events
+    appRoot.querySelectorAll('[data-exit-practice]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (returnChapter.id !== ui.chapterId || (returnKp && returnKp.importance < Number(ui.kpImportance))) {
+          ui.kpImportance = 'all';
+        }
+        navigate('knowledge', {
+          chapterId: returnChapter.id,
+          afterRender: () => {
+            const target = returnKp ? document.getElementById(returnKp.id) : appRoot.querySelector('.chapter-hero');
+            // Measure the final position, without the chapter and card entrance transforms.
+            appRoot.querySelector('.studio-layout').classList.remove('view-enter');
+            if (returnKp) {
+              target.classList.add('is-visible');
+              target.getAnimations().forEach((animation) => animation.finish());
+            }
+            target.scrollIntoView({ behavior: 'instant', block: 'start' });
+            target.querySelector('h1, h2').focus({ preventScroll: true });
+          }
+        });
+      });
+    });
     appRoot.querySelectorAll('[data-prac-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.practiceMode = btn.getAttribute('data-prac-mode');
