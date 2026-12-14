@@ -4,8 +4,9 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+const ROOT = fs.existsSync(path.join(repo, 'web/index.html')) ? path.join(repo, 'web') : repo;
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 for (const ref of [
   'assets/favicon.svg',
@@ -36,7 +37,74 @@ const md = sandbox.COMarkdown;
 assert(data && data.knowledge && data.questions && data.reviewSets, 'CO_REVIEW_DATA incomplete');
 assert.equal(data.knowledge.chapters.length, 10, 'Expected 10 chapters');
 assert.equal(data.stats.totalKeyPoints, 76, 'Expected 76 keyPoints');
-assert.equal(data.questions.questions.length, 157, 'Expected 157 questions');
+assert.equal(data.questions.questions.length, 281, 'Expected 281 questions');
+const byId = new Map();
+const stems = new Map();
+const owners = new Map();
+for (const chapter of data.knowledge.chapters) {
+  for (const kp of chapter.keyPoints) {
+    assert(!owners.has(kp.id), 'Duplicate knowledge point ' + kp.id);
+    owners.set(kp.id, chapter.id);
+  }
+}
+assert.equal(owners.size, data.stats.totalKeyPoints);
+const covered = new Set();
+for (const q of data.questions.questions) {
+  assert(!byId.has(q.id), 'Duplicate question ' + q.id);
+  byId.set(q.id, q);
+  const stem = q.stem.normalize('NFKC').replace(/\s+/g, '');
+  assert(!stems.has(stem), 'Repeated stem ' + q.id + ' and ' + stems.get(stem));
+  stems.set(stem, q.id);
+  assert.equal(q.keyPointIds.length, 1, 'Expected one practice subsection for ' + q.id);
+  covered.add(q.keyPointIds[0]);
+  const promptImages = q.promptImageCount ?? q.images.length;
+  assert(Number.isInteger(promptImages) && promptImages >= 0 && promptImages <= q.images.length, q.id + ' invalid prompt images');
+  const links = [...q.keyPointIds, ...(q.relatedKeyPointIds || [])];
+  assert.equal(new Set(links).size, links.length, 'Duplicate knowledge link ' + q.id);
+  for (const id of links) assert.equal(owners.get(id), q.chapterId, 'Wrong chapter for ' + q.id);
+  if (q.reviewSet) assert.match(q.source, /第\d+[、–\d]*页/, q.id + ' missing page');
+}
+assert.equal(covered.size, owners.size, 'Practice missing for one or more subsections');
+for (const [id, kp] of Object.entries({
+  'q-ch01-005': 'ch01-kp06', // CPU speedup
+  'q-ch03-002': 'ch03-kp04', // arbitration
+  'q-ch04-010': 'ch04-kp09', // address mapping
+  'q-ch05-021': 'ch05-kp02', // I/O interface
+  'q-ch06-047': 'ch06-kp09', // signed division
+})) assert.equal(byId.get(id)?.keyPointIds[0], kp, 'Wrong practice subsection for ' + id);
+
+const questions = [...byId.values()];
+// The checked source index also records the intended subsection for each
+// exercise. Repeated references from overlapping lecture files share an ID.
+const report = fs.readFileSync(path.join(repo, 'data/question_coverage.md'), 'utf8');
+const indexed = new Set();
+for (const [, page, id, ch, point] of report.matchAll(/^\| (第[^|]+页[^|]*) \| (q-ch\d+-\d+) \| (\d+) \/ (\d+) \|/gm)) {
+  const q = byId.get(id);
+  assert(q?.source.includes(page.split(' ')[0]), 'Stale source page for ' + id);
+  assert.equal(q.keyPointIds[0], 'ch' + ch.padStart(2, '0') + '-kp' + point.padStart(2, '0'), 'Check subsection for ' + id);
+  indexed.add(id);
+}
+assert.deepEqual(indexed, new Set(questions.filter(q => q.reviewSet).map(q => q.id)), 'Incomplete source index');
+const sets = new Map(data.reviewSets.sets.map(s => [s.id, [...s.questionIds]]));
+for (const [id, ids] of sets) {
+  assert.equal(new Set(ids).size, ids.length, 'Repeated entry in ' + id);
+  assert(ids.every(qid => byId.has(qid)), 'Missing entry in ' + id);
+}
+for (const [id, count] of [['classic-examples', 14], ['final-review', 28]]) {
+  const expected = questions.filter(q => q.reviewSet === id).map(q => q.id);
+  assert.equal(expected.length, count, 'Missing source question in ' + id);
+  assert.deepEqual(new Set(sets.get(id)), new Set(expected), 'Incorrect set ' + id);
+}
+sets.get('classic-examples').forEach((id, i) => assert(byId.get(id).tags.includes('例' + (i + 1)), id));
+for (const [chapter, numbers] of [
+  [4, [1, 2, 3, 4, 5]], [5, [1]], [6, Array.from({length: 28}, (_, i) => i + 1)],
+  [8, [2]], [9, [1, 2, 3]], [10, [1, 2, 4, 5, 6]],
+]) {
+  for (const n of numbers) {
+    const tag = '例' + chapter + '.' + n;
+    assert.equal(questions.filter(q => q.tags.includes(tag)).length, 1, 'Expected exactly one ' + tag);
+  }
+}
 
 for (const [key, filename] of [
   ['knowledge', 'knowledge.json'],
@@ -90,6 +158,7 @@ console.log(JSON.stringify({
   keyPoints: data.stats.totalKeyPoints,
   questions: data.questions.questions.length,
   reviewSets: data.reviewSets.sets.length,
+  indexedQuestions: indexed.size,
   renderedBlocks,
   verifiedImages: imgSet.size,
 }, null, 2));

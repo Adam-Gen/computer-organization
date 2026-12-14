@@ -30,7 +30,7 @@ async def verify(url):
                     return message.get('result', {})
 
         async def evaluate(expression):
-            result = await command('Runtime.evaluate', expression=expression, returnByValue=True)
+            result = await command('Runtime.evaluate', expression=expression, returnByValue=True, awaitPromise=True)
             assert 'exceptionDetails' not in result, result
             return result.get('result', {}).get('value')
 
@@ -116,6 +116,9 @@ async def verify(url):
         await click(f'[data-practice-kp="{point}"]')
         await select('#pracStatusSel', 'bookmarked')
         await check("!!document.querySelector('#resetPracticeFilterBtn')", 'empty point practice has no questions')
+        await click('#resetPracticeFilterBtn')
+        await check(f"!!document.querySelector('#clearKpScopeBtn') && activeQuestionCard.dataset.questionId===CO_REVIEW_DATA.questions.questions.find(q=>q.keyPointIds[0]==={json.dumps(point)}).id", 'reset keeps the original point in scope')
+        await select('#pracStatusSel', 'bookmarked')
         await click('[data-exit-practice]')
         await check(f"document.activeElement.closest('.kp-card')?.id==={json.dumps(point)} && document.activeElement.getBoundingClientRect().top>=document.querySelector('.glass-nav').getBoundingClientRect().bottom", 'exit from empty practice restores the original point below navigation')
         await check("!!document.querySelector('.memory-note') && !!document.querySelector('.kp-card__body--priority strong')", 'priority points expose authored memory emphasis')
@@ -170,6 +173,43 @@ async def verify(url):
         await check("innerWidth===390 && [...document.querySelectorAll('[data-exit-practice]')].every(b=>b.getBoundingClientRect().right<=innerWidth && b.getBoundingClientRect().left>=0)", 'exit buttons fit mobile screen')
         await click('.practice-controls [data-exit-practice]')
         await check("innerWidth===390 && !!document.querySelector('.sidebar-ch.is-active[data-select-ch=ch08]') && document.activeElement.matches('.chapter-hero__title') && document.activeElement.getBoundingClientRect().bottom<=innerHeight", 'mobile exit follows changed chapter and skips the long sidebar')
+        await command('Emulation.setEmulatedMedia', features=[{'name':'prefers-reduced-motion', 'value':'reduce'}])
+        await check("""(async () => {
+          const seen = new Set();
+          const questions = CO_REVIEW_DATA.questions.questions;
+          for (const ch of CO_REVIEW_DATA.knowledge.chapters) {
+            document.querySelector('[data-select-ch="' + ch.id + '"]').click();
+            for (const kp of ch.keyPoints) {
+              const expected = questions.filter(q => q.keyPointIds[0] === kp.id);
+              const button = document.querySelector('[data-practice-kp="' + kp.id + '"]');
+              if (!expected.length || !button?.textContent.includes('本节练习 ' + expected.length + ' 题')) {
+                throw new Error('Wrong entry count at ' + kp.id);
+              }
+              button.click();
+              for (const [index, question] of expected.entries()) {
+                const id = document.querySelector('#activeQuestionCard')?.dataset.questionId;
+                const count = document.querySelector('.question-card__counter')?.textContent;
+                if (id !== question.id || seen.has(id) || count !== (index + 1) + ' / ' + expected.length) {
+                  throw new Error(kp.id + ' expected ' + question.id + ', got ' + id + ' at ' + count);
+                }
+                const previews = () => document.querySelectorAll('#activeQuestionCard .diagram-thumb').length;
+                if (previews() !== (question.promptImageCount ?? question.images.length)) {
+                  throw new Error('Incorrect prompt images at ' + id);
+                }
+                if (question.promptImageCount !== undefined) {
+                  document.querySelector('#toggleRevealBtn').click();
+                  if (previews() !== question.images.length) throw new Error('Missing solution image at ' + id);
+                  document.querySelector('#toggleRevealBtn').click();
+                }
+                seen.add(id);
+                if (index + 1 < expected.length) document.querySelector('#nextQBtn').click();
+              }
+              document.querySelector('[data-exit-practice]').click();
+              await new Promise(requestAnimationFrame);
+            }
+          }
+          return seen.size === questions.length && !qaErrors.length;
+        })()""", 'every subsection shows exactly its own questions with no repeats')
         # Seed a nearly completed session in this disposable browser profile.
         await evaluate("(()=>{const s=JSON.parse(localStorage.co_review_state_v1);CO_REVIEW_DATA.questions.questions.slice(1).forEach(q=>s.answers[q.id]={grade:'ok'});delete s.answers[CO_REVIEW_DATA.questions.questions[0].id];localStorage.co_review_state_v1=JSON.stringify(s);})()")
         await command('Page.reload')

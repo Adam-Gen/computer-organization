@@ -42,9 +42,8 @@
   QUESTIONS.forEach((q) => {
     Q_BY_ID.set(q.id, q);
     if (QS_BY_CHAPTER.has(q.chapterId)) QS_BY_CHAPTER.get(q.chapterId).push(q);
-    (q.keyPointIds || []).forEach((kpid) => {
-      if (QS_BY_KP.has(kpid)) QS_BY_KP.get(kpid).push(q);
-    });
+    // Only the primary point owns the exercise. Related links are for reading.
+    QS_BY_KP.get(q.keyPointIds[0]).push(q);
   });
 
   // Persistent State
@@ -287,7 +286,7 @@
     ui.practiceMode = opts.mode || 'chapter';
     if (opts.chapterId !== undefined) ui.practiceChapter = opts.chapterId;
     if (opts.setId !== undefined) ui.practiceSet = opts.setId;
-    if (opts.kpId !== undefined) ui.practiceKpId = opts.kpId;
+    ui.practiceKpId = opts.kpId || '';
     ui.practiceType = opts.type ?? '全部';
     ui.practiceStatus = opts.status ?? 'all';
     ui.practiceDiff = opts.diff ?? 'all';
@@ -606,7 +605,7 @@
     const footerHtml = !inDrawer ? `
       <div class="kp-card__footer">
         <div class="kp-sources">来源课件：${MD.escapeHtml((kp.sources || []).join(' · '))}</div>
-        ${linkedQs.length ? `<button type="button" class="btn btn--tinted btn--xs" data-practice-kp="${kp.id}">演练关联 ${linkedQs.length} 题 →</button>` : ''}
+        ${linkedQs.length ? `<button type="button" class="btn btn--tinted btn--xs" data-practice-kp="${kp.id}">本节练习 ${linkedQs.length} 题 →</button>` : ''}
       </div>
     ` : `
       <div class="kp-card__footer">
@@ -801,7 +800,7 @@
     });
 
     appRoot.querySelectorAll('[data-practice-kp]').forEach((btn) => {
-      btn.addEventListener('click', () => openPractice({ mode: 'kp', kpId: btn.getAttribute('data-practice-kp'), type: '全部', status: 'all' }));
+      btn.addEventListener('click', () => openPractice({ mode: 'kp', chapterId: ch.id, kpId: btn.getAttribute('data-practice-kp'), type: '全部', status: 'all' }));
     });
 
     bindLabLinks(appRoot);
@@ -814,7 +813,7 @@
   }
 
   // ========================================================================
-  // VIEW 3: PRACTICE ARENA (157 Questions + 4 Curated Sets + Directional Slide)
+  // VIEW 3: PRACTICE ARENA (4 Curated Sets + Directional Slide)
   // ========================================================================
   function getFilteredQuestions() {
     let base = QUESTIONS;
@@ -877,12 +876,13 @@
       `;
     } else if (activeKp) {
       scopeSelectorHtml = `
-        <span class="pill pill--blue">关联考点：${MD.escapeHtml(activeKp.title)}</span>
+        <span class="pill pill--blue">本节练习 · ${MD.escapeHtml(activeKp.title)}</span>
         <button type="button" class="btn btn--ghost btn--xs" id="clearKpScopeBtn">切换到全部题目</button>
       `;
     }
 
     let runnerHtml = '';
+    let visibleImages = [];
     if (!q) {
       runnerHtml = `
         <div class="apple-card empty-state">
@@ -939,20 +939,23 @@
         `;
       }
 
-      const qImagesHtml = (q.images && q.images.length) ? `
+      // Some original slides contain the worked solution. Keep them out of the
+      // preview strip and the lightbox until the student reveals the answer.
+      visibleImages = revealed ? q.images : q.images.slice(0, q.promptImageCount ?? q.images.length);
+      const qImagesHtml = visibleImages.length ? `
         <div class="diagram-strip" style="margin-top:16px;">
-          ${q.images.map((im, idx) => `
+          ${visibleImages.map((im, idx) => `
             <button type="button" class="diagram-thumb" data-lightbox-group="${MD.escapeHtml(q.id)}" data-lightbox-idx="${idx}">
               <img src="${MD.escapeHtml(imgSrc(im))}" alt="题目附图 ${idx + 1}" loading="lazy" />
-              <span class="diagram-thumb__label">点击放大原图 ${idx + 1}</span>
+              <span class="diagram-thumb__label">${idx >= q.promptImageCount ? '解答原图' : '点击放大原图'} ${idx + 1}</span>
             </button>
           `).join('')}
         </div>
       ` : '';
 
-      const kpLinksHtml = (q.keyPointIds || []).map((kpid) => {
+      const kpLinksHtml = [...q.keyPointIds, ...(q.relatedKeyPointIds || [])].map((kpid, index) => {
         const kp = KP_BY_ID.get(kpid);
-        return kp ? `<button type="button" class="kp-link-chip" data-open-kp-drawer="${kp.id}">${MD.escapeHtml(kp.title)}</button>` : '';
+        return kp ? `<button type="button" class="kp-link-chip" data-open-kp-drawer="${kp.id}">${index ? '拓展' : '主考点'} · ${MD.escapeHtml(kp.title)}</button>` : '';
       }).join('');
 
       const analysisHtml = revealed ? `
@@ -968,7 +971,7 @@
 
       runnerHtml = `
         <div class="runner-wrap">
-          <article class="apple-card question-card ${animClass}" id="activeQuestionCard" tabindex="-1">
+          <article class="apple-card question-card ${animClass}" id="activeQuestionCard" data-question-id="${q.id}" tabindex="-1">
             <div class="question-card__top">
               <div class="question-card__badges">
                 <span class="question-card__counter">${ui.practiceIndex + 1} / ${list.length}</span>
@@ -1093,7 +1096,7 @@
     const resetBtn = document.getElementById('resetPracticeFilterBtn');
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        ui.practiceType = '全部'; ui.practiceDiff = 'all'; ui.practiceStatus = 'all'; ui.practiceChapter = 'all'; ui.practiceMode = 'chapter'; ui.practiceIndex = 0;
+        ui.practiceType = '全部'; ui.practiceDiff = 'all'; ui.practiceStatus = 'all'; ui.practiceIndex = 0;
         renderPracticeView();
       });
     }
@@ -1151,7 +1154,7 @@
         btn.addEventListener('click', () => openKpDrawer(btn.getAttribute('data-open-kp-drawer')));
       });
 
-      bindDiagramClicks(appRoot, () => (q.images || []).map((im, idx) => ({
+      bindDiagramClicks(appRoot, () => visibleImages.map((im, idx) => ({
         src: imgSrc(im),
         caption: `${q.chapterTitle} · ${q.source} · 图 ${idx + 1}`
       })));

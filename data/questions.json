@@ -7,7 +7,7 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "简答题",
       "difficulty": 1,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第15页",
       "reviewSet": "final-review",
       "tags": [
         "冯·诺依曼",
@@ -29,7 +29,7 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第15页",
       "reviewSet": "final-review",
       "tags": [
         "名词解释",
@@ -42,7 +42,9 @@
       "answer": "**MIPS**：每秒执行百万条指令数，$MIPS = 主频/(CPI \\times 10^6)$。\n**CPI**：执行一条指令平均所需的时钟周期数。\n**FLOPS**：每秒浮点运算次数，用于衡量科学计算性能。\n**机器字长**：CPU 一次能处理的二进制位数，通常等于通用寄存器位数。\n**存储字长**：一个存储单元所存放的二进制代码位数。\n**指令字长**：一条指令所含的二进制位数，可以等于机器字长，也可以是其整数倍（多字长指令）。\n**Cache**：介于 CPU 与主存之间的小容量高速缓冲存储器，依据程序访问局部性原理提高访存速度。\n**EPROM**：可擦除可编程只读存储器，用紫外线照射擦除后可重新写入。",
       "analysis": "易混点：机器字长（CPU 处理能力）、存储字长（一个存储单元宽度）、指令字长（一条指令长度）三者可以互不相等。区分 EPROM（紫外线擦除）与 EEPROM/E²PROM（电擦除）、PROM（一次编程）。",
       "keyPointIds": [
-        "ch01-kp05",
+        "ch01-kp05"
+      ],
+      "relatedKeyPointIds": [
         "ch01-kp06"
       ]
     },
@@ -52,7 +54,7 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第15页",
       "reviewSet": "final-review",
       "tags": [
         "计算机系统",
@@ -73,7 +75,7 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第15页",
       "reviewSet": "final-review",
       "tags": [
         "体系结构",
@@ -86,8 +88,7 @@
       "answer": "**体系结构**：程序设计者所看到的计算机属性，即机器属性（指令系统、数据表示、寻址方式、寄存器组织、中断与 I/O 机制等）。\n**组成**：如何实现这些属性，即各功能部件的逻辑设计与连接方式（如加法器用串行还是并行、是否采用流水线、Cache 的组织方式）。\n**实现**：具体器件与工艺技术（如触发器、门电路、集成电路工艺）。\n关系：**体系结构决定组成，组成决定实现**；同一体系结构可以有不同组成，同一组成可以用不同实现。例如 IBM 370 系列不同型号具有相同体系结构而组成不同；同一组成用不同器件实现则速度、价格不同。",
       "analysis": "一句话记：结构是“做什么”（可见属性），组成是“怎么做”（逻辑方案），实现是“用什么做”（物理器件）。答题必须给出层次关系与实例，否则丢分。",
       "keyPointIds": [
-        "ch01-kp03",
-        "ch01-kp01"
+        "ch01-kp03"
       ]
     },
     {
@@ -96,7 +97,7 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "单选题",
       "difficulty": 2,
-      "source": "1.0计算机系统概论.pdf",
+      "source": "1.0计算机系统概论.pdf · 第53页",
       "reviewSet": "chapter-slides",
       "tags": [
         "性能计算",
@@ -113,8 +114,6 @@
       "answer": "D",
       "analysis": "CPU 时间与时钟周期成正比。CPU 提速 50% 后，同样的时钟周期数所需时间变为原来的 1/1.5 = 2/3，即 90×2/3 = 60 秒；I/O 时间 10 秒不变。总时间 = 60+10 = **70 秒**，选 D。易错：把 90 秒直接按“快 50%”算成 45 秒，忽略 I/O 段不受益。",
       "keyPointIds": [
-        "ch01-kp02",
-        "ch01-kp03",
         "ch01-kp06"
       ]
     },
@@ -124,7 +123,7 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "单选题",
       "difficulty": 1,
-      "source": "1.0计算机系统概论.pdf",
+      "source": "1.0计算机系统概论.pdf · 第54页",
       "reviewSet": "chapter-slides",
       "tags": [
         "机器语言",
@@ -141,9 +140,7 @@
       "answer": "A",
       "analysis": "硬件只能直接识别和执行**机器语言**（二进制指令序列）。汇编语言程序须由汇编程序翻译为机器语言；硬件描述语言（如 Verilog）用于描述电路，需综合成硬件或仿真，均不能直接执行。",
       "keyPointIds": [
-        "ch01-kp01",
-        "ch01-kp02",
-        "ch01-kp04"
+        "ch01-kp01"
       ]
     },
     {
@@ -152,7 +149,7 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "1.0计算机系统概论.pdf",
+      "source": "1.0计算机系统概论.pdf · 第55页",
       "reviewSet": "chapter-slides",
       "tags": [
         "CPI",
@@ -174,8 +171,8 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "单选题",
       "difficulty": 2,
-      "source": "1.0计算机系统概论.pdf",
-      "reviewSet": "chapter-slides",
+      "source": "1.0计算机系统概论.pdf · 考点自测",
+      "reviewSet": "",
       "tags": [
         "字长",
         "基本概念"
@@ -200,8 +197,8 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "判断题",
       "difficulty": 2,
-      "source": "1.1计算机系统的层次结构.pdf",
-      "reviewSet": "chapter-slides",
+      "source": "1.1计算机系统的层次结构.pdf · 考点自测",
+      "reviewSet": "",
       "tags": [
         "层次结构",
         "软硬件界面"
@@ -224,8 +221,8 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "填空题",
       "difficulty": 2,
-      "source": "1.0计算机系统概论.pdf",
-      "reviewSet": "chapter-slides",
+      "source": "1.0计算机系统概论.pdf · 考点自测",
+      "reviewSet": "",
       "tags": [
         "MIPS",
         "执行时间"
@@ -245,8 +242,8 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "单选题",
       "difficulty": 1,
-      "source": "0 引言.pdf",
-      "reviewSet": "chapter-slides",
+      "source": "0 引言.pdf · 考点自测",
+      "reviewSet": "",
       "tags": [
         "存储程序",
         "计算机发展"
@@ -262,8 +259,6 @@
       "answer": "B",
       "analysis": "冯·诺依曼在 1945 年提出存储程序思想，EDVAC 方案确立了“程序与数据同存于存储器、顺序执行”的体系结构，故称冯·诺依曼机。莫克利与艾克特研制了 ENIAC（第一台电子计算机）；图灵提出图灵机模型与可计算性理论。",
       "keyPointIds": [
-        "ch01-kp01",
-        "ch01-kp03",
         "ch01-kp02"
       ]
     },
@@ -273,8 +268,8 @@
       "chapterTitle": "第1章 计算机系统概论",
       "type": "判断题",
       "difficulty": 1,
-      "source": "1.0计算机系统概论.pdf",
-      "reviewSet": "chapter-slides",
+      "source": "1.0计算机系统概论.pdf · 考点自测",
+      "reviewSet": "",
       "tags": [
         "机器语言",
         "汇编语言"
@@ -288,9 +283,320 @@
       "answer": "错误",
       "analysis": "硬件只能直接执行机器语言程序。汇编语言用助记符表示指令，必须经汇编程序翻译成机器语言目标程序后才能执行；高级语言程序则需经编译或解释。",
       "keyPointIds": [
-        "ch01-kp01",
-        "ch01-kp02",
+        "ch01-kp01"
+      ]
+    },
+    {
+      "id": "q-ch01-013",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "0 引言.pdf · 第5、32页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "程序执行"
+      ],
+      "stem": "从键盘输入并运行一个输出 Hello World 的程序，计算机要解决哪些问题？",
+      "options": [],
+      "images": [],
+      "answer": "把输入编码成数据，将程序翻译为机器指令并装入内存。CPU 取指、译码、执行，通过操作系统和设备接口输出字符。",
+      "analysis": "用数据表示、指令表示、存储、运算控制与输入输出五个环节串起过程。",
+      "keyPointIds": [
+        "ch01-kp04"
+      ]
+    },
+    {
+      "id": "q-ch01-014",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "1.0计算机系统概论.pdf · 第31–33页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "指令序列",
+        "ACC"
+      ],
+      "stem": "一地址累加器机器中，x、a、b、c 存在主存 8～11 号单元。用两次乘法计算 $ax^2+bx+c$，把结果存入 12 号单元并打印。列出指令及 ACC 的变化。",
+      "options": [],
+      "images": [],
+      "answer": "取数 8 → 乘 9 → 加 10 → 乘 8 → 加 11 → 存数 12 → 打印 12 → 停机。",
+      "analysis": "将多项式改写为 $(ax+b)x+c$。前五条指令执行后，ACC 依次为 $x, ax, ax+b,(ax+b)x,(ax+b)x+c$。存数把最后一个值写回主存。",
+      "keyPointIds": [
+        "ch01-kp04"
+      ]
+    },
+    {
+      "id": "q-ch01-015",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "1.0计算机系统概论.pdf · 第52页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "CPI",
+        "MIPS"
+      ],
+      "stem": "一台 400 MHz 计算机执行基准程序。整数运算、数据传送、浮点运算、分支转移指令分别为 45 000、75 000、8 000、1 500 条，对应 CPI 为 1、2、4、2。求平均 CPI、MIPS 和执行时间。",
+      "options": [],
+      "images": [],
+      "answer": "平均 CPI 约 1.776，运算速度约 225.22 MIPS，执行时间为 575 μs。",
+      "analysis": "指令数合计 129 500，时钟周期数为 45 000 + 150 000 + 32 000 + 3 000 = 230 000。平均 CPI = 230 000 / 129 500。用 400 除以未舍入的平均 CPI 得 MIPS，周期数除以每秒 4 亿个周期得 0.000575 s。",
+      "keyPointIds": [
         "ch01-kp06"
+      ]
+    },
+    {
+      "id": "q-ch01-016",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "1.1计算机系统的层次结构.pdf · 第4页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "抽象"
+      ],
+      "stem": "为什么要给计算机分层？指令集架构（ISA）改变时，上下层各有哪些部分可能需要调整？",
+      "options": [],
+      "images": [],
+      "answer": "分层把复杂问题拆成接口明确的子问题。上层可能需要更新编译器后端、操作系统及已有二进制程序，下层需要让译码和执行部件支持新指令。",
+      "analysis": "应用源码有时只需重新编译。区分依赖语言接口的源程序和依赖 ISA 的机器码。",
+      "keyPointIds": [
+        "ch01-kp01"
+      ]
+    },
+    {
+      "id": "q-ch01-017",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "1.1计算机系统的层次结构.pdf · 第4、6页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "透明性"
+      ],
+      "stem": "Python 程序能直接指定 Cache 行和物理寄存器吗？以保存文件为例说明分层与透明性。",
+      "options": [],
+      "images": [],
+      "answer": "普通 Python 代码无需直接控制它们。文件写入经过语言运行时、系统调用、文件系统与驱动，最后由硬件与存储设备完成。",
+      "analysis": "上层只需遵守接口。CPU 执行机器指令时仍使用寄存器和 Cache，系统还可能先缓冲数据再写入设备。",
+      "keyPointIds": [
+        "ch01-kp01"
+      ]
+    },
+    {
+      "id": "q-ch01-018",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "1.1计算机系统的层次结构.pdf · 第5页 · 自测 1",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "ISA"
+      ],
+      "stem": "软硬件的分界面是哪一层？",
+      "options": [
+        "A. 操作系统层",
+        "B. 机器语言层（ISA）",
+        "C. 汇编语言层",
+        "D. 微程序层"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "机器指令规定软件可以要求硬件执行哪些操作。",
+      "keyPointIds": [
+        "ch01-kp01"
+      ]
+    },
+    {
+      "id": "q-ch01-019",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "1.1计算机系统的层次结构.pdf · 第5页 · 自测 2",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "编译"
+      ],
+      "stem": "把 C 语言程序变成 CPU 能执行的指令，主要靠什么？",
+      "options": [
+        "A. 操作系统",
+        "B. 编译器",
+        "C. 微程序",
+        "D. 数字逻辑"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "编译器把源程序翻译成目标代码，通常还要配合汇编和链接。",
+      "keyPointIds": [
+        "ch01-kp01"
+      ]
+    },
+    {
+      "id": "q-ch01-020",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "1.1计算机系统的层次结构.pdf · 第5页 · 自测 3",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "透明性"
+      ],
+      "stem": "关于计算机系统的“透明性”，哪一项正确？",
+      "options": [
+        "A. 上层能看见下层全部细节",
+        "B. 下层隐藏实现细节，上层不必关心",
+        "C. 只有硬件是透明的",
+        "D. 透明等于没用"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "例如 Cache 的命中判断由硬件完成，普通应用程序无须管理每次替换。",
+      "keyPointIds": [
+        "ch01-kp01"
+      ]
+    },
+    {
+      "id": "q-ch01-021",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "1.2系统结构组成与实现.pdf · 第7页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "结构",
+        "组成",
+        "实现"
+      ],
+      "stem": "依次判断下列改动属于系统结构、组成还是实现。①新增向量乘加指令。②改用五级流水乘法器。③采用 7 nm 工艺。④新增 16 个程序员可见的通用寄存器。⑤主存芯片从 DDR4 换为 DDR5。",
+      "options": [],
+      "images": [],
+      "answer": "依次为结构、组成、实现、结构、实现。",
+      "analysis": "指令和可见寄存器改变编程模型。流水线属于内部组织。制造工艺和所用芯片属于物理实现。",
+      "keyPointIds": [
+        "ch01-kp03"
+      ]
+    },
+    {
+      "id": "q-ch01-022",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "1.2系统结构组成与实现.pdf · 第8页 · 自测 1",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "结构"
+      ],
+      "stem": "决定计算机能执行哪些指令的是哪一层？",
+      "options": [
+        "A. 系统结构",
+        "B. 计算机组成",
+        "C. 计算机实现",
+        "D. 三者皆是"
+      ],
+      "images": [],
+      "answer": "A",
+      "analysis": "指令集是系统结构向软件提供的接口。",
+      "keyPointIds": [
+        "ch01-kp03"
+      ]
+    },
+    {
+      "id": "q-ch01-023",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "1.2系统结构组成与实现.pdf · 第8页 · 自测 2",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "组成"
+      ],
+      "stem": "同一系统结构下，组成不同最可能体现在哪方面？",
+      "options": [
+        "A. 指令格式不同",
+        "B. 流水线深度不同",
+        "C. 制造工艺不同"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "流水线的深度可以改变而保持指令集兼容。",
+      "keyPointIds": [
+        "ch01-kp03"
+      ]
+    },
+    {
+      "id": "q-ch01-024",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "1.2系统结构组成与实现.pdf · 第8页 · 自测 3",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "实现"
+      ],
+      "stem": "“采用 7 nm 工艺、CMOS 器件”描述的是哪一层？",
+      "options": [
+        "A. 系统结构",
+        "B. 计算机组成",
+        "C. 计算机实现"
+      ],
+      "images": [],
+      "answer": "C",
+      "analysis": "器件与工艺描述计算机的物理实现。",
+      "keyPointIds": [
+        "ch01-kp03"
+      ]
+    },
+    {
+      "id": "q-ch01-025",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "1.2系统结构组成与实现.pdf · 第9页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "系列机"
+      ],
+      "stem": "用 IBM 370 系列说明同一结构如何有不同的组成和实现。再把按键到屏幕出字的过程分成这三个层面。",
+      "options": [],
+      "images": [],
+      "answer": "系列机保持共同的指令接口，可采用不同的数据通路和器件。按键显示时，程序可用的 I/O 指令属结构，接口、总线与中断的组织属组成，具体控制芯片和电路属实现。",
+      "analysis": "依次检查软件能看见什么、内部如何协作、采用什么物理器件。",
+      "keyPointIds": [
+        "ch01-kp03"
+      ]
+    },
+    {
+      "id": "q-ch01-026",
+      "chapterId": "ch01",
+      "chapterTitle": "第1章 计算机系统概论",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "1.0计算机系统概论.pdf · 第16–18页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "ISA",
+        "软硬件接口"
+      ],
+      "stem": "什么是指令集体系结构（ISA）？从程序员的视角举出三项需要由 ISA 规定的内容，说明为什么它是硬件的抽象。",
+      "options": [],
+      "images": [],
+      "answer": "ISA 是软件使用处理器的约定。指令格式及操作、可见寄存器、寻址方式、数据类型、存储编址和字节顺序等都可由它规定。",
+      "analysis": "程序只依赖可见的机器行为。不同处理器可用不同的流水线和电路实现同一套指令，只要可见结果符合相同约定即可。",
+      "keyPointIds": [
+        "ch01-kp01"
       ]
     },
     {
@@ -300,7 +606,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "2.0计算机发展和应用.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "ENIAC",
         "计算机发展史"
@@ -316,8 +622,7 @@
       "answer": "A",
       "analysis": "ENIAC 于 1946 年 2 月 14 日在美国宾夕法尼亚大学诞生，由莫克利（Mauchly）和艾克特（Eckert）研制，使用 18000 个电子管，占地 150 平方米，重 30 吨，功耗约 150kW，每秒约 5000 次运算，主要用于弹道计算。它没有存储程序能力，程序靠接线与开关设置。",
       "keyPointIds": [
-        "ch02-kp01",
-        "ch02-kp03"
+        "ch02-kp01"
       ]
     },
     {
@@ -327,7 +632,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "2.0计算机发展和应用.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "四代计算机",
         "元器件"
@@ -343,9 +648,7 @@
       "answer": "C",
       "analysis": "四代划分：第一代电子管（1946—1957），第二代晶体管（1958—1964），第三代中小规模集成电路（1965—1971，代表机型 IBM 360），第四代大规模及超大规模集成电路（1972 年至今）。第五代通常指超大规模集成电路并延续至今，或指新一代智能计算机。",
       "keyPointIds": [
-        "ch02-kp01",
-        "ch02-kp02",
-        "ch02-kp03"
+        "ch02-kp01"
       ]
     },
     {
@@ -355,7 +658,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "2.0计算机发展和应用.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "摩尔定律"
       ],
@@ -380,7 +683,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "2.2中国计算机发展史.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "中国计算机发展史"
       ],
@@ -395,8 +698,7 @@
       "answer": "A",
       "analysis": "1958 年 103 机研制成功，是我国第一台电子管计算机；1959 年 104 机将运算速度提升到每秒 1 万次；1964 年 109 乙机为晶体管计算机，标志元件自主迭代；20 世纪 70 年代 DJS 系列小型机批量投产。中国计算机事业在 1956 年十二年科学规划中被列为“四项紧急措施”，从一开始就是国家工程。",
       "keyPointIds": [
-        "ch02-kp03",
-        "ch02-kp01"
+        "ch02-kp03"
       ]
     },
     {
@@ -406,7 +708,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "2.0计算机发展和应用.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "ENIAC",
         "存储程序"
@@ -430,7 +732,7 @@
       "type": "填空题",
       "difficulty": 1,
       "source": "2.0计算机发展和应用.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "四代计算机",
         "元器件"
@@ -441,9 +743,7 @@
       "answer": "**电子管**计算机、**晶体管**计算机、**中小规模集成电路**计算机、**大规模及超大规模集成电路**计算机",
       "analysis": "对应年代：1946—1957、1958—1964、1965—1971、1972 年至今。典型速度依次约为每秒 4 万次、20 万次、100 万次、1000 万次以上。记忆口诀：管—晶—中小规模—大/超大。",
       "keyPointIds": [
-        "ch02-kp03",
-        "ch02-kp01",
-        "ch02-kp02"
+        "ch02-kp01"
       ]
     },
     {
@@ -453,7 +753,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "2.2中国计算机发展史.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "超级计算机",
         "神威·太湖之光"
@@ -469,9 +769,7 @@
       "answer": "A",
       "analysis": "课件给出的数据为 93 PFlops（PFlops 即每秒千万亿次浮点运算），使我国超算实现榜单四连冠。33.86 PFlops 是天河二号此前的峰值性能。中国超算登顶说明“并跑”已成现实；课件同时指出先进芯片与高端工业软件仍是短板。",
       "keyPointIds": [
-        "ch02-kp03",
-        "ch02-kp04",
-        "ch02-kp01"
+        "ch02-kp03"
       ]
     },
     {
@@ -481,7 +779,7 @@
       "type": "判断题",
       "difficulty": 1,
       "source": "2.2中国计算机发展史.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "中国计算机发展史",
         "互联网"
@@ -499,12 +797,298 @@
       ]
     },
     {
+      "id": "q-ch02-009",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "2.0计算机发展和应用.pdf · 第38页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "分代",
+        "摩尔定律"
+      ],
+      "stem": "计算机更新换代以什么为依据？简述摩尔定律并解释它能否永远生效。",
+      "options": [],
+      "images": [],
+      "answer": "前四代按主要电子器件划分。摩尔定律概括了集成电路上可经济集成的晶体管数量随时间大致成倍增长的趋势，无法保证永久成立。",
+      "analysis": "器件尺寸、功耗密度、散热和制造成本均会制约缩小工艺尺寸所带来的收益。",
+      "keyPointIds": [
+        "ch02-kp01"
+      ]
+    },
+    {
+      "id": "q-ch02-010",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "简答题",
+      "difficulty": 1,
+      "source": "2.0计算机发展和应用.pdf · 第38页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "应用领域"
+      ],
+      "stem": "设想几种计算机技术的用途，并分别说明它们对系统的主要要求。",
+      "options": [],
+      "images": [],
+      "answer": "例如气象模拟重视数值计算与并行能力，库存管理重视数据存取与一致性，工业控制重视实时响应。",
+      "analysis": "开放题。说明输入、处理和输出，再指出该任务最关键的资源或约束。",
+      "keyPointIds": [
+        "ch02-kp04"
+      ]
+    },
+    {
+      "id": "q-ch02-011",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "2.1 发展史与未来计算.pdf · 第2–3、10页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "平台革命"
+      ],
+      "stem": "画出从器件四代到 PC、互联网、移动、云与 AI 的时间轴。1981 和 2007 年各有什么代表事件？各平台关注的指标有何变化？",
+      "options": [],
+      "images": [],
+      "answer": "电子管 → 晶体管 → 集成电路 → 大规模集成电路。之后可标注 IBM PC（1981）、万维网开放（1991）、iPhone（2007）、云服务兴起和深度学习加速。",
+      "analysis": "平台彼此重叠。关注点从个人可用性转向网络连接、移动能效、集群扩展与延迟，再到特定任务的吞吐量和能效。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-012",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "2.1 发展史与未来计算.pdf · 第3页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "架构选择"
+      ],
+      "stem": "为什么 PC、移动终端和 AI 平台有不同的架构选择？各时代成功平台有什么共同点？",
+      "options": [],
+      "images": [],
+      "answer": "PC 重视兼容已有软件，移动终端受电池与散热制约，AI 加速器重视张量运算的吞吐量和能效。共同点是适合目标场景并能获得广泛软件支持。",
+      "analysis": "把 x86、ARM 和领域专用架构分别放回应用场景，比较软件迁移成本、功耗预算和工作负载。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-013",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "2.1 发展史与未来计算.pdf · 第5页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "内存墙",
+        "能效"
+      ],
+      "stem": "课堂快问。①3 nm 后还可从哪些方向提升性能？②有 GPU 为什么还要 NPU？③“内存墙”限制了什么？④如何比较芯片的能效？",
+      "options": [],
+      "images": [],
+      "answer": "①器件改进、先进封装与芯粒互连。②专用数据通路提升特定任务能效。③带宽和延迟跟不上处理速度。④比较相同任务下每瓦性能。",
+      "analysis": "处理器等待数据会降低利用率。减少搬运、提高复用率和使用专用运算部件都可能提高每瓦吞吐量。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-014",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "2.1 发展史与未来计算.pdf · 第6、10页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "光互连",
+        "量子纠错"
+      ],
+      "stem": "读图思考。光子技术为什么先用于互连？量子计算规模化受什么限制？你可能已经间接使用了哪一种技术？",
+      "options": [],
+      "images": [
+        "images/computing-history-future-page-006.png"
+      ],
+      "answer": "光通信有明确的带宽需求和成熟的传输场景。量子计算面临噪声、纠错开销和工程扩展问题。上网经过光纤链路就是接触光互连的例子。",
+      "analysis": "区别传输信息与执行通用运算。专用技术可以先解决某个环节的瓶颈。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-015",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "2.1 发展史与未来计算.pdf · 第8页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "技术辨析"
+      ],
+      "stem": "判断六个场景的技术路线或误区。①硅光模块替代铜互连。②DNA 存档。③扩大码距降低逻辑错误率。④GAA 晶体管与背面供电。⑤Loihi 2 脉冲驱动。⑥量子计算十年内全面取代通用计算机。",
+      "options": [],
+      "images": [],
+      "answer": "①光互连。②DNA 存储。③量子纠错。④硅基工艺演进。⑤神经形态计算。⑥把特定问题的加速误推到全部任务。",
+      "analysis": "先区分传输、存储和计算，再看物理机制。不同任务对可编程性、速度和能耗的需求各异。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-016",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "2.1 发展史与未来计算.pdf · 第9页 · 自测 1",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "未来计算"
+      ],
+      "stem": "摩尔定律放缓后，课件指出延续性能增长的主要工程手段是什么？",
+      "options": [
+        "A. 继续提高主频",
+        "B. Chiplet 先进封装与领域专用架构",
+        "C. 等待新器件",
+        "D. 减少晶体管数量"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "封装可组合多个芯粒，专用架构针对具体负载优化。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-017",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "2.1 发展史与未来计算.pdf · 第9页 · 自测 2",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "未来计算"
+      ],
+      "stem": "按课件给出的成熟度比较，哪项技术最接近大规模应用？",
+      "options": [
+        "A. 通用容错量子计算机",
+        "B. 光互连（硅光模块）",
+        "C. DNA 计算机解题",
+        "D. 超导通用 CPU"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "光模块已经可以在数据传输场景中使用。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-018",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "2.1 发展史与未来计算.pdf · 第9页 · 自测 3",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "未来计算"
+      ],
+      "stem": "课件用 Google Willow 说明的关键进展是什么？",
+      "options": [
+        "A. 量子比特数量世界第一",
+        "B. 扩大码距时逻辑错误率下降",
+        "C. 已经取代经典计算机",
+        "D. 实现室温量子计算"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "关键是纠错的效果，逻辑错误率随编码规模扩大而降低。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-019",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "2.1 发展史与未来计算.pdf · 第9页 · 自测 4",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "未来计算"
+      ],
+      "stem": "评价下一代计算技术是否值得投入，课件建议综合考察什么？",
+      "options": [
+        "A. 原理是否新奇",
+        "B. 器件突破、关键应用和软件生态",
+        "C. 媒体热度",
+        "D. 是否完全取代已有技术"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "可行的器件、应用需求与配套软件共同影响技术推广。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-020",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "2.1 发展史与未来计算.pdf · 第10页 · 开放题",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "课后任务"
+      ],
+      "stem": "课后三选二。①用约 200 字比较祖冲之号、九章与 IBM、Google 量子计算路线。②给课件的六条发展特点各配一个史例。③用一分钟介绍一种非硅基路线及最大瓶颈。",
+      "options": [],
+      "images": [],
+      "answer": "开放题。①按物理载体、任务类型、纠错与可扩展性比较，标明所选型号。②逐条给出事件、变化和影响。③用应用、原理、限制三步组织发言。",
+      "analysis": "例如比较光量子采样和超导量子电路时应说明任务差异，不能仅凭比特数排序。史例可从器件换代、兼容机生态、移动平台与专用加速器中选取。",
+      "keyPointIds": [
+        "ch02-kp02"
+      ]
+    },
+    {
+      "id": "q-ch02-021",
+      "chapterId": "ch02",
+      "chapterTitle": "第2章 计算机的发展及应用",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "2.0计算机发展和应用.pdf · 第28页 · 开放题",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "编程语言",
+        "软件技术"
+      ],
+      "stem": "全世界有多少种编程语言？调查时要先确定哪些统计口径？",
+      "options": [],
+      "images": [],
+      "answer": "没有统一且固定的总数。需注明统计日期和目录，明确是否包括方言、历史语言、领域专用语言以及同一语言的不同版本。",
+      "analysis": "例如，是否将不同版本的 BASIC 分开计数，会改变结果。课件仅提出问题，没有给出唯一数值。",
+      "keyPointIds": [
+        "ch02-kp04"
+      ]
+    },
+    {
       "id": "q-ch03-001",
       "chapterId": "ch03",
       "chapterTitle": "第3章 系统总线",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第2页 · 例1",
       "reviewSet": "classic-examples",
       "tags": [
         "总线带宽",
@@ -514,12 +1098,13 @@
       "stem": "某总线支持二级 Cache 块传输方式。若每块 6 个字，每个字长 4 字节，时钟频率为 100MHz。\n（1）读操作时，第一个时钟周期接收地址，第二、三个为延时周期，另用 4 个周期传送一个块。读操作的总线传输速率是多少？\n（2）写操作时，第一个时钟周期接收地址，第二个为延时周期，另用 4 个周期传送一个块。写操作的总线传输速率是多少？\n（3）设在全部传输中 70% 用于读、30% 用于写，则该总线本次传输的平均速率是多少？",
       "options": [],
       "images": [],
-      "answer": "（1）读操作时钟周期数 $=1+2+4=7$，传送数据量 $=6\\times 4=24$ B，\n读传输速率 $=\\dfrac{24\\text{ B}}{7\\times 10\\text{ ns}}=342.9\\approx 343$ MB/s。\n\n（2）写操作时钟周期数 $=1+1+4=6$，数据量 $=24$ B，\n写传输速率 $=\\dfrac{24\\text{ B}}{6\\times 10\\text{ ns}}=400$ MB/s。\n\n（3）平均速率按时间的加权平均（调和平均）计算：\n$\\dfrac{1}{0.7/343+0.3/400}=\\dfrac{1}{0.002041+0.00075}\\approx 358$ MB/s。",
-      "analysis": "第一步统一时间单位：$T=1/100\\text{MHz}=10$ ns。传输速率 = 一次传输的数据量 ÷ 一次传输占用的总时间。读、写延时周期数不同（读 2 个、写 1 个），所以速率不同。第三问不能把 343 与 400 直接算术平均（会得 371.5，偏大），因为速率是“数据量/时间”，应按“时间占比”求平均：设总时间 1，读占用 0.7/343、写占用 0.3/400，故平均速率 = 1 ÷ 总时间。",
+      "answer": "（1）读操作时钟周期数 $=1+2+4=7$，传送数据量 $=6\\times 4=24$ B，\n读传输速率 $=\\dfrac{24\\text{ B}}{7\\times 10\\text{ ns}}=342.9\\approx 343$ MB/s。\n\n（2）写操作时钟周期数 $=1+1+4=6$，数据量 $=24$ B，\n写传输速率 $=\\dfrac{24\\text{ B}}{6\\times 10\\text{ ns}}=400$ MB/s。\n\n（3）每块大小相同，平均传输时间为 $0.7\\times70+0.3\\times60=67$ ns。平均速率为 $24/67\\times1000\\approx358.2$ MB/s。",
+      "analysis": "每个时钟周期为 $1/(100\\text{ MHz})=10$ ns。课件中的 70% 和 30% 是读写块数占比，每次都传 24 B，因此先求每块的平均耗时，再用数据量除以时间。等价地，可以按传输量占比对两种速率求加权调和平均。",
       "keyPointIds": [
-        "ch03-kp02",
-        "ch03-kp05",
-        "ch03-kp06"
+        "ch03-kp02"
+      ],
+      "relatedKeyPointIds": [
+        "ch03-kp05"
       ]
     },
     {
@@ -528,7 +1113,7 @@
       "chapterTitle": "第3章 系统总线",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第15页",
       "reviewSet": "final-review",
       "tags": [
         "总线判优",
@@ -551,7 +1136,7 @@
       "chapterTitle": "第3章 系统总线",
       "type": "简答题",
       "difficulty": 1,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第15页",
       "reviewSet": "final-review",
       "tags": [
         "总线周期",
@@ -572,7 +1157,7 @@
       "chapterTitle": "第3章 系统总线",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第15页",
       "reviewSet": "final-review",
       "tags": [
         "同步通信",
@@ -594,7 +1179,7 @@
       "chapterTitle": "第3章 系统总线",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "3.0系统总线.pdf",
+      "source": "3.0系统总线.pdf · 第14页",
       "reviewSet": "chapter-slides",
       "tags": [
         "总线带宽",
@@ -608,10 +1193,9 @@
       "answer": "传输频率 $=100\\text{ MHz}\\div 4=25\\text{ M}$ 次/秒；\n每次传送 $32/8=4$ B，\n带宽 $=25\\times 4=100$ MB/s。\n\n提高一倍的措施（任一种即可）：\n① 时钟频率提高到 200MHz；\n② 数据线加宽到 64 位；\n③ 使一个传输周期只含 2 个时钟周期。",
       "analysis": "核心公式：$总线带宽=总线宽度\\times 工作频率\\div 每个传输周期所含时钟数$。带宽取决于“每次传多少字节”和“每秒传多少次”，因此三条途径分别对应提高频率、加宽数据线、减少每周期时钟数。注意总线宽度以“位”给出时要先除以 8 换算成字节。",
       "keyPointIds": [
-        "ch03-kp02",
-        "ch03-kp05",
-        "ch03-kp06"
-      ]
+        "ch03-kp02"
+      ],
+      "promptImageCount": 0
     },
     {
       "id": "q-ch03-006",
@@ -619,7 +1203,7 @@
       "chapterTitle": "第3章 系统总线",
       "type": "计算与设计题",
       "difficulty": 1,
-      "source": "3.0系统总线.pdf",
+      "source": "3.0系统总线.pdf · 第53页",
       "reviewSet": "chapter-slides",
       "tags": [
         "异步通信",
@@ -641,7 +1225,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "3.0系统总线.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "总线分类"
       ],
@@ -656,8 +1240,7 @@
       "answer": "B",
       "analysis": "按连接部件分：片内总线（芯片内部）、系统总线（计算机各功能部件之间，又分数据总线、地址总线、控制总线）、通信总线（计算机之间或与外部设备之间）。A 是系统总线按信息传输内容的功能划分，不是按连接部件划分。",
       "keyPointIds": [
-        "ch03-kp01",
-        "ch03-kp06"
+        "ch03-kp01"
       ]
     },
     {
@@ -667,7 +1250,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "3.0系统总线.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "半同步通信"
       ],
@@ -682,8 +1265,7 @@
       "answer": "C",
       "analysis": "半同步通信保留统一时钟（同步发送方在时钟前沿发信号、接收方在后沿判断），又引入 WAIT 信号：当 WAIT 为低电平时插入一个等待周期 T_W，从而兼容慢速模块。它是同步与异步的结合，兼顾速度与灵活性。",
       "keyPointIds": [
-        "ch03-kp06",
-        "ch03-kp01"
+        "ch03-kp06"
       ]
     },
     {
@@ -693,7 +1275,7 @@
       "type": "单选题",
       "difficulty": 3,
       "source": "3.0系统总线.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "分离式通信",
         "总线利用率"
@@ -719,7 +1301,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "3.0系统总线.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "总线带宽"
       ],
@@ -732,8 +1314,7 @@
       "answer": "正确",
       "analysis": "该式即 $带宽=总线宽度\\times 工作频率\\div 每传输周期时钟数$，本质是“每次传送的字节数 × 每秒传送次数”。考试中若总线宽度以位给出，需除以 8 换算为字节；若频率以 MHz 给出，结果单位为 MB/s。",
       "keyPointIds": [
-        "ch03-kp02",
-        "ch03-kp05"
+        "ch03-kp02"
       ]
     },
     {
@@ -743,7 +1324,7 @@
       "type": "填空题",
       "difficulty": 1,
       "source": "3.0系统总线.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "基本概念"
       ],
@@ -753,7 +1334,6 @@
       "answer": "数据线的根数（一次能并行传送的二进制位数）；单位时间内总线上可传送的数据总量（每秒传输的最大字节数）",
       "analysis": "宽度是“并行能力”（静态），带宽是“传输速率”（动态）。两者关系：带宽 = 宽度 × 传输频率。另需区分总线复用（地址线与数据线分时复用同一组线，可减少引脚数但降低速度）。",
       "keyPointIds": [
-        "ch03-kp01",
         "ch03-kp02"
       ]
     },
@@ -764,7 +1344,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "3.0系统总线.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "总线仲裁",
         "总线控制"
@@ -790,7 +1370,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "3.0系统总线.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "异步通信"
       ],
@@ -807,12 +1387,208 @@
       ]
     },
     {
+      "id": "q-ch03-014",
+      "chapterId": "ch03",
+      "chapterTitle": "第3章 系统总线",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "3.0系统总线.pdf · 第19页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "单总线"
+      ],
+      "stem": "单总线结构中，CPU 取指与磁盘 DMA 同时请求访存会怎样？如何减少这种等待？",
+      "options": [],
+      "images": [],
+      "answer": "两者争用同一条总线，仲裁后只有一方能传输，另一方等待。可通过分层、多总线或独立通路减少争用。",
+      "analysis": "总线由多根信号线组成，但一个传输时段内共享数据通路只能用于一次传送。",
+      "keyPointIds": [
+        "ch03-kp03"
+      ]
+    },
+    {
+      "id": "q-ch03-015",
+      "chapterId": "ch03",
+      "chapterTitle": "第3章 系统总线",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "3.0系统总线.pdf · 第33页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "PCIe"
+      ],
+      "stem": "从 PCIe 1.0 到 6.0，单条 Lane 的传输速率为何能从 2.5 GT/s 提升到 64 GT/s？编码和带宽有什么关系？",
+      "options": [],
+      "images": [],
+      "answer": "高速串行收发技术和多电平信号提高了传输率，编码效率和协议开销影响可用带宽。",
+      "analysis": "64 / 2.5 = 25.6。以早期链路为例，8b/10b 的有效比例是 80%，128b/130b 约为 98.46%。计算多 Lane 的带宽还要乘通道数。",
+      "keyPointIds": [
+        "ch03-kp07"
+      ]
+    },
+    {
+      "id": "q-ch03-016",
+      "chapterId": "ch03",
+      "chapterTitle": "第3章 系统总线",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "3.0系统总线.pdf · 第34–36页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "互连",
+        "Chiplet"
+      ],
+      "stem": "CXL、NVLink 与传统共享总线有何不同？为什么要把大芯片拆成 Chiplet？即使核心 IP 自主，互连受限会影响哪些环节？",
+      "options": [],
+      "images": [],
+      "answer": "现代互连可用点对点链路和交换网络连接设备。分拆芯粒便于提高良率、复用设计与混用工艺，但需要高速、兼容的互连。",
+      "analysis": "CXL 支持一致性和内存扩展，NVLink 面向高速设备互连，UCIe 面向封装内芯粒。协议兼容性、带宽和时延会制约多芯片协同及扩展。",
+      "keyPointIds": [
+        "ch03-kp07"
+      ]
+    },
+    {
+      "id": "q-ch03-017",
+      "chapterId": "ch03",
+      "chapterTitle": "第3章 系统总线",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "3.0系统总线.pdf · 第60页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "总线共享"
+      ],
+      "stem": "引入总线有什么好处？会导致什么问题，如何解决？一条传统共享总线同一时刻能让多对主从设备独立传输吗？",
+      "options": [],
+      "images": [],
+      "answer": "可减少连接线，便于扩展和标准化。多个主设备可能争用总线，需要仲裁，带宽瓶颈可用多总线结构缓解。同一共享通路不能同时承载多对独立传输。",
+      "analysis": "区分“连接多个部件”和“多个传输并发进行”。共享结构需要分时使用。",
+      "keyPointIds": [
+        "ch03-kp01"
+      ]
+    },
+    {
+      "id": "q-ch03-018",
+      "chapterId": "ch03",
+      "chapterTitle": "第3章 系统总线",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "3.0系统总线.pdf · 第61页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "USB"
+      ],
+      "stem": "简述 USB 总线的工作原理及发展方向。",
+      "options": [],
+      "images": [],
+      "answer": "主机通过根集线器和外接集线器连接设备，识别并配置设备，按端点组织控制、批量、中断或等时传输。后续版本提高了速率并增加了传输能力。",
+      "analysis": "从主机调度、串行连接、热插拔与速率演进说明。接口外形与传输协议版本应分开判断。",
+      "keyPointIds": [
+        "ch03-kp01"
+      ]
+    },
+    {
+      "id": "q-ch03-019",
+      "chapterId": "ch03",
+      "chapterTitle": "第3章 系统总线",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "3.0系统总线.pdf · 第61页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "时钟频率"
+      ],
+      "stem": "解释 CPU 时钟频率、主频、外频、倍频及前端总线频率的含义和关系。",
+      "options": [],
+      "images": [],
+      "answer": "CPU 主频通常指内核时钟频率，在传统模型中等于外部基准时钟频率乘倍频。前端总线频率描述处理器与芯片组之间的总线时序。",
+      "analysis": "时钟频率以 Hz 计。若每个时钟周期传送多次数据，有效传输率还要乘每周期传送次数。",
+      "keyPointIds": [
+        "ch03-kp02"
+      ]
+    },
+    {
+      "id": "q-ch03-020",
+      "chapterId": "ch03",
+      "chapterTitle": "第3章 系统总线",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "3.0系统总线.pdf · 第62页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "总线定时"
+      ],
+      "stem": "（2015 年统考）下列有关总线定时的叙述中，错误的是哪项？",
+      "options": [
+        "A. 异步通信中，全互锁协议的速度最慢",
+        "B. 异步通信中，非互锁协议的可靠性最差",
+        "C. 同步通信中，同步时钟信号可由各设备各自提供",
+        "D. 半同步通信中，握手信号的采样由同步时钟控制"
+      ],
+      "images": [],
+      "answer": "C",
+      "analysis": "同步方式需要统一的时钟基准。全互锁需等待双方撤销信号，半同步则在时钟边沿检查应答。",
+      "keyPointIds": [
+        "ch03-kp06"
+      ]
+    },
+    {
+      "id": "q-ch03-021",
+      "chapterId": "ch03",
+      "chapterTitle": "第3章 系统总线",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "3.0系统总线.pdf · 第63页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "总线设计"
+      ],
+      "stem": "（2016 年统考）下列关于总线设计的叙述中，错误的是哪项？",
+      "options": [
+        "A. 并行总线传输一定比串行总线快",
+        "B. 信号线复用可减少信号线数量",
+        "C. 突发传输可提高总线数据传输率",
+        "D. 分离事务通信可提高总线利用率"
+      ],
+      "images": [],
+      "answer": "A",
+      "analysis": "并行线路存在时钟偏斜和串扰，实际带宽还取决于传输率、位宽和开销。",
+      "keyPointIds": [
+        "ch03-kp02"
+      ]
+    },
+    {
+      "id": "q-ch03-022",
+      "chapterId": "ch03",
+      "chapterTitle": "第3章 系统总线",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "3.0系统总线.pdf · 第64页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "总线带宽"
+      ],
+      "stem": "某机采用 3 通道存储器总线，每通道宽 64 位，配用 DDR3-1333 内存条。总理论带宽约为多少？",
+      "options": [
+        "A. 10.66 GB/s",
+        "B. 32 GB/s",
+        "C. 64 GB/s",
+        "D. 96 GB/s"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "每通道每次传 8 B。1333 MT/s 已计入双沿传输，三通道合计 3 × 1333 × 8 MB/s ≈ 32 GB/s。",
+      "keyPointIds": [
+        "ch03-kp02"
+      ]
+    },
+    {
       "id": "q-ch04-001",
       "chapterId": "ch04",
       "chapterTitle": "第4章 存储器",
       "type": "单选题",
       "difficulty": 2,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第4页 · 例2",
       "reviewSet": "classic-examples",
       "tags": [
         "例2",
@@ -839,7 +1615,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第5页 · 例3",
       "reviewSet": "classic-examples",
       "tags": [
         "例3",
@@ -852,8 +1628,7 @@
       "answer": "（1）Cache 共 $2K/4=2^{11}/2^{2}=2^{9}=512$ 块。Cache 地址 11 位：**Cache 字块地址 9 位 | 字块内地址 2 位**。\n\n（2）主存 $256K=2^{18}$ 字，地址 18 位，共 $2^{16}$ 块。直接映射：主存字块标记 $=18-9-2=7$ 位。格式：**主存字块标记 7 | Cache 字块地址 9 | 字块内地址 2**。\n\n（3）四路组相联：Cache 分 $512/4=128=2^{7}$ 组。主存字块标记 $=18-7-2=9$ 位。格式：**主存字块标记 9 | 组地址 7 | 字块内地址 2**。\n\n（4）全相联：主存字块标记 $=18-2=16$ 位。格式：**主存字块标记 16 | 字块内地址 2**。\n\n（5）按字节寻址时：主存容量 $=256K\\times32/8=2^{20}$ B，地址 20 位；Cache 容量 $=2K\\times32/8=2^{13}$ B；块长 $=4\\times32/8=16$ B $=2^{4}$ B，字块内地址 4 位。\n直接映射：主存字块标记 $=20-9-4=7$ 位，**7 | 9 | 4**；\n四路组相联：主存字块标记 $=20-7-4=9$ 位，**9 | 7 | 4**；\n全相联：主存字块标记 $=20-4=16$ 位，**16 | 4**。",
       "analysis": "解题主线：地址总位数由主存容量确定；块内地址位数由块大小确定；组地址位数由组数确定；标记位数 = 总位数 − 组（块）地址位数 − 块内地址位数。关键易错点在第（5）问：按字节寻址后主存容量、Cache 容量和块长的“字节数”都变为原字数的 4 倍，块内地址由 2 位变为 4 位，而 Cache 块数（9 位块地址）与组数（7 位组地址）不变。",
       "keyPointIds": [
-        "ch04-kp09",
-        "ch04-kp08"
+        "ch04-kp09"
       ]
     },
     {
@@ -862,7 +1637,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第7页 · 例4",
       "reviewSet": "classic-examples",
       "tags": [
         "例4",
@@ -885,7 +1660,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第9页 · 例5",
       "reviewSet": "classic-examples",
       "tags": [
         "例5",
@@ -907,7 +1682,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第10页 · 例6",
       "reviewSet": "classic-examples",
       "tags": [
         "例6",
@@ -922,10 +1697,9 @@
       "answer": "**（1）地址空间分配**\nCPU 有 16 根地址线，寻址空间 64KB。系统程序区 4KB：$0000H\\sim0FFFH$；用户程序区 12KB：$1000H\\sim3FFFH$。\n高位地址划分：$A_{15}A_{14}A_{13}A_{12}=0000$ 为 ROM（4KB），$0001$、$0010$、$0011$ 分别为 RAM1、RAM2、RAM3（各 4KB）。\n\n**（2）选片**\nROM 区 4KB×8 位：选 **4K×4 位 ROM 芯片 2 片**，位并联扩展为 4K×8 位。\nRAM 区 12KB×8 位：选 **4K×8 位 RAM 芯片 3 片**，字串联扩展为 12K×8 位（RAM1：1000H~1FFFH，RAM2：2000H~2FFFH，RAM3：3000H~3FFFH）。\n\n**（3）片选逻辑**\n$A_{0}\\sim A_{11}$ 接各芯片片内地址端；8 位数据线 $D_0\\sim D_7$ 接各芯片数据端；$R/\\overline{W}$ 接读写控制端。\n用 74138 译码器：$C,B,A$ 端接 $A_{15},A_{14},A_{13}$；$G_1$ 接高电平、$\\overline{G_{2A}}$ 接 $\\overline{MREQ}$、$\\overline{G_{2B}}$ 接地。再用 $A_{12}$ 与译码输出组合（门电路）产生 4 个片选：\n- $\\overline{CS_{ROM}}=\\overline{Y_0\\cdot\\overline{A_{12}}}$（0000）\n- $\\overline{CS_{RAM1}}=\\overline{Y_0\\cdot A_{12}}$（0001）\n- $\\overline{CS_{RAM2}}=\\overline{Y_1\\cdot\\overline{A_{12}}}$（0010）\n- $\\overline{CS_{RAM3}}=\\overline{Y_1\\cdot A_{12}}$（0011）\n其中 $Y_0$ 对应 $A_{15}A_{14}A_{13}=000$，$Y_1$ 对应 $001$。",
       "analysis": "关键步骤：①由地址范围反推每块容量与地址边界；②位扩展（数据线不够）用并联，字扩展（容量不够）用片选；③片选必须同时唯一定位“哪一片”和“哪一块”，本题 $A_{15}\\sim A_{13}$ 决定 $Y_0/Y_1$，$A_{12}$ 再区分同一译码输出下的两块芯片。常见错误：漏接 $\\overline{MREQ}$ 到译码器使能端、把 4K×4 位芯片用于字扩展、或让 ROM 与 RAM1 共用同一片选。原课件第 11 页注有“C 与 A 交换一下位置”，即译码器输入应按 $A_{15}A_{14}A_{13}$ 从高到低对应 $C,B,A$。",
       "keyPointIds": [
-        "ch04-kp05",
-        "ch04-kp02",
-        "ch04-kp04"
-      ]
+        "ch04-kp05"
+      ],
+      "promptImageCount": 0
     },
     {
       "id": "q-ch04-006",
@@ -933,7 +1707,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第15页",
       "reviewSet": "final-review",
       "tags": [
         "存储层次",
@@ -946,9 +1720,7 @@
       "answer": "**相同点**：\n① 都依据程序访问的局部性原理，把近期常用信息放在高速层次、其余放在低速大容量层次；\n② 都构成“高速小容量 + 低速大容量”的层次结构，追求性能与价格的折中；\n③ 都需要地址映射、替换算法和一致性/更新策略。\n\n**不同点**：\n① **目的不同**：Cache—主存层次解决 CPU 与主存之间的**速度**矛盾；主存—辅存层次解决**容量**矛盾。\n② **实现者不同**：前者全由**硬件**实现，对程序员透明；后者由**硬件和操作系统**共同管理（虚拟存储器），对程序员不完全透明。\n③ **数据通路不同**：Cache 与主存之间由硬件直接传送，CPU 可直接访问 Cache；主存与辅存之间通过 I/O 系统以“页/段”为单位成批传送。\n④ **未命中代价不同**：Cache 未命中只需访问主存；主存未命中需启动磁盘 I/O，并可能发生页面置换。",
       "analysis": "答题结构：先列相同点（局部性、层次结构、映射与替换），再逐条对比目的、实现者、传送单位、未命中代价。一句话总结：Cache 求“快”，虚存求“大”。",
       "keyPointIds": [
-        "ch04-kp01",
-        "ch04-kp08",
-        "ch04-kp12"
+        "ch04-kp01"
       ]
     },
     {
@@ -957,7 +1729,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第15页",
       "reviewSet": "final-review",
       "tags": [
         "提高访存速度",
@@ -971,6 +1743,9 @@
       "analysis": "答题主线：器件（快）→ 结构（Cache）→ 组织（多体交叉、加宽）→ 系统（总线、DMA）。注意区分高位交叉（扩容）与低位交叉（提速）：低位交叉各体可并行，是提高访存速度的核心措施。",
       "keyPointIds": [
         "ch04-kp06"
+      ],
+      "relatedKeyPointIds": [
+        "ch04-kp08"
       ]
     },
     {
@@ -979,7 +1754,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "第4章存储器.pdf",
+      "source": "第4章存储器.pdf · 第88页 · 例4.4；4-3第4章存储器.pdf · 第87页",
       "reviewSet": "chapter-slides",
       "tags": [
         "汉明码",
@@ -995,7 +1770,8 @@
       "analysis": "与例 4（奇校验）对照记忆：偶校验要求每组 1 的个数为偶数，奇校验要求为奇数，因此同一数据的奇、偶汉明码只在各校验位上取反。校验位位置仍为 $2^{i-1}$ 位。本题 $C_1=0$ 说明“校验位为 0”也是合法取值，不要误以为校验位必须为 1。",
       "keyPointIds": [
         "ch04-kp10"
-      ]
+      ],
+      "promptImageCount": 0
     },
     {
       "id": "q-ch04-009",
@@ -1003,7 +1779,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第4章存储器.pdf",
+      "source": "第4章存储器.pdf · 第91页 · 例4.5；4-3第4章存储器.pdf · 第90页",
       "reviewSet": "chapter-slides",
       "tags": [
         "汉明码",
@@ -1019,7 +1795,8 @@
       "analysis": "偶校验下 $P_i$ 组成二进制位号，直接读出出错位置（奇校验则需取反）。注意第 6 位对应 $B_2$ 而不是 $B_1$：位置与数据位编号的映射是 3→$B_4$、5→$B_3$、6→$B_2$、7→$B_1$，这是常见失分点。纠错后必须重新检查三组奇偶性是否全为 0。",
       "keyPointIds": [
         "ch04-kp10"
-      ]
+      ],
+      "promptImageCount": 0
     },
     {
       "id": "q-ch04-010",
@@ -1027,7 +1804,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "第4章存储器.pdf",
+      "source": "第4章存储器.pdf · 第122页",
       "reviewSet": "chapter-slides",
       "tags": [
         "Cache",
@@ -1042,9 +1819,9 @@
       "answer": "（1）块大小 $=16\\times32/8=64$ B。Cache 4KB $=2^{12}$ B → **Cache 地址 12 位**，共 $4KB/64B=64$ 块；其中字块内地址 6 位、Cache 字块地址 6 位。\n（2）主存 512KB $=2^{19}$ B → **主存地址 19 位**，共 $512KB/64B=8192$ 块。\n（3）直接映射 $j\\bmod 64=5$，故第 **5、69、133、…、8192-64+5=8133** 块，共 $8192/64=128$ 块映射到 Cache 第 5 块。\n（4）地址格式：**主存字块标记 7 | Cache 字块标记 6 | 字块内地址 6**（$7+6+6=19$）。",
       "analysis": "主存按字节编址，故所有容量先折算为字节：每字 32 位 = 4 B，块长 16×4 = 64 B = $2^6$ B。直接映射的块号关系是 $Cache块号=主存块号 \\bmod Cache块数$，所以能映射到第 5 块的主存块号构成公差为 64 的等差数列。",
       "keyPointIds": [
-        "ch04-kp08",
         "ch04-kp09"
-      ]
+      ],
+      "promptImageCount": 0
     },
     {
       "id": "q-ch04-011",
@@ -1052,7 +1829,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第4章存储器.pdf",
+      "source": "第4章存储器.pdf · 第126页",
       "reviewSet": "chapter-slides",
       "tags": [
         "Cache",
@@ -1068,8 +1845,9 @@
       "answer": "（1）块大小 $=8\\times32/8=32$ B $=2^{5}$ B；Cache $8KB/32B=256$ 块 $=2^{8}$，四路组相联 → $256/4=64=2^{6}$ 组。主存 16MB $=2^{24}$ B → 地址 24 位。字段：**主存字块标记 13 | 组地址 6 | 字块内地址 5**。\n\n（2）100 个字占 $\\lceil100/8\\rceil=13$ 块（第 0,8,…,96 号单元所在块）。初态为空，第一次读第 0 号单元未命中，调入后 1~7 号命中；此后每进入新块的首字未命中。故第一轮 13 次未命中、87 次命中；后 9 轮全部命中。\n命中率 $=\\dfrac{100\\times10-13}{100\\times10}=\\dfrac{987}{1000}=98.7\\%$。\n\n（3）设 Cache 存取时间为 $t$，则主存为 $5t$。有 Cache 时平均访问时间\n$T=0.987t+0.013\\times(t+5t)=0.987t+0.078t=1.065t$；\n无 Cache 时为 $5t$。速度提高倍数 $=\\dfrac{5t}{1.065t}\\approx4.7$ 倍（即约为原来的 4.7 倍）。",
       "analysis": "三个考点：①组相联的字段划分（组数 = 块数 ÷ 路数）；②命中率按“总访问次数”算，未命中次数由“跨越的块数”决定，初态为空时要计入冷启动未命中；③加速比要用平均访问时间之比，不能直接用命中率相除。注意第（2）问易错：100 个字不是 100 块，13 块才是未命中次数的来源。",
       "keyPointIds": [
-        "ch04-kp08"
-      ]
+        "ch04-kp09"
+      ],
+      "promptImageCount": 0
     },
     {
       "id": "q-ch04-012",
@@ -1077,7 +1855,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第4章存储器.pdf",
+      "source": "第4章存储器.pdf · 第148页",
       "reviewSet": "chapter-slides",
       "tags": [
         "磁盘",
@@ -1092,9 +1870,9 @@
       "answer": "（1）$T=5\\text{ inch}\\times100\\text{ TPI}=500$ 道。\n（2）最内圈直径 $=18-2\\times5=8$ inch，$L=\\pi\\times8\\approx25.12$ inch。\n（3）每道容量 $=1000\\text{ bpi}\\times25.12\\text{ inch}=25120$ bit，\n$C=25120\\times500\\times20=2.512\\times10^{8}$ bit $\\approx31.4$ MB。\n（4）$t=60/2400=0.025$ s。\n（5）$D_r=\\dfrac{25.12\\times10^{3}\\text{ bit}}{0.025\\text{ s}}\\approx1.0\\times10^{6}$ bps $=0.1256$ MB/s。\n（6）平均寻道时间 $=\\dfrac{0+0.2\\times(500-1)}{2}\\approx49.9$ ms；平均等待时间 $=t/2=12.5$ ms；\n$T_a\\approx49.9+12.5=62.4\\approx62$ ms。",
       "analysis": "磁盘计算套路：道数 = 记录区宽度 × 道密度；最内圈周长用“外径 − 2×记录区宽度”；容量 = 位密度 × 最内圈周长 × 道数 × 面数（非格式化）；传输率 = 每道容量 ÷ 转一周时间；平均存取时间 = 平均寻道 + 平均等待 + 传输。易错：把直径当半径、用外圈周长算容量（应用最内圈，保证每道都能容纳）、忘记乘记录面数。",
       "keyPointIds": [
-        "ch04-kp11",
-        "ch04-kp05"
-      ]
+        "ch04-kp11"
+      ],
+      "promptImageCount": 0
     },
     {
       "id": "q-ch04-013",
@@ -1102,7 +1880,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "第4章存储器.pdf",
+      "source": "第4章存储器.pdf · 第99页 · 课堂题改编",
       "reviewSet": "chapter-slides",
       "tags": [
         "低位交叉",
@@ -1124,25 +1902,23 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "4-1SRAM的工作原理.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "SRAM",
-        "DRAM",
-        "半导体存储器"
+        "六管存储元"
       ],
-      "stem": "与 DRAM 相比，SRAM 的主要特点是（　）。",
+      "stem": "六管 SRAM 单元保持数据时，字线处于低电平。此时靠什么保持原来的 0 或 1？",
       "options": [
-        "A. 集成度高、功耗低，需要定期刷新",
-        "B. 存取速度快、不需要刷新，但集成度低、成本高",
-        "C. 用电容存储电荷，读出后需重写",
-        "D. 只能读出不能写入"
+        "A. 定时选通字线给电容充电",
+        "B. 交叉耦合的反相器形成稳定的反馈状态",
+        "C. 将数据持续写到两条位线上",
+        "D. 周期性地读出再写回"
       ],
       "images": [],
       "answer": "B",
-      "analysis": "SRAM 用双稳态触发器存储信息，速度快、无需刷新，但单元晶体管多、集成度低、功耗与成本高，适合作 Cache。DRAM 用电容存储电荷，集成度高、成本低，但电荷会泄漏，必须周期性刷新，适合作主存。C 描述的是 DRAM。",
+      "analysis": "字线为低时，两个访问晶体管截止，单元与位线隔离。其余四个晶体管构成两个交叉耦合的反相器，供电正常时可保持两个互补节点的电平。",
       "keyPointIds": [
-        "ch04-kp02",
-        "ch04-kp03"
+        "ch04-kp02"
       ]
     },
     {
@@ -1152,7 +1928,7 @@
       "type": "单选题",
       "difficulty": 3,
       "source": "第4章存储器.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "DRAM",
         "刷新"
@@ -1178,7 +1954,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "第4章存储器.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "ROM",
         "EPROM"
@@ -1203,8 +1979,8 @@
       "chapterTitle": "第4章 存储器",
       "type": "单选题",
       "difficulty": 1,
-      "source": "4-0存储器概述.pdf",
-      "reviewSet": "chapter-slides",
+      "source": "4-0存储器概述.pdf · 考点自测",
+      "reviewSet": "",
       "tags": [
         "Cache",
         "存储层次"
@@ -1220,8 +1996,7 @@
       "answer": "B",
       "analysis": "Cache 位于 CPU 与主存之间，容量小、速度快，利用程序访问局部性把近期活跃的块调入 Cache，使 CPU 大多数访问在 Cache 中完成，从而缓解 CPU 与主存的速度差。扩大容量是主存—辅存（虚拟存储器）层次要解决的问题。",
       "keyPointIds": [
-        "ch04-kp08",
-        "ch04-kp01"
+        "ch04-kp08"
       ]
     },
     {
@@ -1231,7 +2006,7 @@
       "type": "判断题",
       "difficulty": 1,
       "source": "第4章存储器.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "局部性原理"
       ],
@@ -1254,7 +2029,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第4章存储器.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "Cache",
         "写策略"
@@ -1280,7 +2055,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第4章存储器.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "虚拟存储器"
       ],
@@ -1305,7 +2080,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第4章存储器.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "磁盘",
         "存取时间"
@@ -1321,8 +2096,7 @@
       "answer": "A",
       "analysis": "平均寻道时间是磁头移到目标磁道所需时间（常取最大寻道时间的一半）；平均等待时间（旋转延迟）是等待目标扇区转到磁头下，平均为半圈；传输时间由数据量与传输率决定。三者之和为平均存取时间。",
       "keyPointIds": [
-        "ch04-kp11",
-        "ch04-kp01"
+        "ch04-kp11"
       ]
     },
     {
@@ -1332,7 +2106,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第4章存储器.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "多体交叉",
         "高位交叉",
@@ -1358,7 +2132,7 @@
       "chapterTitle": "第4章 存储器",
       "type": "填空题",
       "difficulty": 2,
-      "source": "第4章存储器.pdf · 考点自测",
+      "source": "第4章存储器.pdf · 第74页；4-3第4章存储器.pdf · 第74页",
       "reviewSet": "chapter-slides",
       "tags": [
         "存储器扩展",
@@ -1370,8 +2144,7 @@
       "answer": "**8** 片；**4** 组字扩展；每组 **2** 片位扩展",
       "analysis": "所需芯片数 = 总容量 ÷ 单片容量 = $(4K\\times8)/(1K\\times4)=8$ 片。字扩展倍数 = 4K/1K = 4（4 组），位扩展倍数 = 8/4 = 2（每组 2 片）。连接要点：组内各片地址线、片选线并联、数据线分别接不同数据位；组间由高位地址经译码器产生片选。",
       "keyPointIds": [
-        "ch04-kp05",
-        "ch04-kp02"
+        "ch04-kp05"
       ]
     },
     {
@@ -1381,7 +2154,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第4章存储器.pdf · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "Cache",
         "块长"
@@ -1395,8 +2168,751 @@
       "answer": "错误",
       "analysis": "适当增大块长可利用空间局部性提高命中率，但块长过大时：①每次未命中调入的数据增多，换入开销和传送时间增加；②Cache 中可容纳的块数减少，冲突概率上升；③可能把用不到的数据调入，反而降低命中率。因此块长应与程序的局部性特征匹配，存在最佳值。",
       "keyPointIds": [
-        "ch04-kp08",
+        "ch04-kp08"
+      ]
+    },
+    {
+      "id": "q-ch04-025",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "4-0存储器概述.pdf · 第18页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "Cache"
+      ],
+      "stem": "既然 Cache 有效，为什么不能无限增加容量？",
+      "options": [],
+      "images": [],
+      "answer": "容量增加会提高成本、芯片面积和功耗，还可能延长命中时间，命中率的提升也会逐渐减小。",
+      "analysis": "平均访问时间取决于命中时间、缺失率和缺失代价。实际系统常用多级缓存兼顾这些因素。",
+      "keyPointIds": [
+        "ch04-kp08"
+      ]
+    },
+    {
+      "id": "q-ch04-026",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "4-0存储器概述.pdf · 第18页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "虚实地址"
+      ],
+      "stem": "虚拟存储器的地址到底由谁翻译？TLB 未命中就一定缺页吗？",
+      "options": [],
+      "images": [],
+      "answer": "操作系统建立和维护页表，地址转换机构 MMU 借助 TLB 和页表进行转换。TLB 未命中仍可能在内存页表中找到有效映射。",
+      "analysis": "TLB 只缓存一部分映射。若目标页未驻留主存才需要调页。",
+      "keyPointIds": [
+        "ch04-kp12"
+      ]
+    },
+    {
+      "id": "q-ch04-027",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "4-0存储器概述.pdf · 第18页 · 开放题",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "DRAM",
+        "NAND"
+      ],
+      "stem": "如何比较国产 DRAM 和 NAND 的技术进展？它们在存储系统中分别承担什么任务？",
+      "options": [],
+      "images": [],
+      "answer": "DRAM 通常用作易失性主存，NAND 用于非易失性存储。可分别从 DRAM 的容量、带宽与功耗，NAND 的堆叠层数、密度与耐久性比较。",
+      "analysis": "这是开放调研题。比较相同时间和产品类别的公开规格，区分样品、量产与系统实际性能。",
+      "keyPointIds": [
+        "ch04-kp01"
+      ]
+    },
+    {
+      "id": "q-ch04-028",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "4-1SRAM的工作原理.pdf · 第8–10页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "半导体基础"
+      ],
+      "stem": "把 P 型和 N 型半导体接触后会发生什么？反向偏置时为何电流很小？",
+      "options": [],
+      "images": [],
+      "answer": "载流子扩散并复合，形成耗尽层和内建电场。反向偏置会加宽耗尽层并提高势垒。",
+      "analysis": "在未击穿时，多数载流子难以通过，仍有很小的反向电流。这是理解存储电路器件特性的基础。",
+      "keyPointIds": [
+        "ch04-kp02"
+      ]
+    },
+    {
+      "id": "q-ch04-029",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "4-2Flash Memory.pdf · 第10–14页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "NAND"
+      ],
+      "stem": "按从大到小的次序说明 NAND 封装中 Die、Plane、Block、Page 的含义。读、编程和擦除各用什么单位？",
+      "options": [],
+      "images": [],
+      "answer": "封装内可有多个裸片 Die。裸片含多个 Plane，Plane 分为块 Block，块分为页 Page。一般按页读和编程，按块擦除。",
+      "analysis": "修改一页数据时可能需要搬移同一块中的有效页，再整块擦除。这也说明了闪存管理的必要性。",
+      "keyPointIds": [
+        "ch04-kp04"
+      ]
+    },
+    {
+      "id": "q-ch04-030",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "4-4内存结构及演进.pdf · 第18页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "RDRAM",
+        "双沿传输"
+      ],
+      "stem": "RDRAM 的 PC800 时钟只有 400 MHz，为什么型号中写 800？DDR266 的时钟约是多少？",
+      "options": [],
+      "images": [],
+      "answer": "每个时钟周期上升沿和下降沿都传输，400 MHz 对应 800 MT/s。DDR266 的时钟约为 133 MHz。",
+      "analysis": "频率、每秒传输次数和字节带宽的单位不同。还要考虑通道位宽、访存时延及总线利用率。",
+      "keyPointIds": [
+        "ch04-kp07"
+      ]
+    },
+    {
+      "id": "q-ch04-031",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "第4章存储器.pdf · 第10页；4-3第4章存储器.pdf · 第10页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "存取方式"
+      ],
+      "stem": "（2011 年统考）下列存储器中，不采用随机存取方式的是哪种？",
+      "options": [
+        "A. EPROM",
+        "B. CD-ROM",
+        "C. DRAM",
+        "D. SRAM"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "按教材分类，光盘属于直接存取介质，定位时间与位置有关。半导体随机存取器件可直接按地址选中单元。",
+      "keyPointIds": [
+        "ch04-kp01"
+      ]
+    },
+    {
+      "id": "q-ch04-032",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "第4章存储器.pdf · 第11页；4-3第4章存储器.pdf · 第11页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "按字编址"
+      ],
+      "stem": "某机字长为 64 位，存储容量为 128 MB。按字编址时，可寻址的单元个数为多少？",
+      "options": [
+        "A. 16 MB",
+        "B. 16 M",
+        "C. 32 M",
+        "D. 32 MB"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "每个字占 8 B，128 MB / 8 B = 16 M 个字。单元个数不带字节单位。",
+      "keyPointIds": [
+        "ch04-kp01"
+      ]
+    },
+    {
+      "id": "q-ch04-033",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第12页；4-3第4章存储器.pdf · 第12页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "多级存储"
+      ],
+      "stem": "关于多级存储系统，哪些说法正确？Ⅰ 在满足容量和速度要求的同时降低成本。Ⅱ 虚拟存储器中主辅存间的调动对任何程序员都透明。Ⅲ CPU 只能与 Cache 直接交换信息，访问主存必须经过 Cache。",
+      "options": [
+        "A. 仅Ⅰ",
+        "B. 仅Ⅰ和Ⅱ",
+        "C. Ⅰ、Ⅱ和Ⅲ",
+        "D. 仅Ⅱ"
+      ],
+      "images": [],
+      "answer": "A",
+      "analysis": "操作系统要管理调页，Ⅱ 的“任何”过于绝对。非缓存访问等情形可以绕过 Cache，Ⅲ 也不成立。",
+      "keyPointIds": [
+        "ch04-kp01"
+      ]
+    },
+    {
+      "id": "q-ch04-034",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第60页；4-3第4章存储器.pdf · 第60页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "SRAM",
+        "DRAM"
+      ],
+      "stem": "关于 SRAM 和 DRAM 的存储元及性能，下列叙述正确的是哪项？",
+      "options": [
+        "A. SRAM 依靠电容暂存电荷",
+        "B. DRAM 依靠双稳态电路",
+        "C. SRAM 较慢且集成度高，DRAM 较快且集成度低",
+        "D. SRAM 较快且集成度低，DRAM 较慢且集成度高"
+      ],
+      "images": [],
+      "answer": "D",
+      "analysis": "SRAM 用双稳态电路，DRAM 靠电容电荷保存信息。前者通常速度更快，后者单元更简单、密度更高。",
+      "keyPointIds": [
+        "ch04-kp02"
+      ]
+    },
+    {
+      "id": "q-ch04-035",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第65页；4-3第4章存储器.pdf · 第65页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "DRAM",
+        "刷新"
+      ],
+      "stem": "用 64K×1 位 DRAM 芯片组成 128K×8 位存储器。每单元刷新间隔不超过 2 ms。异步刷新信号的间隔和集中刷新一遍最少需要的读写周期数分别为多少？",
+      "options": [
+        "A. 7.8 μs，256",
+        "B. 1.9 μs，256",
+        "C. 7.8 μs，128",
+        "D. 1.9 μs，128"
+      ],
+      "images": [],
+      "answer": "A",
+      "analysis": "按 256 行 × 256 列组织，各芯片同一行同时刷新。2 ms / 256 ≈ 7.8 μs，集中刷新需 256 个周期。",
+      "keyPointIds": [
+        "ch04-kp03"
+      ]
+    },
+    {
+      "id": "q-ch04-036",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第4章存储器.pdf · 第72页；4-3第4章存储器.pdf · 第72页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "位扩展"
+      ],
+      "stem": "用 2114（1K×4 位）组成 1K×8 位存储器，画出连接关系。",
+      "options": [],
+      "images": [],
+      "answer": "用两片并联。两片的 A0～A9、片选与读写控制分别同接，第一片接 D0～D3，第二片接 D4～D7。",
+      "analysis": "字数不变，位宽翻倍。每次同时选中两片，各提供半个字节。",
+      "keyPointIds": [
+        "ch04-kp05"
+      ]
+    },
+    {
+      "id": "q-ch04-037",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第4章存储器.pdf · 第73页；4-3第4章存储器.pdf · 第73页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "字扩展"
+      ],
+      "stem": "用两片 1K×8 位存储芯片组成 2K×8 位存储器，地址线和数据线如何连接？",
+      "options": [],
+      "images": [],
+      "answer": "A0～A9、D0～D7 和读写控制线共用。由 A10 及其反相信号分别选中低、高两个 1K 区。",
+      "analysis": "字扩展需要新增地址位参与片选。任一时刻只有被选中的芯片可以驱动数据总线。",
+      "keyPointIds": [
+        "ch04-kp05"
+      ]
+    },
+    {
+      "id": "q-ch04-038",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第4章存储器.pdf · 第76、80页 · 例4.1；4-3第4章存储器.pdf · 第76页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "74138",
+        "例4.1"
+      ],
+      "stem": "CPU 有 16 根地址线、8 根数据线，MREQ 低有效，WR 低写高读。RAM 可选 1K×4、4K×8、8K×8，ROM 可选 2K×8、4K×8、8K×8。6000H～67FFH 存系统程序，6800H～6BFFH 存用户程序。用 74138 和门电路设计连接及片选。",
+      "options": [],
+      "images": [],
+      "answer": "用一片 2K×8 ROM 和两片 1K×4 RAM。ROM 接 A0～A10 和 D0～D7。两片 RAM 共接 A0～A9、WR，分别接数据低四位和高四位。",
+      "analysis": "ROM 的 A15～A11 为 01100，RAM 的 A15～A10 为 011010。用 A15=0、A14=1 和 MREQ=0 使能 74138，C、B、A 接 A13、A12、A11。低有效 Y4 选 ROM，Y5 与 A10 逻辑或后同时接两片 RAM 的低有效片选，避免选中 6C00H～6FFFH。",
+      "keyPointIds": [
+        "ch04-kp05"
+      ]
+    },
+    {
+      "id": "q-ch04-039",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第4章存储器.pdf · 第81页 · 例4.2；4-3第4章存储器.pdf · 第80页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "地址译码",
+        "例4.2"
+      ],
+      "stem": "CPU 有 16 位地址、8 位数据，按字节编址。最小 8K 作系统程序区，相邻 16K 作用户程序区，最高 4K 作系统工作区。可选 2K/4K/8K×8 ROM 和 1K×4、4K×8、8K×8 RAM。写出二进制地址特征、芯片数量、地址线与片选。",
+      "options": [],
+      "images": [],
+      "answer": "0000H～1FFFH 用一片 8K×8 ROM。2000H～3FFFH、4000H～5FFFH 各用一片 8K×8 RAM。F000H～FFFFH 用一片 4K×8 RAM。",
+      "analysis": "前三片的 A15～A13 分别为 000、001、010，低 13 位片内寻址。最后一片 A15～A12 为 1111，低 12 位片内寻址。用访存信号使能高位译码，数据线共用，RAM 接读写控制。按所需的 8K、16K、4K 分别核算容量。",
+      "keyPointIds": [
+        "ch04-kp05"
+      ]
+    },
+    {
+      "id": "q-ch04-040",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第4章存储器.pdf · 第83页 · 例4.3；4-3第4章存储器.pdf · 第82页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "EPROM",
+        "74138",
+        "例4.3"
+      ],
+      "stem": "CPU 有 20 位地址、8 位数据及 IO/M、RD、WR 信号。用 2764 EPROM（8K×8）和 138 译码器覆盖 F0000H～FFFFFH，说明接线并写出每片范围。",
+      "options": [],
+      "images": [],
+      "answer": "共 8 片。各片范围为 F0000～F1FFF、F2000～F3FFF、F4000～F5FFF、F6000～F7FFF、F8000～F9FFF、FA000～FBFFF、FC000～FDFFF、FE000～FFFFF（均为十六进制）。",
+      "analysis": "A19～A16 全 1 且为存储器访问时使能 138。A15～A13 译成八路低有效片选接 CE。共接 A12～A0 和数据线，以读信号控制 OE，PGM 保持非编程状态。",
+      "keyPointIds": [
+        "ch04-kp05"
+      ]
+    },
+    {
+      "id": "q-ch04-041",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第89页；4-3第4章存储器.pdf · 第88页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "汉明码"
+      ],
+      "stem": "将数据 0011 按偶校验配置成汉明码，位序从左到右为 1～7。",
+      "options": [],
+      "images": [],
+      "answer": "1000011。",
+      "analysis": "把数据放在 3、5、6、7 位。第 1、2、4 位分别覆盖含对应二进制位的组，偶校验位依次为 1、0、0。",
+      "keyPointIds": [
+        "ch04-kp10"
+      ]
+    },
+    {
+      "id": "q-ch04-042",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第92页；4-3第4章存储器.pdf · 第91页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "汉明码"
+      ],
+      "stem": "接收偶校验汉明码 0101101。按从左到右编号且至多一位出错，写出纠错过程。",
+      "options": [],
+      "images": [],
+      "answer": "校验综合为 100，第 4 位有误，纠正为 0100101，信息位为 0101。",
+      "analysis": "对第 1、3、5、7 位异或得 0，对第 2、3、6、7 位异或得 0，对第 4、5、6、7 位异或得 1。按 P4、P2、P1 排列定位，出错的是校验位。",
+      "keyPointIds": [
+        "ch04-kp10"
+      ]
+    },
+    {
+      "id": "q-ch04-043",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第92页；4-3第4章存储器.pdf · 第91页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "汉明码"
+      ],
+      "stem": "将数据 0011 按奇校验配置成汉明码，位序从左到右为 1～7。",
+      "options": [],
+      "images": [],
+      "answer": "0101011。",
+      "analysis": "3、5、6、7 位填入 0、0、1、1。各校验组中 1 的个数应为奇数，因此第 1、2、4 位分别填 0、1、1。",
+      "keyPointIds": [
+        "ch04-kp10"
+      ]
+    },
+    {
+      "id": "q-ch04-044",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第100页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "交叉编址"
+      ],
+      "stem": "（2005 年真题）四体交叉编址存储器依次访问地址 8005、8006、8007、8008、8001、8002、8003、8004、8000，哪一对可能发生访存冲突？",
+      "options": [
+        "A. 8004 和 8008",
+        "B. 8002 和 8007",
+        "C. 8001 和 8008",
+        "D. 8000 和 8004"
+      ],
+      "images": [],
+      "answer": "D",
+      "analysis": "地址模 4 得体号。最后两个地址连续访问 0 体。8008 与 8004 虽同体，但相隔四次启动，按正常四体流水可再次访问。",
+      "keyPointIds": [
+        "ch04-kp06"
+      ]
+    },
+    {
+      "id": "q-ch04-045",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第111、113页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "写策略"
+      ],
+      "stem": "Cache 写未命中时可以怎样处理？为什么还要设置标记位、有效位和脏位？",
+      "options": [],
+      "images": [],
+      "answer": "写分配先调入块再修改，非写分配直接向下级写入。标记区分映射到同一位置的块，有效位表示内容是否可用，脏位记录写回方式下尚未同步的修改。",
+      "analysis": "判断命中要同时检查有效位和标记。写回缓存替换有效脏块前须将修改保存到下一级。",
+      "keyPointIds": [
+        "ch04-kp08"
+      ]
+    },
+    {
+      "id": "q-ch04-046",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第4章存储器.pdf · 第124页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "Cache",
+        "映射"
+      ],
+      "stem": "主存 512K×16 位，Cache 4096×16 位，块长 4 个 16 位字，按字编址。分别设计直接、全相联、二路组相联的地址格式。若主存改为 512K×32 位，仍以 16 位字编址、块长不变，四路组相联时如何划分？",
+      "options": [],
+      "images": [],
+      "answer": "按标记、行号或组号、块内地址排列，前三问依次为 7/10/2、17/0/2、8/9/2 位。第四问为 10/8/2 位。",
+      "analysis": "主存有 19 位字地址，Cache 有 1024 行，每块 4 字占 2 位偏移。二路为 512 组。第四问换算成 1024K 个 16 位字，共 20 位地址，四路为 256 组。",
+      "keyPointIds": [
         "ch04-kp09"
+      ]
+    },
+    {
+      "id": "q-ch04-047",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第131页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "LFU",
+        "LRU"
+      ],
+      "stem": "初始为空的全相联 Cache 有 4 行，依次访问 a、b、c、d、b、b、c、c、d、d、a。再访问 e 时，LFU 和 LRU 的替换结果相同吗？",
+      "options": [],
+      "images": [],
+      "answer": "不同。LFU 淘汰 a，LRU 淘汰 b。",
+      "analysis": "a 访问 2 次，其余各 3 次，因此 a 使用频率最低。按最后访问的先后排序为 b、c、d、a，故 b 最久未使用。",
+      "keyPointIds": [
+        "ch04-kp09"
+      ]
+    },
+    {
+      "id": "q-ch04-048",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第4章存储器.pdf · 第133页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "Cache",
+        "容量"
+      ],
+      "stem": "主存 256 MB，按字节编址。Cache 有 8 行，每行 64 B。①直接映射时含有效位和标记、忽略脏位和替换控制位，总容量多少？②十进制地址 3200 在直接映射、二路组相联下分别去哪里？③直接映射时怎样访问 0123456H？",
+      "options": [],
+      "images": [],
+      "answer": "①4256 bit，即 532 B。②直接映射到第 2 行，二路映射到第 2 组（第 4 或 5 行，均从 0 编号）。③标记 91AH，行号 1，块内偏移 16H。",
+      "analysis": "28 位地址划为 19/3/6 位。每行占 512 + 19 + 1 位。块号 3200 / 64 = 50，分别对 8 和 4 取模。对 0123456H 读取第 1 行，若有效且标记相等，取偏移 22 的字节，否则调入对应主存块。",
+      "keyPointIds": [
+        "ch04-kp09"
+      ]
+    },
+    {
+      "id": "q-ch04-049",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第154页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "CRC"
+      ],
+      "stem": "信息位为 1100，生成多项式为 $G(x)=x^3+x+1$。求 CRC 码。",
+      "options": [],
+      "images": [],
+      "answer": "余数 010，发送码字 1100010。",
+      "analysis": "生成多项式对应 1011，先补 3 个零。模 2 除法依次得到 1100000 → 0111000 → 0010100 → 0000010。把余数补足三位，拼在数据后。",
+      "keyPointIds": [
+        "ch04-kp10"
+      ]
+    },
+    {
+      "id": "q-ch04-050",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第4章存储器.pdf · 第169页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "FIFO",
+        "LRU"
+      ],
+      "stem": "程序有 5 个虚页，页地址流为 2、3、2、1、5、2、4、5、3、2、5、2。初始 3 个页框为空，采用全相联映射。给出 FIFO 和 LRU 的替换过程及命中率。",
+      "options": [],
+      "images": [],
+      "answer": "FIFO 在第 3、8、10 次命中，命中率 3/12 = 25%。LRU 在第 3、6、8、11、12 次命中，命中率 5/12 ≈ 41.67%。",
+      "analysis": "用连续数字表示从最先淘汰到最后淘汰的页。FIFO 为 2 → 23 → 23 → 231 → 315 → 152 → 524 → 524 → 243 → 243 → 435 → 352。LRU 为 2 → 23 → 32 → 321 → 215 → 152 → 524 → 245 → 453 → 532 → 325 → 352。只有 LRU 在命中时更新顺序。",
+      "keyPointIds": [
+        "ch04-kp12"
+      ]
+    },
+    {
+      "id": "q-ch04-051",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第173页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "TLB"
+      ],
+      "stem": "（2010 年统考）在地址映射和缓存保持一致的情况下，一次访存不可能出现哪种组合？",
+      "options": [
+        "A. TLB、Cache、Page 均未命中",
+        "B. TLB 未命中，Cache、Page 命中",
+        "C. TLB 命中，Cache 未命中，Page 命中",
+        "D. TLB、Cache 命中，Page 未命中"
+      ],
+      "images": [],
+      "answer": "D",
+      "analysis": "TLB 命中意味着存在当前有效的驻留页映射，与 Page 未命中矛盾。",
+      "keyPointIds": [
+        "ch04-kp12"
+      ]
+    },
+    {
+      "id": "q-ch04-052",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第174页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "地址转换"
+      ],
+      "stem": "（2022 年统考）主存地址 24 位，虚拟空间 4 GB，页大小 4 KB，按字节编址。页表三行（十进制虚页号、实页号、存在位）为（82，024H，0）、（129，180H，1）、（130，018H，1）。访问虚拟地址 00082840H 的结果是什么？",
+      "options": [
+        "A. 024840H",
+        "B. 180840H",
+        "C. 018840H",
+        "D. 缺页异常"
+      ],
+      "images": [],
+      "answer": "C",
+      "analysis": "页内偏移占 12 位，为 840H。虚页号 82H 等于十进制 130，对应实页 018H 且存在位为 1，拼接为 018840H。",
+      "keyPointIds": [
+        "ch04-kp12"
+      ]
+    },
+    {
+      "id": "q-ch04-053",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第175页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "缺页"
+      ],
+      "stem": "关于缺页处理，下列叙述错误的是哪项？",
+      "options": [
+        "A. 对应页表项存在位为 0 时发生缺页",
+        "B. 缺页是外部中断，需要操作系统处理",
+        "C. 调入已换出的页时需根据磁盘地址读数据",
+        "D. 处理完后需重新执行发生缺页的指令"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "缺页由正在执行的访存指令同步引起，属于内部异常。调页完成并更新映射后可以重新执行。",
+      "keyPointIds": [
+        "ch04-kp12"
+      ]
+    },
+    {
+      "id": "q-ch04-054",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "4-0存储器概述.pdf · 第5页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "存储墙",
+        "存储层次"
+      ],
+      "stem": "为什么 CPU 越快，存储器越容易成为瓶颈？若一次主存读取的延迟不变而 CPU 时钟周期减半，等待周期数如何变化？",
+      "options": [],
+      "images": [],
+      "answer": "处理器速度与主存访问速度的提升不同步。忽略取整时，等待周期数变为原来的两倍。",
+      "analysis": "等待周期数约等于访存延迟除以时钟周期。Cache 通过利用访问局部性减少访问主存的次数，缓解这一问题。",
+      "keyPointIds": [
+        "ch04-kp01"
+      ]
+    },
+    {
+      "id": "q-ch04-055",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "4-0存储器概述.pdf · 第9–11页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "存储介质",
+        "存取方式",
+        "易失性"
+      ],
+      "stem": "如何从存储介质、掉电后数据是否保留、访问时间是否依赖物理位置三个角度，区分 DRAM、磁带和机械硬盘？",
+      "options": [],
+      "images": [],
+      "answer": "DRAM 用半导体电路存储，掉电丢失，属于随机存取。磁带和机械硬盘均用磁介质，掉电可保留数据。磁带顺序存取，机械硬盘直接存取。",
+      "analysis": "随机存取模型中，一次访问时间与所选地址基本无关。磁带要顺次定位，磁盘先寻道再等待目标扇区转到磁头下方。判断易失性还要看具体器件，例如半导体 Flash 也能断电保存数据。",
+      "keyPointIds": [
+        "ch04-kp01"
+      ]
+    },
+    {
+      "id": "q-ch04-056",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第86页；4-3第4章存储器.pdf · 第85页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "汉明码",
+        "检测位"
+      ],
+      "stem": "为 n 位信息构造可纠正一位错误的汉明码，检测位的个数、位置和取值分别如何确定？",
+      "options": [],
+      "images": [],
+      "answer": "取满足 $2^k\\ge n+k+1$ 的最小整数 k。检测位放在从 1 开始编号的第 1、2、4、8 等 2 的幂次位置，每位按其校验组的奇偶要求取值。",
+      "analysis": "需要区分无错及 n+k 个单错位置。第 $2^i$ 位检查所有编号的二进制表示中第 i 位为 1 的位置，最低位编号为 0。偶校验要求组内各位异或为 0。",
+      "keyPointIds": [
+        "ch04-kp10"
+      ]
+    },
+    {
+      "id": "q-ch04-057",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第104、108–109页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "Cache",
+        "读命中",
+        "缺失处理"
+      ],
+      "stem": "主存块与 Cache 行的数据区为什么通常等长？CPU 读数据时，命中、未命中且有空行、未命中且候选行已满时分别怎么处理？",
+      "options": [],
+      "images": [],
+      "answer": "等长便于整块调入且块内偏移不变。命中时直接按偏移读。未命中且有可用空行时装入目标块。候选行已满时先选出替换行再装入。",
+      "analysis": "按地址映射找到候选行，比较有效位和标记。若采用写回法，替换脏行前还需把被改写的内容写回下一级存储器。",
+      "keyPointIds": [
+        "ch04-kp08"
+      ]
+    },
+    {
+      "id": "q-ch04-058",
+      "chapterId": "ch04",
+      "chapterTitle": "第4章 存储器",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第4章存储器.pdf · 第144页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "磁盘",
+        "格式化容量"
+      ],
+      "stem": "磁盘有 4 个记录面，每面 306 条磁道，每道 17 个扇区，每扇区 512 B。求格式化容量，以字节及 MiB 表示。",
+      "options": [],
+      "images": [],
+      "answer": "10 653 696 B，约 10.16 MiB。",
+      "analysis": "用户可用字节数为 4 × 306 × 17 × 512。除以 1 048 576 换算为 MiB。非格式化容量还包含扇区控制信息等开销。",
+      "keyPointIds": [
+        "ch04-kp11"
       ]
     },
     {
@@ -1405,7 +2921,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "简答题",
       "difficulty": 2,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第12页 · 例7",
       "reviewSet": "classic-examples",
       "tags": [
         "例7",
@@ -1418,9 +2934,7 @@
       "answer": "（1）**与被中断程序的关系**：中断服务程序与被中断的现行程序相互独立、无确定关系；子程序与调用它的程序同属一个程序的两部分。\n（2）**产生方式**：除软中断外，中断通常由随机事件引起；子程序调用由 CALL 指令引起，是程序行为。\n（3）**入口地址来源**：中断服务程序入口可由硬件向量法产生向量地址再查表得到；子程序入口由 CALL 指令中的地址码直接给出。\n（4）**断点保护**：两者都要保护断点，但中断由**中断隐指令**完成，子程序由 CALL 指令本身完成。\n（5）**判优**：多个中断同时请求时需仲裁（硬件排队或屏蔽字）；子程序调用一般无此操作。\n（6）**现场保护**：中断服务程序和子程序中都需保护/恢复寄存器内容。",
       "analysis": "答题抓三条主线：是否同一程序、入口如何得到、断点由谁保护；再补随机性、判优、现场保护。最易漏的是“断点保护由中断隐指令完成”这一条，这是中断与子程序在硬件行为上的本质差别。",
       "keyPointIds": [
-        "ch05-kp04",
-        "ch05-kp05",
-        "ch05-kp08"
+        "ch05-kp05"
       ]
     },
     {
@@ -1429,7 +2943,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "简答题",
       "difficulty": 2,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第13页 · 例8",
       "reviewSet": "classic-examples",
       "tags": [
         "例8",
@@ -1439,15 +2953,18 @@
       "stem": "结合 DMA 接口电路图，以输入为例，说明 DMA 的传送过程。",
       "options": [],
       "images": [
+        "images/io-system-slide-049.png",
         "images/classic-examples-slide-013.png"
       ],
       "answer": "DMA 完整工作过程包括预处理、数据传送、后处理三个阶段。以输入为例，传送过程如下：\n（1）设备准备好一个字，发出选通信号，把该字写入 DMA 的数据缓冲寄存器 BR，表示 BR 已满；\n（2）同时设备向 DMA 接口发出 DMA 请求 DREQ；\n（3）DMA 接口向 CPU 发出总线请求 HRQ，申请总线控制权；\n（4）CPU 发出总线响应 HLDA，允许 DMA 接口接管总线；\n（5）DMA 接口把主存地址寄存器中的地址送上地址总线，并命令存储器写；\n（6）DMA 接口向设备发 DACK，通知设备已被授予一个 DMA 周期，为交换下一个字做准备；\n（7）DMA 接口把数据缓冲寄存器 BR 的内容送上数据总线；\n（8）主存把数据总线上的信息写入地址总线指定的存储单元；\n（9）修改主存地址和字计数值；\n（10）判断数据块是否传送结束：未结束则继续传送；已结束则向 CPU 发中断请求，标志数据块传送完成。",
       "analysis": "记忆主线：设备→BR→DREQ→HRQ→HLDA→地址上总线→DACK→数据上总线→写主存→改地址与计数→判结束。核心特征是“数据传送不经过 CPU，由 DMA 硬件直接控制”，CPU 只在预处理（预置参数）和后处理（中断处理）阶段介入。",
       "keyPointIds": [
-        "ch05-kp06",
-        "ch05-kp07",
-        "ch05-kp03"
-      ]
+        "ch05-kp07"
+      ],
+      "relatedKeyPointIds": [
+        "ch05-kp06"
+      ],
+      "promptImageCount": 1
     },
     {
       "id": "q-ch05-003",
@@ -1455,7 +2972,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第20页",
       "reviewSet": "final-review",
       "tags": [
         "2016真题",
@@ -1471,9 +2988,11 @@
       "answer": "（1）每字符需 1 位起始位 + 7 位数据位 + 1 位奇校验位 + 1 位停止位 = **10 位**。\n从启动到字符送入端口需 0.5ms，故每秒最多送入 $1\\text{ s}/0.5\\text{ ms}=2000$ 个字符。\n\n（2）时钟周期 $=1/50\\text{MHz}=20$ ns。\n一个字符的传送时间包括：设备送字符到端口的时间 $0.5\\text{ms}/20\\text{ns}=25000$ 个时钟周期；中断响应 10 个时钟周期；中断服务程序前 15 条指令 $15\\times4=60$ 个时钟周期。\n单字符 $\\approx25000+10+60=25070$ 个时钟周期；\n读 1000 个字符所需时间 $\\approx1000\\times25070=2.507\\times10^{7}$ 个时钟周期。\n\nCPU 用于一次中断的时间 = 中断响应 10 + 服务程序 $20\\times4=80$，共 90 个时钟周期；\n1000 个字符 CPU 总开销 $=1000\\times(10+80)=9\\times10^{4}$ 个时钟周期。\n\n中断响应阶段 CPU 完成：①**确定中断源**（发 INTA 读取当前最高优先级中断源编码）；②**关中断**（中断允许触发器 IE 清 0）；③**保护断点**（PC 内容入栈）；④**转中断服务程序入口**（按中断源编码转入相应入口）。",
       "analysis": "三问对应三个易考点：①一帧位数必须算齐起始位、数据位、校验位、停止位；②“完成整个任务的时间”是设备慢速传送主导（25000 周期），远大于 CPU 中断开销（90 周期），二者要分别计算；③中断响应阶段只做隐指令四件事，而“保护现场、开中断、恢复现场”属于服务程序阶段，不能混入。另注意单位换算：0.5ms/20ns 中 1ms = 10^6 ns。",
       "keyPointIds": [
-        "ch05-kp04",
-        "ch05-kp05",
         "ch05-kp08"
+      ],
+      "relatedKeyPointIds": [
+        "ch05-kp03",
+        "ch05-kp04"
       ]
     },
     {
@@ -1482,7 +3001,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第22页",
       "reviewSet": "final-review",
       "tags": [
         "2018真题",
@@ -1496,9 +3015,11 @@
       "answer": "（1）缓冲寄存器 32 位 = 4 B。设备 A 准备 32 位数据所需时间 $=4\\text{B}/2\\text{MBps}=2\\mu s$，故**最多每隔 2μs 查询一次**。\n时钟周期 $=2$ ns，平均每条指令 $=4\\times2=8$ ns；每次查询需 10 条指令 $=80$ ns。\n占比 $=80\\text{ ns}/2\\mu s=80/2000=4\\%$（或用频率法：每次 40 个时钟周期，每秒查询 0.5M 次，$40\\times0.5M/500M=4\\%$）。\n\n（2）**不能**。中断响应与处理至少 $400\\times2\\text{ns}=800$ ns；设备 B 准备 32 位数据只需 $4\\text{B}/40\\text{MBps}=100$ ns $<800$ ns，即数据在 CPU 处理完上一次中断前就会被新数据覆盖而丢失。（频率法：处理中断频率至多 $500/400=1.25$ MHz，而 B 送数频率 $40\\text{MBps}/4\\text{B}=10$ MHz $>1.25$ MHz。）\n\n（3）每块传送时间 $=1000\\text{B}/40\\text{MBps}=25\\mu s$；CPU 每次预处理+后处理 $=500\\times2\\text{ns}=1\\mu s$。\n占比最大 $=1\\mu s/25\\mu s=4\\%$（频率法：每秒 DMA 至多 $40\\text{MB}/1000\\text{B}=0.04$ M 次，$0.04M\\times500/500M=4\\%$）。",
       "analysis": "三类方式的判据统一为“设备产生数据/请求的速率”与“CPU 能服务的速率”之比：查询要保证查询间隔 ≤ 缓冲区被填满的时间；中断要保证中断服务时间 < 下一次数据到达间隔；DMA 只需计入预处理与后处理。注意 2MBps 表示 2MB/s，B 表示 Byte；1μs = 1000ns。三问答案依次为 2μs、4%；不能（100ns<800ns）；4%。",
       "keyPointIds": [
-        "ch05-kp04",
-        "ch05-kp06",
         "ch05-kp08"
+      ],
+      "relatedKeyPointIds": [
+        "ch05-kp03",
+        "ch05-kp07"
       ]
     },
     {
@@ -1507,7 +3028,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "程序查询",
@@ -1529,7 +3050,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "中断",
@@ -1542,8 +3063,7 @@
       "answer": "**处理过程**：\n① **中断请求**：设备就绪/出错时置中断请求触发器，向 CPU 发 INTR；\n② **中断判优**：多个请求同时存在时由排队器选出最高优先级；\n③ **中断响应**：当前指令执行结束后，CPU 发 INTA，执行中断隐指令——关中断、保护断点（PC 入栈）、引出中断服务程序；\n④ **中断服务**：保护现场 → 设备服务（输入/输出数据）→ 恢复现场 → 开中断 → 中断返回。\n\n**程序中断接口电路组成**：中断请求触发器与中断屏蔽触发器、中断判优（排队）电路、中断向量地址形成部件、设备选择电路、数据缓冲寄存器、命令与状态寄存器、控制逻辑。",
       "analysis": "注意区分“中断响应”（硬件隐指令，4 件事）与“中断服务”（软件服务程序）。屏蔽触发器用于实现多重中断的优先级控制；向量地址形成部件把中断源编码转换为入口地址（或向量地址）。",
       "keyPointIds": [
-        "ch05-kp04",
-        "ch05-kp03"
+        "ch05-kp04"
       ]
     },
     {
@@ -1552,7 +3072,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "中断服务程序",
@@ -1573,7 +3093,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "DMA",
@@ -1585,9 +3105,7 @@
       "answer": "① **申请与接管总线**：向 CPU 发总线请求 HRQ，接受 CPU 的总线响应 HLDA，接管总线控制权；\n② **地址与计数管理**：发出主存地址、每传送一个字自动修改地址并减字计数；\n③ **数据缓冲与传送**：通过数据缓冲寄存器在设备与主存之间直接传送数据，传送过程不经过 CPU；\n④ **传送方向与设备控制**：指明输入/输出方向，向设备发 DMA 应答 DACK，选择设备；\n⑤ **结束处理**：数据块传送完毕时向 CPU 发中断请求，通知 CPU 做后处理。",
       "analysis": "一句话：DMA 接口代替 CPU 完成“地址给出、数据搬运、计数判断”三类工作，从而把 CPU 从逐字传送中解放出来。区分“功能”与“组成”：功能回答“能做什么”，组成回答“由哪些部件构成”。",
       "keyPointIds": [
-        "ch05-kp07",
-        "ch05-kp06",
-        "ch05-kp02"
+        "ch05-kp07"
       ]
     },
     {
@@ -1596,7 +3114,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "DMA",
@@ -1608,9 +3126,7 @@
       "answer": "① **主存地址寄存器 AR**：存放要访问的主存地址，每传送一个字自动加 1；\n② **字计数器 WC**：存放待传送的字数，每传送一个字减 1，为 0 时结束；\n③ **数据缓冲寄存器 BR**：暂存设备与主存之间传送的数据；\n④ **设备地址寄存器 DAR**：存放设备地址（选择型接口中用于选择设备）；\n⑤ **中断机构**：传送结束时产生中断请求；\n⑥ **控制/状态逻辑与时序电路**：产生 DMA 请求、总线请求、DACK，控制传送时序与方向。",
       "analysis": "记忆口诀：地址（AR）、计数（WC）、缓冲（BR）、设备（DAR）、中断、时序控制。选择型 DMA 接口物理上可连多个设备但逻辑上只服务一个；多路型接口可同时为多个设备服务（分时）。",
       "keyPointIds": [
-        "ch05-kp06",
-        "ch05-kp07",
-        "ch05-kp02"
+        "ch05-kp07"
       ]
     },
     {
@@ -1619,7 +3135,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "简答题",
       "difficulty": 1,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "DMA",
@@ -1631,8 +3147,7 @@
       "answer": "DMA 工作过程分为三个阶段：\n**① 预处理**：CPU 执行几条 I/O 指令，向 DMA 接口预置传送方向、主存起始地址（送入 AR）、设备地址（送入 DAR）、传送字数（送入 WC），并启动设备。\n**② 数据传送**：设备每准备好一个字就发 DMA 请求，DMA 接口向 CPU 申请总线；获得总线后，把主存地址送地址总线、在设备与主存之间直接传送一个数据，然后修改主存地址、字计数器减 1，并判断是否结束。此阶段不需要 CPU 参与，可与 CPU 访存交替（周期挪用）或成块占用总线。\n**③ 后处理**：数据块传送完后，DMA 接口向 CPU 发中断请求；CPU 执行中断服务程序，校验数据、决定是否继续传送并做结束处理。",
       "analysis": "三阶段框架：预处理（CPU 介入）→ 数据传送（DMA 硬件介入，CPU 不介入）→ 后处理（CPU 介入）。与例 8 的区别：例 8 是结合接口电路逐拍描述输入过程，本题是按阶段概括，两者互补而非重复。",
       "keyPointIds": [
-        "ch05-kp07",
-        "ch05-kp06"
+        "ch05-kp07"
       ]
     },
     {
@@ -1641,7 +3156,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "简答题",
       "difficulty": 3,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "程序查询",
@@ -1656,9 +3171,7 @@
       "answer": "| 比较项 | 程序查询 | 程序中断 | DMA |\n| --- | --- | --- | --- |\n| 数据传送 | CPU 执行 I/O 指令，逐字传送 | CPU 执行服务程序，逐字传送 | 硬件直接控制，成块传送 |\n| CPU 参与程度 | 全程参与、原地等待 | 每字一次中断，参与服务 | 仅预处理和后处理参与 |\n| CPU 与设备关系 | 串行 | 并行 | 并行（可周期挪用总线） |\n| 响应时机 | 随时查询 | 指令执行结束时响应 | 存取周期结束时响应 |\n| 优先级 | 无 | 较低 | 较高 |\n| 数据传送率 | 很低 | 较低 | 很高 |\n| 适用场合 | 慢速、少量设备 | 中低速、随机请求设备 | 高速、成块传送设备（磁盘等） |\n| 异常处理能力 | 弱 | 强 | 弱（主要做传送） |",
       "analysis": "主线：CPU 介入越少、并行度越高，效率越高。程序查询是“CPU 等设备”，中断是“设备通知 CPU”，DMA 是“硬件替 CPU 搬运”。注意 DMA 响应在存取周期结束时、优先级高于中断；中断方式能处理复杂异常而 DMA 不能，这是 DMA 不能完全取代中断的原因（所以 DMA 结束仍要靠中断做后处理）。",
       "keyPointIds": [
-        "ch05-kp08",
-        "ch05-kp03",
-        "ch05-kp04"
+        "ch05-kp08"
       ]
     },
     {
@@ -1667,12 +3180,12 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "第5章输入输出系统.pptx",
+      "source": "第5章输入输出系统.pptx · 第30页 · 例5.1",
       "reviewSet": "chapter-slides",
       "tags": [
         "程序查询",
         "时间比率",
-        "例题5.1"
+        "例5.1"
       ],
       "stem": "在程序查询方式的输入输出系统中，假设不考虑处理时间，每一次查询操作需要 100 个时钟周期，CPU 的时钟频率是 50MHz。现有鼠标和硬盘两个设备，而且 CPU 必须每秒对鼠标进行 30 次查询；硬盘以 32 位字长为单位传输数据，即每 32 位被 CPU 查询一次，传输率为 2MBps。求 CPU 对这两个设备查询所花的时间比率，由此可以得出什么结论？",
       "options": [],
@@ -1680,8 +3193,7 @@
       "answer": "CPU 每秒可提供的时钟周期数 $=50\\times10^{6}$。\n**鼠标**：每秒查询 30 次，花费 $30\\times100=3000$ 个时钟周期，占比 $=3000/5\\times10^{7}=0.006\\%$，可忽略。\n**硬盘**：每 32 位（4B）查询一次，每秒查询次数 $=2\\text{MBps}/4\\text{B}=5\\times10^{5}$ 次，花费 $5\\times10^{5}\\times100=5\\times10^{7}$ 个时钟周期，占比 $=5\\times10^{7}/5\\times10^{7}=100\\%$。\n**结论**：硬盘若采用程序查询方式，CPU 将 100% 被查询占用，无法再做其他工作，故低速设备（鼠标）可用程序查询，高速设备（硬盘）必须改用中断或 DMA 方式。",
       "analysis": "计算套路：先求“每秒需要查询多少次”（传输率 ÷ 每次传送的数据量），再乘“每次查询的时钟周期数”，最后除以主频得到占比。本题结果恰好 100%，说明程序查询对高速设备完全不可行，这是引入中断与 DMA 的直接动因。",
       "keyPointIds": [
-        "ch05-kp03",
-        "ch05-kp08"
+        "ch05-kp03"
       ]
     },
     {
@@ -1690,7 +3202,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "单选题",
       "difficulty": 2,
-      "source": "第5章输入输出系统.pptx",
+      "source": "第5章输入输出系统.pptx · 第61页",
       "reviewSet": "chapter-slides",
       "tags": [
         "中断",
@@ -1708,7 +3220,6 @@
       "answer": "A",
       "analysis": "缓冲寄存器 32 位 = 4 B，每秒中断次数 $=50\\text{KB/s}\\div4\\text{B}=12500$ 次；每秒中断开销 $=12500\\times1000=1.25\\times10^{7}$ 个时钟周期；占比 $=1.25\\times10^{7}/1\\times10^{9}=1.25\\%$，选 A。",
       "keyPointIds": [
-        "ch05-kp04",
         "ch05-kp08"
       ]
     },
@@ -1718,7 +3229,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "单选题",
       "difficulty": 2,
-      "source": "第5章输入输出系统.pptx",
+      "source": "第5章输入输出系统.pptx · 第62页",
       "reviewSet": "chapter-slides",
       "tags": [
         "异常与中断",
@@ -1735,9 +3246,7 @@
       "answer": "D",
       "analysis": "异常（内中断）在指令执行过程中检测，A 正确；外部中断在一条指令执行结束时检测，B 正确；开中断时检测到请求即响应，C 正确。中断结束由**中断服务程序执行中断返回指令**完成，外部设备并不向 CPU 发送“中断结束信号”，D 错误，故选 D。",
       "keyPointIds": [
-        "ch05-kp08",
-        "ch05-kp04",
-        "ch05-kp05"
+        "ch05-kp04"
       ]
     },
     {
@@ -1746,7 +3255,7 @@
       "chapterTitle": "第5章 输入输出系统",
       "type": "单选题",
       "difficulty": 3,
-      "source": "第5章输入输出系统.pptx",
+      "source": "第5章输入输出系统.pptx · 第63页",
       "reviewSet": "chapter-slides",
       "tags": [
         "DMA",
@@ -1774,20 +3283,21 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第5章输入输出系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
-        "中断隐指令"
+        "中断请求",
+        "接口电路"
       ],
-      "stem": "中断隐指令完成的操作是（　）。",
+      "stem": "程序中断方式下，设备已准备好数据且未被屏蔽。收到 CPU 的中断查询信号时，接口电路应完成哪项操作？",
       "options": [
-        "A. 保护现场、恢复现场、开中断",
-        "B. 关中断、保护断点、引出中断服务程序",
-        "C. 保护断点、保护现场、中断返回",
-        "D. 判优、编码、向量地址形成"
+        "A. 直接执行中断服务程序",
+        "B. 置中断请求标志，向 CPU 请求中断",
+        "C. 将程序计数器压栈",
+        "D. 保存全部通用寄存器"
       ],
       "images": [],
       "answer": "B",
-      "analysis": "中断隐指令由硬件在中断响应阶段自动执行，完成三件事：关中断、保护断点（PC 入栈）、引出中断服务程序（形成向量地址并转入入口）。它没有对应的机器指令，故称“隐指令”。保护现场、恢复现场、开中断、中断返回属于中断服务程序（软件）完成的操作。",
+      "analysis": "在课件的接口电路中，完成标志 D 为 1、屏蔽标志 MASK 为 0 时，查询信号使请求触发器 INTR 置 1。保存断点和执行服务程序属于 CPU 响应及处理阶段。",
       "keyPointIds": [
         "ch05-kp04"
       ]
@@ -1799,7 +3309,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第5章输入输出系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "DMA",
         "优先级"
@@ -1813,9 +3323,7 @@
       "answer": "正确",
       "analysis": "DMA 请求用于高速设备成块传送，若得不到及时响应数据会丢失，故其优先级高于中断请求；DMA 响应发生在**存取周期结束时**，而中断响应发生在**指令执行结束时**。这也是 DMA 传送率远高于中断方式的原因之一。",
       "keyPointIds": [
-        "ch05-kp06",
-        "ch05-kp04",
-        "ch05-kp08"
+        "ch05-kp06"
       ]
     },
     {
@@ -1825,7 +3333,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第5章输入输出系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "中断向量",
         "入口地址"
@@ -1841,9 +3349,7 @@
       "answer": "B",
       "analysis": "硬件向量法：中断判优电路产生中断源编码（向量地址），CPU 用该向量地址访问向量表，取出对应中断服务程序的入口地址并送入 PC。A 是子程序调用方式；C 是某些机器保存断点的约定地址，不是入口来源。",
       "keyPointIds": [
-        "ch05-kp05",
-        "ch05-kp04",
-        "ch05-kp08"
+        "ch05-kp04"
       ]
     },
     {
@@ -1853,7 +3359,7 @@
       "type": "填空题",
       "difficulty": 1,
       "source": "第5章输入输出系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "I/O方式",
         "基本概念"
@@ -1864,8 +3370,7 @@
       "answer": "**程序查询方式**、**程序中断方式**、**DMA 方式**",
       "analysis": "按 CPU 介入程度由多到少排列：程序查询（全程等待）→ 程序中断（每字中断）→ DMA（硬件成块传送）。此外还有通道方式、I/O 处理机方式等更高层次的自治控制方式。",
       "keyPointIds": [
-        "ch05-kp01",
-        "ch05-kp02"
+        "ch05-kp01"
       ]
     },
     {
@@ -1875,7 +3380,7 @@
       "type": "判断题",
       "difficulty": 1,
       "source": "第5章输入输出系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "程序查询"
       ],
@@ -1888,8 +3393,54 @@
       "answer": "正确",
       "analysis": "程序查询方式中 CPU 启动设备后进入循环查询状态，设备未就绪时 CPU 原地空转，不能做其他工作，因此 CPU 与设备串行、效率低。这正是中断方式（CPU 与设备并行）要解决的问题。",
       "keyPointIds": [
-        "ch05-kp03",
-        "ch05-kp08"
+        "ch05-kp03"
+      ]
+    },
+    {
+      "id": "q-ch05-021",
+      "chapterId": "ch05",
+      "chapterTitle": "第5章 输入输出系统",
+      "type": "单选题",
+      "difficulty": 1,
+      "source": "第5章输入输出系统.pptx · 第26页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "I/O接口"
+      ],
+      "stem": "（2021 年统考）下列选项中，不属于 I/O 接口的是哪项？",
+      "options": [
+        "A. 磁盘驱动器",
+        "B. 打印机适配器",
+        "C. 网络控制器",
+        "D. 可编程中断控制器"
+      ],
+      "images": [],
+      "answer": "A",
+      "analysis": "磁盘驱动器是外部设备。适配器和控制器负责设备与主机之间的信息传递或控制。",
+      "keyPointIds": [
+        "ch05-kp02"
+      ]
+    },
+    {
+      "id": "q-ch05-022",
+      "chapterId": "ch05",
+      "chapterTitle": "第5章 输入输出系统",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第5章输入输出系统.pptx · 第21页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "I/O接口",
+        "设备选择",
+        "缓冲"
+      ],
+      "stem": "主机和外设之间为什么要设置 I/O 接口？说明接口解决的六类问题。",
+      "options": [],
+      "images": [],
+      "answer": "选择设备、缓冲数据以匹配速度、串并转换、转换电平、传送控制命令和反映设备状态。",
+      "analysis": "例如 CPU 可给指定设备下达读命令，通过状态寄存器了解忙、就绪或中断请求状态，再从缓冲寄存器取走已准备好的数据。",
+      "keyPointIds": [
+        "ch05-kp02"
       ]
     },
     {
@@ -1898,21 +3449,23 @@
       "chapterTitle": "第6章 计算机的运算方法",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第14–15页 · 例9",
       "reviewSet": "classic-examples",
       "tags": [
         "例9",
         "机器数表示范围",
         "定点与浮点"
       ],
-      "stem": "设机器数字长为 16 位，写出下列各种情况下它能表示的数的范围。设机器数采用 1 位符号位，答案均用十进制数表示。\n（1）无符号数；（2）原码表示的定点小数；（3）补码表示的定点小数；（4）补码表示的定点整数；（5）原码表示的定点整数；（6）浮点数格式为阶码 6 位（含 1 位阶符）、尾数 10 位（含 1 位数符），分别写出正数和负数的表示范围（阶码用补码、尾数用补码）。",
+      "stem": "设机器数字长为 16 位，写出下列各种情况下它能表示的数的范围。设机器数采用 1 位符号位，答案均用十进制数表示。\n（1）无符号数；（2）原码表示的定点小数；（3）补码表示的定点小数；（4）补码表示的定点整数；（5）原码表示的定点整数；（6）浮点数的阶码 6 位（含阶符）、尾数 10 位（含数符）。按课件参考答案分别讨论阶码和尾数均用原码、均用补码的情况，写出正负数的范围。原码允许非规格化尾数，补码按课件约定取非零尾数的绝对值至少为 1/2。",
       "options": [],
       "images": [],
-      "answer": "（1）无符号数：$0\\sim 2^{16}-1=0\\sim65535$。\n（2）原码定点小数：$-(1-2^{-15})\\sim+(1-2^{-15})$。\n（3）补码定点小数：$-1\\sim+(1-2^{-15})$（补码可表示 $-1$）。\n（4）补码定点整数：$-2^{15}\\sim+2^{15}-1=-32768\\sim+32767$。\n（5）原码定点整数：$-(2^{15}-1)\\sim+(2^{15}-1)=-32767\\sim+32767$（原码有 $\\pm0$）。\n（6）浮点数：阶码 6 位含阶符 → 阶码数值 5 位，补码范围 $-32\\sim+31$；尾数 10 位含数符 → 数值 9 位。\n最大正数 $=(1-2^{-9})\\times2^{31}$；最小正数 $=2^{-9}\\times2^{-32}$；\n最大负数 $=-2^{-9}\\times2^{-32}$；最小负数 $=-1\\times2^{31}$。",
-      "analysis": "核心是“补码比原码多表示一个负数”：$n$ 位补码整数范围 $-2^{n-1}\\sim2^{n-1}-1$，原码为 $-(2^{n-1}-1)\\sim2^{n-1}-1$；小数同理，补码可达 $-1$，原码只能到 $-(1-2^{-(n-1)})$。浮点部分先算阶码可表示的最大/最小阶，再配尾数最大值 $1-2^{-9}$ 与最小值 $2^{-9}$；补码尾数的最小负数为 $-1$，故最小负数为 $-1\\times2^{31}$。注意课件第 15 页把补码浮点的最小正数、最大负数写成 $2^{-32}$ 量级，其来源是阶码最小值为 $-32$。",
+      "answer": "（1）无符号数：$0\\sim 2^{16}-1=0\\sim65535$。\n（2）原码定点小数：$-(1-2^{-15})\\sim+(1-2^{-15})$。\n（3）补码定点小数：$-1\\sim+(1-2^{-15})$（补码可表示 $-1$）。\n（4）补码定点整数：$-2^{15}\\sim+2^{15}-1=-32768\\sim+32767$。\n（5）原码定点整数：$-(2^{15}-1)\\sim+(2^{15}-1)=-32767\\sim+32767$（原码有 $\\pm0$）。\n（6）设 $M=(1-2^{-9})\\times 2^{31}$，则课件给出的范围如下。\n- 原码正数为 $[2^{-40},M]$，负数为 $[-M,-2^{-40}]$。\n- 补码正数为 $[2^{-33},M]$，负数为 $[-2^{31},-2^{-33}]$。",
+      "analysis": "16 位定点数有符号时，除符号位外有 15 位。原码有正负零，补码则可以多表示一个最小负数。\n浮点数按尾数乘以 2 的阶码次幂计算。原码阶码范围为 $-31$ 到 $31$，最小非零尾数绝对值为 $2^{-9}$。补码阶码范围为 $-32$ 到 $31$，最负尾数为 $-1$。\n注意课件第 15 页对两种编码采用了不同的尾数下限。按该页给出的补码下限，$2^{-1}\\times2^{-32}=2^{-33}$。如果题意改为补码也允许任意非规格化尾数，则最小正数和最大负数分别为 $2^{-41}$ 和 $-2^{-41}$。",
       "keyPointIds": [
-        "ch06-kp01",
         "ch06-kp02"
+      ],
+      "relatedKeyPointIds": [
+        "ch06-kp01"
       ]
     },
     {
@@ -1921,7 +3474,7 @@
       "chapterTitle": "第6章 计算机的运算方法",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第6章计算机的计算方法.pptx",
+      "source": "第6章计算机的计算方法.pptx · 第38页 · 例6.14",
       "reviewSet": "chapter-slides",
       "tags": [
         "定点表示",
@@ -1935,7 +3488,6 @@
       "answer": "二进制形式：$-58=-111010$。\n\n**定点机中（数值部分 10 位）**\n$[x]_{原}=1,0000111010$；\n$[x]_{反}=1,1111000101$；\n$[x]_{补}=1,1111000110$。\n\n**浮点规格化形式**：$-58=-(0.1110100000)\\times2^{6}$，阶码 $+6$ 表示为 $0,0110$。\n$[x]_{原}=0,0110;\\ 1.1110100000$；\n$[x]_{补}=0,0110;\\ 1.0001100000$；\n$[x]_{反}=0,0110;\\ 1.0001011111$。\n\n**阶码用移码、尾数用补码**：阶码移码 $=6+2^{4}=22=1,0110$，故\n$[x]_{阶移、尾补}=1,0110;\\ 1.0001100000$。",
       "analysis": "三步走：①十进制转二进制；②定点表示时补足数值位并按“符号位不变、数值位取反加 1”求反码/补码；③浮点表示时先规格化（尾数绝对值在 $[0.5,1)$），再分别求阶码与尾数的三种码。移码与补码只差符号位（位数相同时移码 = 补码符号位取反），本题 5 位阶码移码为 $10110$。",
       "keyPointIds": [
-        "ch06-kp01",
         "ch06-kp02"
       ]
     },
@@ -1945,12 +3497,13 @@
       "chapterTitle": "第6章 计算机的运算方法",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "第6章计算机的计算方法.pptx",
+      "source": "第6章计算机的计算方法.pptx · 第53页 · 例6.20",
       "reviewSet": "chapter-slides",
       "tags": [
         "补码加减",
         "判溢出",
-        "双符号位"
+        "双符号位",
+        "例6.20"
       ],
       "stem": "设机器数字长为 8 位（含 1 位符号位）。（1）已知 $A=15$，$B=24$，用补码求 $A-B$；（2）判断 $x=+127$、$y=+1$ 的补码相加是否溢出，并说明理由；（3）判断 $x=-128$、$y=-1$ 的补码相加是否溢出。",
       "options": [],
@@ -1958,8 +3511,7 @@
       "answer": "（1）$[A]_{补}=0,0001111$，$[B]_{补}=0,0011000$，$[-B]_{补}=1,1101000$。\n$[A-B]_{补}=[A]_{补}+[-B]_{补}=0,0001111+1,1101000=1,1110111$，\n真值 $A-B=-0001001=-9$（$15-24=-9$，正确）。\n\n（2）$[+127]_{补}=0,1111111$，$[+1]_{补}=0,0000001$，相加得 $1,0000000$。\n两个正数相加结果符号位为 1（变为负数），且数值超出 $+127$，故**发生正溢出**。用双符号位判断：$00,1111111+00,0000001=01,0000000$，双符号位为 $01$，正溢。\n\n（3）$[-128]_{补}=1,0000000$，$[-1]_{补}=1,1111111$，相加得 $10,1111111$，舍去最高位为 $0,1111111=+127$。两个负数相加得正数，故**发生负溢出**。双符号位：$11,0000000+11,1111111=10,1111111$，双符号位 $10$，负溢。",
       "analysis": "补码减法即加负数：$[A-B]_{补}=[A]_{补}+[-B]_{补}$。判溢两法：①单符号位“同号相加结果异号”即溢出（异号相加不可能溢出）；②双符号位（变形补码）$01$ 正溢、$10$ 负溢。注意 $-128$ 的补码是 $10000000$，它是 8 位补码中唯一的“符号位为 1 且数值位全 0”的数，求其相反数会溢出。",
       "keyPointIds": [
-        "ch06-kp05",
-        "ch06-kp01"
+        "ch06-kp05"
       ]
     },
     {
@@ -1968,7 +3520,7 @@
       "chapterTitle": "第6章 计算机的运算方法",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第6章计算机的计算方法.pptx",
+      "source": "第6章计算机的计算方法.pptx · 第64页 · 例6.21",
       "reviewSet": "chapter-slides",
       "tags": [
         "原码一位乘",
@@ -1989,7 +3541,7 @@
       "chapterTitle": "第6章 计算机的运算方法",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第6章计算机的计算方法.pptx",
+      "source": "第6章计算机的计算方法.pptx · 第75页 · 例6.23",
       "reviewSet": "chapter-slides",
       "tags": [
         "补码一位乘",
@@ -2002,8 +3554,7 @@
       "answer": "$[x]_{补}=00.0011$，$[-x]_{补}=11.1101$，$[y]_{补}=11.0101$。\nBooth 判据（看 $y_i y_{i+1}$ 两位）：$01$ 加 $[x]_{补}$，$10$ 加 $[-x]_{补}$，$00$ 或 $11$ 不加，然后右移一位。\n按 $y$ 的相邻两位从低位向高位取 4 组（$y_4y_5,y_3y_4,y_2y_3,y_1y_2$，末位补 $y_5=0$）：依次为 $10,11,01,10$，对应“$+[-x]$、不加、$+[x]$、$+[-x]$”，共做 4 次加/移。\n最终得 $[x\\cdot y]_{补}=1.11011111$。\n真值 $x\\cdot y=-0.00100001$。\n验证：$|x||y|=(3/16)\\times(11/16)=33/256=0.00100001_2$，符号为负，与结果一致。",
       "analysis": "Booth 法与“原码一位乘”的本质区别：**符号位参与运算**，不需要先取绝对值，正负均可统一处理，且加减交替（$01$ 加 $x$、$10$ 减 $x$），运算步数与位数相同。判据中的 $y_{n+1}$ 是附加位，初值为 0。本题 $y=-0.1011$ 的补码为 $1.0101$，故其相邻两位组合依次为 $10,11,01,10$。",
       "keyPointIds": [
-        "ch06-kp07",
-        "ch06-kp06"
+        "ch06-kp07"
       ]
     },
     {
@@ -2012,18 +3563,19 @@
       "chapterTitle": "第6章 计算机的运算方法",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第6章计算机的计算方法.pptx",
+      "source": "第6章计算机的计算方法.pptx · 第84页 · 例6.25",
       "reviewSet": "chapter-slides",
       "tags": [
         "原码除法",
         "加减交替法",
-        "不恢复余数"
+        "不恢复余数",
+        "例6.25"
       ],
-      "stem": "已知 $x=0.1011$，$y=0.1101$，用原码加减交替法（不恢复余数法）求 $[x/y]_{原}$，写出商和余数并验证。",
+      "stem": "已知二进制小数 x = −0.1011、y = −0.1101。用原码加减交替法求商的原码，保留 4 位小数，并用有符号余数验证。",
       "options": [],
       "images": [],
-      "answer": "符号：$0\\oplus0=0$，商为正。$|x|=0.1011$，$|y|=0.1101$。\n规则：先做 $2R-y$；余数为正上商 1、下一步减 $y$；余数为负上商 0、下一步加 $y$（不再恢复余数）。\n\n第 1 次：$2R_0-y=1.0110-0.1101=0.1001$（正）→ $q_1=1$；\n第 2 次：$2R_1-y=1.0010-0.1101=0.0101$（正）→ $q_2=1$；\n第 3 次：$2R_2-y=0.1010-0.1101=-0.0011$（负）→ $q_3=0$；\n第 4 次：$2R_3+y=-0.0110+0.1101=0.0111$（正）→ $q_4=1$。\n\n商 $q=0.1101$；最后余数为正，无需恢复，余数 $r=R_4\\times2^{-4}=0.0111\\times2^{-4}=0.00000111$（即 $7/256$）。\n验证：$0.1101\\times0.1101=0.10101001$，再加余数 $0.00000111$ 得 $0.1011=x$，正确。\n故 $[x/y]_{原}=0.1101$，余数为 $0.00000111$。",
-      "analysis": "加减交替法把恢复余数法的“恢复”并入下一步：余数为负时下一步改为**加**除数而不是减，从而每步只做一次加减，速度更快。要点：①第一步必须做 $2R_0-y$（不能直接 $R_0-y$，否则首位商错）；②共上商 $n$ 次（本题 $n=4$）；③最后余数为负才需 $+y$ 恢复；④余数的实际位数要乘 $2^{-n}$ 缩放。检验恒等式 $x=q\\cdot y+r$ 是防止出错的最好办法。",
+      "answer": "商的原码为 0.1101，余数的绝对值为 0.00000111，带符号余数为 −7/256。",
+      "analysis": "符号位异或得 0。对绝对值运算，暂以 1/16 为单位。先试减 11 − 13 = −2，商的整数位为 0。余数为负时左移后加 13，否则左移后减 13，依次得 9、5、−3、7，商位为 1101。末余数为正，无须恢复。再缩小 16 倍并取被除数的符号，验证 (−13/16) × (13/16) − 7/256 = −11/16。",
       "keyPointIds": [
         "ch06-kp08"
       ]
@@ -2034,7 +3586,7 @@
       "chapterTitle": "第6章 计算机的运算方法",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第6章计算机的计算方法.pptx",
+      "source": "第6章计算机的计算方法.pptx · 第100页 · 例6.27",
       "reviewSet": "chapter-slides",
       "tags": [
         "浮点加减",
@@ -2042,14 +3594,13 @@
         "规格化",
         "例6.27"
       ],
-      "stem": "设 $x=0.1101\\times2^{2}$，$y=0.1011\\times2^{1}$，阶码取 3 位（含 1 位阶符，用补码），尾数取 6 位（含 1 位数符，用补码），求 $x+y$。",
+      "stem": "设 $x=0.1101\\times2^{2}$，$y=0.1011\\times2^{1}$，阶码取 3 位（另有 1 位阶符，用补码），尾数取 6 位（另有 1 位数符，用补码），求 $x+y$。",
       "options": [],
       "images": [],
-      "answer": "写成补码形式：$[x]_{补}=00,010;\\ 00.110100$，$[y]_{补}=00,001;\\ 00.101100$。\n\n① **对阶**：$\\Delta j=j_x-j_y=2-1=1>0$，小阶向大阶看齐，$y$ 的阶码加 1、尾数右移 1 位：\n$[y]_{补}'=00,010;\\ 00.010110$。\n② **尾数求和**：$00.110100+00.010110=01.001010$，双符号位为 $01$，**尾数溢出**，需右规。\n③ **右规**：尾数右移 1 位得 $00.100101$，阶码加 1 得 $00,011$。\n④ **舍入**：右移时移出的最低位为 0，无精度损失，无需舍入。\n⑤ **判溢**：阶码 3 位补码范围 $-4\\sim+3$，阶码 $+3$ 未溢出。\n\n结果：$[x+y]_{补}=00,011;\\ 00.100101$，即 $x+y=0.100101\\times2^{3}=4.625$。\n验证：$0.1101\\times4=3.25$，$0.1011\\times2=1.375$，$3.25+1.375=4.625$，正确。",
+      "answer": "写成补码形式：$[x]_{补}=00,010;\\ 00.110100$，$[y]_{补}=00,001;\\ 00.101100$。\n\n① **对阶**：$\\Delta j=j_x-j_y=2-1=1>0$，小阶向大阶看齐，$y$ 的阶码加 1、尾数右移 1 位：\n$[y]_{补}'=00,010;\\ 00.010110$。\n② **尾数求和**：$00.110100+00.010110=01.001010$，双符号位为 $01$，**尾数溢出**，需右规。\n③ **右规**：尾数右移 1 位得 $00.100101$，阶码加 1 得 $00,011$。\n④ **舍入**：右移时移出的最低位为 0，无精度损失，无需舍入。\n⑤ **判溢**：阶码连同阶符共 4 位，补码范围 $-8\\sim+7$，阶码 $+3$ 未溢出。\n\n结果：$[x+y]_{补}=00,011;\\ 00.100101$，即 $x+y=0.100101\\times2^{3}=4.625$。\n验证：$0.1101\\times4=3.25$，$0.1011\\times2=1.375$，$3.25+1.375=4.625$，正确。",
       "analysis": "浮点加减五步：对阶 → 尾数求和 → 规格化（左规/右规）→ 舍入 → 判溢出。本题两个关键点：①对阶总是“小阶向大阶看齐”，尾数右移会丢失低位精度；②双符号位出现 $01$ 说明尾数绝对值 ≥1，必须右规（尾数右移 1 位、阶码加 1），而不是判为溢出——只有阶码超出可表示范围才是真溢出。",
       "keyPointIds": [
-        "ch06-kp10",
-        "ch06-kp02"
+        "ch06-kp10"
       ]
     },
     {
@@ -2058,8 +3609,8 @@
       "chapterTitle": "第6章 计算机的运算方法",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "第6章计算机的计算方法.pptx",
-      "reviewSet": "chapter-slides",
+      "source": "第6章计算机的计算方法.pptx · 考点自测",
+      "reviewSet": "",
       "tags": [
         "IEEE754",
         "浮点编码"
@@ -2081,7 +3632,7 @@
       "chapterTitle": "第6章 计算机的运算方法",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第6章计算机的计算方法.pptx",
+      "source": "第6章计算机的计算方法.pptx · 第34页",
       "reviewSet": "chapter-slides",
       "tags": [
         "浮点格式设计",
@@ -2094,7 +3645,6 @@
       "answer": "要表示的最大绝对值为 30000，而 $2^{14}=16384<30000<32768=2^{15}$，故阶码可表示的最大阶至少为 15，即阶码数值位 $j$ 需满足 $2^{j}-1\\ge15$，得 $j\\ge4$，取 $j=4$（阶码共 5 位，含 1 位阶符）。\n总位数 24 = 阶符 1 + 阶码数值 4 + 数符 1 + 尾数数值位，故尾数数值位 $=24-1-4-1=18$，尾数共 **19 位**（含 1 位数符）。\n结论：**阶码 5 位（含 1 位阶符），尾数 19 位（含 1 位数符）**，此时可表示的最大正数为 $(1-2^{-18})\\times2^{15}\\approx32767>30000$，且尾数精度最高。",
       "analysis": "思路：先由“数值范围”定阶码，再由“总位数 − 阶码位 − 两个符号位”定尾数。要求“保证最大精度”意味着在满足范围的前提下阶码取最少位数、把剩余位全给尾数。易错：忘记阶符、数符各占 1 位；或把 $2^{15}$ 误当作 15 位阶码数值。",
       "keyPointIds": [
-        "ch06-kp01",
         "ch06-kp02"
       ]
     },
@@ -2105,7 +3655,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "移码"
       ],
@@ -2130,7 +3680,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "0 的表示",
         "原码",
@@ -2158,7 +3708,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "补码",
         "表示范围"
@@ -2174,8 +3724,7 @@
       "answer": "B",
       "analysis": "8 位补码整数范围 $-2^{7}\\sim2^{7}-1$，即 $-128\\sim+127$。$-128$ 的补码为 $10000000$，是唯一“符号位为 1、数值位全 0”的数，没有对应的正数，故求它的相反数会溢出。原码的最小整数才是 $-127$。",
       "keyPointIds": [
-        "ch06-kp01",
-        "ch06-kp02"
+        "ch06-kp01"
       ]
     },
     {
@@ -2185,7 +3734,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "算术移位"
       ],
@@ -2198,8 +3747,7 @@
       "answer": "正确",
       "analysis": "算术移位保持符号不变：正数左移/右移补 0；负数补码右移时符号位不变、高位补 1（即补符号位），左移时低位补 0；原码移位只对数值部分操作、符号位不变。逻辑移位则不论符号一律补 0。算术右移相当于除以 2（向下取整）。",
       "keyPointIds": [
-        "ch06-kp04",
-        "ch06-kp01"
+        "ch06-kp04"
       ]
     },
     {
@@ -2209,7 +3757,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "判溢出",
         "双符号位"
@@ -2225,9 +3773,7 @@
       "answer": "B",
       "analysis": "双符号位 $00$ 表示结果为正且无溢出，$11$ 为负且无溢出，$01$ 为正溢出（两正数相加超过最大值），$10$ 为负溢出。最高符号位是真正的符号，次高符号位与它不同即表明溢出。",
       "keyPointIds": [
-        "ch06-kp05",
-        "ch06-kp01",
-        "ch06-kp10"
+        "ch06-kp05"
       ]
     },
     {
@@ -2237,7 +3783,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "IEEE754",
         "格式"
@@ -2263,7 +3809,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "规格化",
         "浮点数"
@@ -2279,8 +3825,7 @@
       "answer": "B",
       "analysis": "原码规格化要求尾数最高数值位为 1，即 $1/2\\le|M|<1$（如 $0.1\\times\\times\\cdots$）。补码规格化判据不同：正数为 $0.1\\times\\cdots$，负数为 $1.0\\times\\cdots$，即符号位与最高数值位相反。规格化的目的是使表示唯一并充分利用有效位数。",
       "keyPointIds": [
-        "ch06-kp02",
-        "ch06-kp10"
+        "ch06-kp02"
       ]
     },
     {
@@ -2290,7 +3835,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "快速进位",
         "并行进位"
@@ -2316,7 +3861,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "Booth",
         "补码乘法"
@@ -2342,7 +3887,7 @@
       "type": "判断题",
       "difficulty": 1,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "原码一位乘"
       ],
@@ -2355,8 +3900,7 @@
       "answer": "正确",
       "analysis": "原码表示下符号与数值分离，故乘法符号位单独异或、数值部分取绝对值做无符号乘，最后拼接。这正是原码乘法的优点（规则简单）与缺点（需取绝对值、符号单独处理）所在。",
       "keyPointIds": [
-        "ch06-kp06",
-        "ch06-kp01"
+        "ch06-kp06"
       ]
     },
     {
@@ -2366,7 +3910,7 @@
       "type": "单选题",
       "difficulty": 3,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "除法",
         "加减交替",
@@ -2383,8 +3927,7 @@
       "answer": "B",
       "analysis": "恢复余数法在余数为负时要先加除数恢复、再左移，多做一次加法；加减交替法利用“余数为负时下一步改为加除数”把恢复操作合并，每步只做一次加减，步数由约 $2n$ 次降为 $n$ 次。它仍有移位与上商，故 A、C、D 错。",
       "keyPointIds": [
-        "ch06-kp08",
-        "ch06-kp09"
+        "ch06-kp08"
       ]
     },
     {
@@ -2394,7 +3937,7 @@
       "type": "填空题",
       "difficulty": 2,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "补码",
         "真值"
@@ -2415,7 +3958,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第6章计算机的计算方法.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "浮点加减",
         "步骤"
@@ -2433,12 +3976,743 @@
       ]
     },
     {
+      "id": "q-ch06-023",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第6页 · 例6.1",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "原码",
+        "例6.1"
+      ],
+      "stem": "已知定点小数的原码为 1.0011，求真值。",
+      "options": [],
+      "images": [],
+      "answer": "−0.0011₂，即 −3/16。",
+      "analysis": "符号位为 1，数值位 0011 表示 1/8 + 1/16。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-024",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第6页 · 例6.2",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "原码",
+        "例6.2"
+      ],
+      "stem": "定点整数的原码为 1,1100，求真值。",
+      "options": [],
+      "images": [],
+      "answer": "−1100₂，即 −12。",
+      "analysis": "逗号将符号位和整数数值位分开，1100₂ = 8 + 4。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-025",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第7页 · 例6.3",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "原码",
+        "例6.3"
+      ],
+      "stem": "定点小数的原码为 0.1101，求真值。",
+      "options": [],
+      "images": [],
+      "answer": "+0.1101₂，即 13/16。",
+      "analysis": "符号位为 0，权值之和为 1/2 + 1/4 + 1/16。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-026",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第7页 · 例6.4",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "原码",
+        "例6.4"
+      ],
+      "stem": "设有 1 位符号位、4 位数值位，写出整数零和小数零的原码。",
+      "options": [],
+      "images": [],
+      "answer": "整数为 0,0000 与 1,0000，小数为 0.0000 与 1.0000。",
+      "analysis": "原码用独立的符号位区分正零与负零。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-027",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第16页 · 例6.5",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码",
+        "例6.5"
+      ],
+      "stem": "定点小数的补码为 0.0001，求真值。",
+      "options": [],
+      "images": [],
+      "answer": "+0.0001₂，即 1/16。",
+      "analysis": "正数原码和补码相同，最低位权为 2 的负四次方。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-028",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第16页 · 例6.6",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码",
+        "例6.6"
+      ],
+      "stem": "定点小数的补码为 1.0001，求真值和原码。",
+      "options": [],
+      "images": [],
+      "answer": "真值 −0.1111₂，即 −15/16，原码为 1.1111。",
+      "analysis": "小数补码的符号位权为 −1，所以真值为 −1 + 1/16。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-029",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第17页 · 例6.7",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码",
+        "例6.7"
+      ],
+      "stem": "整数补码为 1,1110，求真值和原码。",
+      "options": [],
+      "images": [],
+      "answer": "真值为 −2，原码为 1,0010。",
+      "analysis": "5 位补码按无符号数读为 30，再减 32 得 −2。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-030",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第21页 · 例6.8",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "反码",
+        "例6.8"
+      ],
+      "stem": "整数反码为 0,1110，求真值。",
+      "options": [],
+      "images": [],
+      "answer": "+1110₂，即 +14。",
+      "analysis": "正数反码的数值位与原码相同。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-031",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第21页 · 例6.9",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "反码",
+        "例6.9"
+      ],
+      "stem": "整数反码为 1,1110，求真值。",
+      "options": [],
+      "images": [],
+      "answer": "−0001₂，即 −1。",
+      "analysis": "负数反码保留符号位，将数值位逐位取反即可还原绝对值。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-032",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 1,
+      "source": "第6章计算机的计算方法.pptx · 第21页 · 例6.10",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "反码",
+        "例6.10"
+      ],
+      "stem": "设数值位为 4 位，写出整数零和小数零的反码。",
+      "options": [],
+      "images": [],
+      "answer": "整数为 0,0000 与 1,1111，小数为 0.0000 与 1.1111。",
+      "analysis": "正零为全 0，负零为全 1。两者在反码中有不同的编码。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-033",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第23页 · 例6.11",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "表示范围",
+        "例6.11"
+      ],
+      "stem": "8 位机器字分别解释为无符号整数、原码整数、补码整数和反码整数时，真值范围各是多少？",
+      "options": [],
+      "images": [],
+      "answer": "无符号 0～255，原码 −127～127，补码 −128～127，反码 −127～127。",
+      "analysis": "无符号数用满 8 位。原码与反码有两个零，补码把 10000000 用于表示 −128。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-034",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第24页 · 例6.12",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码求负",
+        "例6.12"
+      ],
+      "stem": "已知 y 的补码，怎样直接求 −y 的补码？分别说明正数、负数和边界的处理。",
+      "options": [],
+      "images": [],
+      "answer": "连同符号位在内逐位取反，最低位加 1，丢掉字长外进位。零的补码不变，最小负数取负发生溢出。",
+      "analysis": "设字长 w、无符号编码为 U，则取反加一相当于用 2 的 w 次方减 U 后按字长取模。正负两种输入均适用，最小负数的相反数超出范围。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-035",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第18页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码"
+      ],
+      "stem": "求下列真值的补码。整数 +70、−70 用 8 位表示。二进制小数 +0.1110、−0.1110、+0、−0、−1.0000 采用 1 位数符、4 位小数。",
+      "options": [],
+      "images": [],
+      "answer": "依次为 0,1000110、1,0111010、0.1110、1.0010、0.0000、0.0000、1.0000。",
+      "analysis": "负数由对应正数编码按位取反再加一。补码只有一个零。小数补码的符号位权是 −1，因此 1.0000 恰好表示 −1。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-036",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第37页 · 例6.13",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "定点",
+        "浮点",
+        "例6.13"
+      ],
+      "stem": "把 +19/128 写成二进制定点数与规格化浮点数，并分别写出原码、补码和反码。数值部分 10 位，另有 1 位数符，阶码共 5 位（含阶符）。",
+      "options": [],
+      "images": [],
+      "answer": "定点三种编码均为 0.0010011000。浮点尾数均为 0.1001100000，阶码的原、补、反码分别为 1,0010、1,1110、1,1101。",
+      "analysis": "19 = 10011₂，除以 128 得 0.0010011₂。小数点向右移动两位，阶码为 −2。正尾数的三种编码相同，负阶码需要分别求码。",
+      "keyPointIds": [
+        "ch06-kp02"
+      ]
+    },
+    {
+      "id": "q-ch06-037",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第39页 · 例6.15",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "浮点边界",
+        "例6.15"
+      ],
+      "stem": "设尾数 10 位、阶码 4 位，数符与阶符另计。依次将下列四个边界值 $2^{15}(1-2^{-10})$、$2^{-15}2^{-10}$、$-2^{-15}2^{-10}$、$-2^{15}(1-2^{-10})$ 写成阶码、尾数均用补码的形式。",
+      "options": [],
+      "images": [],
+      "answer": "① 0,1111 与 0.1111111111。② 1,0001 与 0.0000000001。③ 1,0001 与 1.1111111111。④ 0,1111 与 1.0000000001。",
+      "analysis": "对题给的阶码 ±15 和尾数分别编码。−15 的五位补码为 10001。取负时将整个尾数字段取反加一。这里编码的是图中指定的数值，允许非规格化尾数。",
+      "keyPointIds": [
+        "ch06-kp02"
+      ]
+    },
+    {
+      "id": "q-ch06-038",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第46页 · 例6.16",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "算术移位",
+        "例6.16"
+      ],
+      "stem": "8 位机器数含 1 位符号位。写出 +26 的原码、补码、反码各自算术左移一位、左移两位、右移一位、右移两位后的表示与真值，分析是否精确。",
+      "options": [],
+      "images": [],
+      "answer": "三种码均从 00011010 开始，依次为 00110100（52）、01101000（104）、00001101（13）、00000110（6）。",
+      "analysis": "正数三种码补位均用 0。左移不溢出，右移一位精确，右移两位丢失最低两位中的 1，精确商为 6.5。",
+      "keyPointIds": [
+        "ch06-kp04"
+      ]
+    },
+    {
+      "id": "q-ch06-039",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第47–48页 · 例6.17",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "算术移位",
+        "例6.17"
+      ],
+      "stem": "8 位机器数含 1 位符号位。写出 −26 的原码、补码、反码算术左移一位、左移两位、右移一位、右移两位后的表示与真值，分析是否精确。",
+      "options": [],
+      "images": [],
+      "answer": "原码依次为 10110100、11101000、10001101、10000110。补码为 11001100、10011000、11110011、11111001。反码为 11001011、10010111、11110010、11111001。",
+      "analysis": "前三项依次精确表示 −52、−104、−13。右移两位的精确值为 −6.5，原码与反码得到 −6，补码得到 −7。负补码右移补 1，向负无穷方向取整。",
+      "keyPointIds": [
+        "ch06-kp04"
+      ]
+    },
+    {
+      "id": "q-ch06-040",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第52页 · 例6.18",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码加法",
+        "例6.18"
+      ],
+      "stem": "二进制小数 A = 0.1011，B = −0.0101，求 A + B 的补码。",
+      "options": [],
+      "images": [],
+      "answer": "0.0110。",
+      "analysis": "两数的补码为 0.1011 和 1.1011，相加舍掉最高进位得 0.0110。两数异号相加不会溢出。",
+      "keyPointIds": [
+        "ch06-kp05"
+      ]
+    },
+    {
+      "id": "q-ch06-041",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第52页 · 例6.19",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码加法",
+        "例6.19"
+      ],
+      "stem": "设 A = −9，B = −5，用 5 位补码求 A + B。",
+      "options": [],
+      "images": [],
+      "answer": "1,0010，对应 −14。",
+      "analysis": "10111 + 11011 = 110010。保留低五位 10010，对应 18 − 32 = −14，未溢出。",
+      "keyPointIds": [
+        "ch06-kp05"
+      ]
+    },
+    {
+      "id": "q-ch06-042",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第53页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "溢出"
+      ],
+      "stem": "设 x = 9/16、y = 11/16，用 1 位符号位和 4 位小数的补码计算 x + y。机器结果是否正确？",
+      "options": [],
+      "images": [],
+      "answer": "得到 1.0100，按小数补码解释为 −12/16。发生正溢出，真值应为 20/16。",
+      "analysis": "0.1001 + 0.1011 = 1.0100。两个正数相加结果符号位为 1，且真值超过最大值 15/16。",
+      "keyPointIds": [
+        "ch06-kp05"
+      ]
+    },
+    {
+      "id": "q-ch06-043",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第53页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "溢出"
+      ],
+      "stem": "机器字长 8 位（含 1 位符号位），A = −97、B = +41。用补码求 A − B 并判溢出。",
+      "options": [],
+      "images": [],
+      "answer": "截断后为 01110110，即 +118，发生负溢出。真值为 −138。",
+      "analysis": "−97 和 −41 的补码为 10011111 与 11010111。相加保留低 8 位，两个负数的和变成正数。−138 小于 −128。",
+      "keyPointIds": [
+        "ch06-kp05"
+      ]
+    },
+    {
+      "id": "q-ch06-044",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第6章计算机的计算方法.pptx · 第69页 · 例6.22",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "原码两位乘",
+        "例6.22"
+      ],
+      "stem": "已知二进制小数 x = 0.111111、y = −0.111001，用原码两位乘法求积的原码。",
+      "options": [],
+      "images": [],
+      "answer": "1.111000000111，真值为 −3591/4096。",
+      "analysis": "符号异或为 1。乘数的绝对值按两位分组为 11、10、01。从低组起用带进位的系数 +1、+2、−1、+1，得到 1 + 2×4 − 16 + 64 = 57。被乘数的整数部分编码值为 63，63 × 57 = 3591，积保留 12 位小数。",
+      "keyPointIds": [
+        "ch06-kp06"
+      ]
+    },
+    {
+      "id": "q-ch06-045",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第71页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "原码两位乘"
+      ],
+      "stem": "原码两位乘中，乘数有奇数个数值位 n。最高位前补 0 后，每次处理两位，需要几次移位、最多几次加减？",
+      "options": [],
+      "images": [],
+      "answer": "均为 (n + 1) / 2 次。",
+      "analysis": "共有 (n + 1) / 2 组。最高组只能是 00 或 01，即使加上低组进位也至多为 2，不会再产生需要额外一次加法的高位进位。",
+      "keyPointIds": [
+        "ch06-kp06"
+      ]
+    },
+    {
+      "id": "q-ch06-046",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第6章计算机的计算方法.pptx · 第81页 · 例6.24",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "恢复余数法",
+        "例6.24"
+      ],
+      "stem": "设二进制小数 x = −0.1011、y = −0.1101，用原码恢复余数法求 x / y 的原码，商保留 4 位小数。",
+      "options": [],
+      "images": [],
+      "answer": "商原码 0.1101。绝对余数为 7/256。",
+      "analysis": "两数同号。将数值放大 16 倍，先试减 11 − 13 得负，恢复为 11。每轮左移再减 13，依次得 9、5、−3、7。第三轮为负上 0 并恢复为 10，其他轮上 1。商位依次为 1101，实际余数随被除数为负。",
+      "keyPointIds": [
+        "ch06-kp08"
+      ]
+    },
+    {
+      "id": "q-ch06-047",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第6章计算机的计算方法.pptx · 第78、92页 · 例6.26",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码加减交替法",
+        "例6.26"
+      ],
+      "stem": "二进制小数 x = −0.1011、y = 0.1101。先用笔算除法求保留 4 位小数的截断商和余数的绝对值，再按补码加减交替法求商的补码并还原真值，商保留 4 位小数，末位恒置 1。",
+      "options": [],
+      "images": [],
+      "answer": "笔算商为 −0.1101₂，余数的绝对值为 0.00000111₂。商补码为 1.0011，真值 −0.1101₂，即 −13/16。",
+      "analysis": "笔算时先除绝对值，11 × 16 = 13 × 13 + 7，故商的绝对值为 13/16，余数的绝对值为 7/256。代回 x = yq + r 得 r = −7/256。\n补码运算以 1/16 为单位。被除数和除数异号，先加得 −11 + 13 = 2，与除数同号，商符为 1。余数同号则左移减 13，异号则左移加 13。依次得到 −9、−5、3，商位为 0、0、1。末位强制置 1，故结果为 1.0011。",
+      "keyPointIds": [
+        "ch06-kp09"
+      ]
+    },
+    {
+      "id": "q-ch06-048",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第96页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "浮点对阶"
+      ],
+      "stem": "二进制尾数 x = 0.1101 × 2¹，y = −0.1010 × 2³。对阶时截断至 4 位小数，求对阶后尾数的补码和与对应真值。",
+      "options": [],
+      "images": [],
+      "answer": "阶码为 3，双符号位尾数为 11.1001，对应 −0.0111₂ × 2³ = −3.5。",
+      "analysis": "小阶差 2，x 的尾数右移两位截成 00.0011。与 y 的补码 11.0110 相加得 11.1001。未截断的精确和为 −3.375，差异来自对阶丢位。",
+      "keyPointIds": [
+        "ch06-kp10"
+      ]
+    },
+    {
+      "id": "q-ch06-049",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第6章计算机的计算方法.pptx · 第102页 · 例6.28",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "浮点减法",
+        "例6.28"
+      ],
+      "stem": "设 $x=(-5/8)\\times2^{-5}$，$y=(7/8)\\times2^{-4}$。除阶符、数符外，阶码取 3 位，尾数取 6 位。用补码浮点运算求 x − y。",
+      "options": [],
+      "images": [],
+      "answer": "结果为 $(-19/32)\\times 2^{-3}$，阶码和尾数的双符号位补码为 11,101 与 11.011010。",
+      "analysis": "向较大阶码 −4 对齐，x 的尾数右移一位为 −5/16，减去 7/8 后得 −19/16。尾数溢出，右规一位，阶码增为 −3，尾数为 −19/32，无需舍入。",
+      "keyPointIds": [
+        "ch06-kp10"
+      ]
+    },
+    {
+      "id": "q-ch06-050",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第9、11–12页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补数",
+        "模运算"
+      ],
+      "stem": "怎样把减法转为加法？按二进制分别求 −1011（模 16）、−011（模 8）、−0.1001（模 2）的非负同余数。",
+      "options": [],
+      "images": [],
+      "answer": "依次为 0101₂、101₂、1.0111₂。",
+      "analysis": "对负数加相应的模。二进制计算为 10000 − 1011 = 0101，1000 − 011 = 101，10.0000 − 0.1001 = 1.0111。固定字长加法丢弃模以外的进位，结果与相应减法同余。",
+      "keyPointIds": [
+        "ch06-kp01"
+      ]
+    },
+    {
+      "id": "q-ch06-051",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第58–60、67页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "原码乘法",
+        "笔算"
+      ],
+      "stem": "二进制小数 A = −0.1101、B = 0.1011。先按笔算求积，再说明改用原码两位乘时，乘数的一组 11 如何处理。",
+      "options": [],
+      "images": [],
+      "answer": "乘积为 −0.10001111₂。遇 11 时应加 3 倍被乘数的绝对值，可在本组减 1 倍，向高一组进 1。",
+      "analysis": "符号位异或得负号。数值部分 13 × 11 = 143，分母为 256，故保留 8 位小数。两位一组相当于以 4 为基数，3 = 4 − 1。",
+      "keyPointIds": [
+        "ch06-kp06"
+      ]
+    },
+    {
+      "id": "q-ch06-052",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第74页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "Booth",
+        "补码一位乘"
+      ],
+      "stem": "Booth 算法按“当前位、右侧相邻位”读取乘数。位对为 00、01、10、11 时各做什么？最低位右边和最后一步如何处理？",
+      "options": [],
+      "images": [],
+      "answer": "00、11 不加减，01 加被乘数，10 减被乘数。最低位右边补 0，按课件的定点小数算法，处理符号位的最后一步不移位。",
+      "analysis": "取右侧位减当前位，差为 0、1、−1 时分别对应加零、加 x、加 −x。中间步骤加完后做算术右移。",
+      "keyPointIds": [
+        "ch06-kp07"
+      ]
+    },
+    {
+      "id": "q-ch06-053",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第36页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "浮点数",
+        "规格化范围"
+      ],
+      "stem": "基数为 2，阶码和尾数均用原码，阶码数值位 m = 4，尾数数值位 n = 10，符号位另计。只考虑规格化数，求最大正数、最小正数、最大负数和最小负数。",
+      "options": [],
+      "images": [],
+      "answer": "依次为 $2^{15}(1-2^{-10})$、$2^{-16}$、$-2^{-16}$ 和 $-2^{15}(1-2^{-10})$。",
+      "analysis": "阶码从 −15 到 +15。规格化原码尾数的绝对值下限为 0.1₂，上限为 $1-2^{-10}$，故最小非零绝对值为 $2^{-15}/2$。",
+      "keyPointIds": [
+        "ch06-kp02"
+      ]
+    },
+    {
+      "id": "q-ch06-054",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第50页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "算术移位",
+        "逻辑移位"
+      ],
+      "stem": "对 8 位码 01010011 分别逻辑左移、算术左移一位。对 10110010 分别逻辑右移、算术右移一位。算术移位均按补码处理，并说明是否溢出。",
+      "options": [],
+      "images": [],
+      "answer": "左移结果依次为 10100110、00100110（正溢出），右移结果依次为 01011001、11011001（算术右移无溢出）。",
+      "analysis": "逻辑移位将整串位移动，空位补 0。按课件的算术移位规则，符号位保持不变。+83 左移的真值应为 +166，超出 8 位补码范围。−78 算术右移为 −39。",
+      "keyPointIds": [
+        "ch06-kp04"
+      ]
+    },
+    {
+      "id": "q-ch06-055",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第56页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "双符号位",
+        "补码溢出"
+      ],
+      "stem": "用双符号位补码计算两组二进制小数 x+y。① x = y = 0.1100。② x = y = −0.1100。判断各自的溢出方向。",
+      "options": [],
+      "images": [],
+      "answer": "① 00.1100 + 00.1100 = 01.1000，正溢出。② 11.0100 + 11.0100 = 10.1000，负溢出。",
+      "analysis": "将符号位扩展一位，相加后丢弃最高位之外的进位。两次的真值分别为 +1.5 和 −1.5，都超出单符号位定点小数范围。",
+      "keyPointIds": [
+        "ch06-kp05"
+      ]
+    },
+    {
+      "id": "q-ch06-056",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第87–89页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码除法",
+        "试减"
+      ],
+      "stem": "只判断第一次试减是否够减。对下列二进制数对，同号时算 x−y，异号时算 x+y。① 0.1011 和 0.0011。② −0.0011 和 −0.1011。③ 0.1011 和 −0.0011。④ −0.0011 和 0.1011。结果与除数的符号有什么关系？",
+      "options": [],
+      "images": [],
+      "answer": "四组试算结果都是 0.1000。①③ 够减，②④ 不够减。同号相除时，结果与除数同号表示够减。异号相除时恰好相反。",
+      "analysis": "直接比较绝对值，①③ 的 11/16 大于 3/16，②④ 的 3/16 小于 11/16。试算结果为正，①④ 与除数同号，②③ 与除数异号。此处只比较大小，不要求把超出定点小数范围的商编码。",
+      "keyPointIds": [
+        "ch06-kp09"
+      ]
+    },
+    {
+      "id": "q-ch06-057",
+      "chapterId": "ch06",
+      "chapterTitle": "第6章 计算机的运算方法",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第6章计算机的计算方法.pptx · 第98页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "补码尾数",
+        "规格化"
+      ],
+      "stem": "补码小数尾数 −1/2 与 −1 的表示分别为 1.100…0 和 1.000…0。按符号位与最高数值位判别，哪个已经规格化？另一个应如何调整？",
+      "options": [],
+      "images": [],
+      "answer": "−1 已规格化。−1/2 还需将尾数左移一位变为 −1，同时阶码减 1。",
+      "analysis": "补码规格化尾数的符号位和最高数值位不同。负数的开头应为 1.0，1.1 说明符号位仍可向右重复。",
+      "keyPointIds": [
+        "ch06-kp10"
+      ]
+    },
+    {
       "id": "q-ch07-001",
       "chapterId": "ch07",
       "chapterTitle": "第7章 指令系统",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第16页 · 例10",
       "reviewSet": "classic-examples",
       "tags": [
         "例10",
@@ -2451,9 +4725,10 @@
       "answer": "（1）单字长一地址指令格式：**OP（7 位）| M（3 位）| A（6 位）**。\nOP 为操作码，7 位可反映 $2^7=128\\ge108$ 种操作；M 为寻址方式字段，3 位可反映 $2^3=8\\ge6$ 种寻址方式；A 为形式地址，$16-7-3=6$ 位。\n（2）直接寻址最大范围 $=2^{6}=64$。\n（3）一次间址的寻址范围由存储字长决定，为 $2^{16}=64K$；多次间址需用存储字最高位作“是否继续间址”标志，故为 $2^{15}=32K$。\n（4）立即数范围：有符号 $-32\\sim+31$，无符号 $0\\sim63$。\n（5）相对寻址位移量：$-32\\sim+31$。\n（6）**立即寻址**执行时间最短（操作数在指令中，取指即得）；**间接寻址**最长（执行阶段需多次访存，一次间址 2 次访存，多次间址更多）。**变址寻址**便于处理数组（变址寄存器内容可由用户修改，形式地址不变）；**相对寻址**便于程序浮动（有效地址只与当前指令地址相差一个位移量）。\n（7）方案一：把单字长一地址指令改为**双字长指令**，格式为 OP(7) | M(3) | A高(6) | A低(16)，有效地址 22 位；\n方案二：**段寻址**，设 16 位段寄存器 DS，物理地址 $=(DS)\\times2^{6}+EA$（原课件误印为 $\\times26$），对用户透明；\n方案三：**页面寻址**，设 16 位页面寄存器 PR，$EA=(PR)\\|A$（拼接 6 位形式地址），得到 22 位有效地址。\n（8）可配置 22 位的基址寄存器或 22 位的变址寄存器，使 $EA=(BR)+A$ 或 $EA=(IX)+A$；也可将 16 位基址寄存器左移 6 位再与形式地址 A 相加。总之最终实际地址须为 22 位。",
       "analysis": "本题是“指令格式—寻址范围”综合题。要点：①操作码位数由操作种类数决定（$2^k\\ge n$），寻址方式字段由方式数决定；②地址码位数 = 指令字长 − 操作码 − 寻址特征；③直接寻址范围只由形式地址 A 决定，间址范围由存储字长（或其减 1）决定；④扩大寻址范围的三种经典方案是双字长、段寻址、页面寻址，本质都是“拼出更多地址位”。第（7）问的 $\\times2^6$ 是段寻址中“段内地址 6 位”的位移，原始讲义把上标 $2^6$ 排成了 26，须更正。",
       "keyPointIds": [
-        "ch07-kp03",
-        "ch07-kp05",
-        "ch07-kp06"
+        "ch07-kp07"
+      ],
+      "relatedKeyPointIds": [
+        "ch07-kp01"
       ]
     },
     {
@@ -2462,7 +4737,7 @@
       "chapterTitle": "第7章 指令系统",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第18页 · 例11",
       "reviewSet": "classic-examples",
       "tags": [
         "例11",
@@ -2475,9 +4750,7 @@
       "answer": "（1）OP 5 位 → $2^{5}=32$ 种操作。立即数 A 为 8 位补码 → 范围 $-128\\sim+127$。\n（2）立即寻址：操作数 $=A$（无有效地址）；\n直接寻址：$EA=A$；\n间接寻址：$EA=(A)$；\n变址寻址：$EA=(R_X)+A$；\n相对寻址：$EA=(PC)+A$。\n（3）M=1：A 为 8 位无符号数 → $EA$ 有 $2^8=256$ 种，可访问 **256 字**；\nM=2：间址时 A 指向的存储字有 16 位，可存放 16 位地址 → 可访问 $2^{16}=$ **64K 字**（即全部主存）；\nM=4：位移量为 8 位补码（$-128\\sim+127$），相对当前 PC 可访问 **256 字**范围。",
       "analysis": "同一地址码字段在“视为无符号数”和“视为补码”时含义不同：直接/间接寻址把 A 当无符号地址（0~255），立即/相对寻址把 A 当补码（−128~127）。间址范围不由 A 的位数决定，而由被访问的存储字长度决定，这是本类题的核心陷阱。相对寻址的范围是“当前位置前后共 256 个字”，不是 2^8 个不同地址的绝对值。",
       "keyPointIds": [
-        "ch07-kp05",
-        "ch07-kp03",
-        "ch07-kp06"
+        "ch07-kp05"
       ]
     },
     {
@@ -2486,7 +4759,7 @@
       "chapterTitle": "第7章 指令系统",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第20页 · 例12；第7章指令系统.pptx · 第30页 · 第一问",
       "reviewSet": "classic-examples",
       "tags": [
         "例12",
@@ -2499,8 +4772,7 @@
       "answer": "取完两字节指令后 $PC=2000H+2=2002H$。\n\n**JMP *+8**：目的地址 $=2000H+8=2008H$，位移量 $=2008H-2002H=6=06H$，故第二字节内容为 **06H**。\n\n**JMP *−9**：目的地址 $=2000H-9=1FF7H$，位移量 $=1FF7H-2002H=-0BH$，其 8 位补码 $=256-11=245=F5H$，故第二字节内容为 **F5H**。",
       "analysis": "相对寻址的关键：位移量是“目的地址 − 转移指令执行时 PC 的值”，而 PC 在取指后已指向下一条指令（本题 2002H），所以不是相对 2000H 计算。负位移要用补码表示：$-11$ 的 8 位补码为 $10010101$ 的反码加 1，即 $F5H$。检验：$2002H+F5H$（符号扩展为 $-0BH$）$=1FF7H$，正确。",
       "keyPointIds": [
-        "ch07-kp06",
-        "ch07-kp01"
+        "ch07-kp06"
       ]
     },
     {
@@ -2509,7 +4781,7 @@
       "chapterTitle": "第7章 指令系统",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第24页",
       "reviewSet": "final-review",
       "tags": [
         "寻址方式",
@@ -2522,8 +4794,7 @@
       "answer": "形式地址 $A=(101)=300$；取完双字长指令后 $PC=102$。\n\n| 寻址方式 | 有效地址 EA 的计算 | 访存次数 | ACC 内容 |\n| --- | --- | --- | --- |\n| 直接寻址 | $EA=A=300$ | 1 | $(300)=800$ |\n| 立即寻址 | 操作数 $=A=300$（EA 无意义） | 0 | 300 |\n| 间接寻址 | $EA=(A)=(300)=800$ | 2 | $(800)=600$ |\n| 变址寻址 | $EA=(XR)+A=100+300=400$ | 1 | $(400)=700$ |\n| 相对寻址 | $EA=(PC)+A=102+300=402$ | 1 | $(402)=500$ |\n| 基址寻址 | $EA=(BR)+A=200+300=500$ | 1 | $(500)=200$ |",
       "analysis": "本题是寻址方式的“总复习表”，必须逐行核对：①立即寻址不访存，ACC 就是形式地址 300，原答案表把“EA=101”写成指令所在地址，只是标注上的简写，严格说立即寻址没有有效地址；②间接寻址先访问 300 得到 800，再访问 800 得 600，共 2 次访存；③相对寻址的 PC 已指向下一条指令 102，故 $102+300=402$；④基址寻址用基址寄存器 200 加形式地址 300 得 500。注意 401 单元的 400、501 单元的 900 是干扰数据。",
       "keyPointIds": [
-        "ch07-kp05",
-        "ch07-kp06"
+        "ch07-kp05"
       ]
     },
     {
@@ -2532,7 +4803,7 @@
       "chapterTitle": "第7章 指令系统",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第25页",
       "reviewSet": "final-review",
       "tags": [
         "指令格式",
@@ -2545,9 +4816,7 @@
       "answer": "（1）OP 占 4 位，可定义 $2^{4}=16$ 种操作。\n（2）立即数 A 为 8 位，按补码解释范围为 $-128\\sim+127$。\n（3）直接寻址：$EA=A$；\n基址寻址：$EA=(R_B)+A$；\n相对寻址：$EA=(PC)+A$；\n变址寻址：$EA=(R_X)+A$（X=1 时生效）。\n（4）间址时，A 指向的存储单元为 16 位，可存放 16 位地址，故寻址范围 $0\\sim65535$；若允许多重间址，需用存储字最高位作“继续间址”标志，故范围 $0\\sim32767$。",
       "analysis": "格式读图要仔细：OP 4 位 + M 2 位 + I 1 位 + X 1 位 + A 8 位 = 16 位，与存储字长一致。间址范围由“存储字长”决定（16 位 → 64K），多重间址因要留 1 位作标志而减半（15 位 → 32K）。I 与 X 可组合（先变址后间址或先间址后变址），但题目只问非间址情形，故第（3）问不含间址。",
       "keyPointIds": [
-        "ch07-kp05",
-        "ch07-kp06",
-        "ch07-kp01"
+        "ch07-kp06"
       ]
     },
     {
@@ -2556,7 +4825,7 @@
       "chapterTitle": "第7章 指令系统",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "寻址方式",
@@ -2568,7 +4837,9 @@
       "answer": "寻址方式分为**指令寻址**和**数据寻址**两类。\n\n**一、指令寻址**（确定下一条指令的地址）\n1. **顺序寻址**：$(PC)+1\\to PC$，按顺序执行；\n2. **跳跃寻址**：由转移指令给出新地址送入 PC，实现程序分支、循环、调用。\n\n**二、数据寻址**（确定操作数的有效地址）\n1. **隐含寻址**：操作数地址隐含在操作码或某寄存器中（如累加器 ACC）；\n2. **立即寻址**：$操作数=A$，不访存，速度最快；\n3. **直接寻址**：$EA=A$，访存 1 次；\n4. **间接寻址**：$EA=(A)$，一次间址访存 2 次，多次间址更多；\n5. **寄存器寻址**：$EA=R_i$，操作数在寄存器中，不访存；\n6. **寄存器间接寻址**：$EA=(R_i)$，访存 1 次；\n7. **基址寻址**：$EA=(BR)+A$，面向系统，用于程序重定位；\n8. **变址寻址**：$EA=(IX)+A$，面向用户，用于数组/循环；\n9. **相对寻址**：$EA=(PC)+A$，便于程序浮动；\n10. **堆栈寻址**：按后进先出，由 SP 指示栈顶。",
       "analysis": "答题要点：先分“指令寻址/数据寻址”两大类，再逐个给出名称与 EA 表达式，并点出访存次数。考试常考“哪种最快（立即/寄存器）、哪种最慢（多次间址）、哪种便于数组（变址）、哪种便于浮动（相对）”。",
       "keyPointIds": [
-        "ch07-kp05",
+        "ch07-kp05"
+      ],
+      "relatedKeyPointIds": [
         "ch07-kp06"
       ]
     },
@@ -2578,7 +4849,7 @@
       "chapterTitle": "第7章 指令系统",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "RISC",
@@ -2600,12 +4871,13 @@
       "chapterTitle": "第7章 指令系统",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第7章指令系统.pptx",
+      "source": "第7章指令系统.pptx · 第39–40页 · 例题 1",
       "reviewSet": "chapter-slides",
       "tags": [
         "扩展操作码",
         "指令格式设计",
-        "例题1"
+        "例题1",
+        "例题 1"
       ],
       "stem": "某机器字长 16 位，存储器直接寻址空间为 128 字，变址时位移量为 $-64\\sim+63$，16 个通用寄存器均可作为变址寄存器。设计一套指令系统格式，满足：（1）直接寻址的二地址指令 3 条；（2）变址寻址的一地址指令 6 条；（3）寄存器寻址的二地址指令 8 条；（4）直接寻址的一地址指令 12 条；（5）零地址指令 64 条。试问：还有多少种地址未用？若安排寄存器寻址的一地址指令，还能容纳多少条？",
       "options": [],
@@ -2613,9 +4885,7 @@
       "answer": "地址码：直接寻址 128 字 → 7 位；变址位移 $-64\\sim+63$ → 7 位；16 个寄存器 → 4 位。采用**扩展操作码**，短操作码给地址多的指令，长操作码给地址少的指令：\n（1）二地址直接：OP(2) | A1(7) | A2(7)，OP 取 $00\\sim10$，共 3 条；\n（2）一地址变址：OP(5) | Rx(4) | A(7)，OP 取 $11000\\sim11101$，共 6 条；\n（3）二地址寄存器：OP(8) | Ri(4) | Rj(4)，OP 取 $11110000\\sim11110111$，共 8 条；\n（4）一地址直接：OP(9) | A(7)，OP 取 $111110000\\sim111111011$，共 12 条；\n（5）零地址：OP(16)，取 $1111111000000000\\sim1111111000111111$，共 64 条。\n\n**未用地址数**：一地址指令用掉 9 位操作码中 $111110000\\sim111111011$ 共 12 个编码后，还剩 $111111100\\sim111111111$ 共 4 个 9 位编码，每个可展开 $2^{7}=128$ 个 16 位编码，共 $4\\times128=512$；零地址用去 64 个，故未用 $512-64=448$ 个。\n**还能容纳的寄存器寻址一地址指令**：这 4 个 9 位编码共 $4\\times2^{7}=512$ 个地址，每条寄存器一地址指令占“OP(9) + R(4) + 余 3 位”中的 7 种可用组合（每个前缀留 1 个编码供进一步扩展），共 $4\\times(8-1)=28$ 条。",
       "analysis": "扩展操作码的核心是“前缀不冲突”：若某长度的操作码全部用完，则不能再扩展；若留出若干编码作更长操作码的前缀，即可逐级扩展。计数方法：先算每一级可用编码数，再减去已用条数与保留前缀数。本题 $448$ 与 $28$ 是标准答案，务必写出“4 个剩余前缀 × 128 − 64”的推导过程，而不是直接给数。",
       "keyPointIds": [
-        "ch07-kp07",
-        "ch07-kp02",
-        "ch07-kp03"
+        "ch07-kp07"
       ]
     },
     {
@@ -2624,13 +4894,14 @@
       "chapterTitle": "第7章 指令系统",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第7章指令系统.pptx",
+      "source": "第7章指令系统.pptx · 第41页 · 例题 2",
       "reviewSet": "chapter-slides",
       "tags": [
         "指令格式",
         "一次间址",
         "16MB",
-        "例题2"
+        "例题2",
+        "例题 2"
       ],
       "stem": "设某机配有基址寄存器和变址寄存器，采用一地址格式的指令系统，允许直接和间接寻址，且指令字长、机器字长和存储字长均为 16 位。（1）若采用单字长指令，共能完成 105 种操作，则指令可直接寻址的范围是多少？一次间接寻址的寻址范围是多少？画出其指令格式并说明各字段含义。（2）若存储字长不变，可采用什么方法直接访问容量为 16MB 的主存？",
       "options": [],
@@ -2638,9 +4909,10 @@
       "answer": "（1）105 种操作 → 操作码至少 7 位（$2^{7}=128\\ge105$）；寻址方式含直接、间接、基址、变址 4 种 → M 取 2 位。故地址码 $A=16-7-2=7$ 位。\n格式：**OP（7 位）| M（2 位）| A（7 位）**。\n直接寻址范围 $=2^{7}=128$ 字；一次间接寻址的范围由存储字长 16 位决定，为 $2^{16}=64K$ 字。\n（2）16MB 按字节编址需 24 位地址，单字长 16 位指令给不出 24 位地址，可采用：①**双字长指令**，用两个 16 位字给出 24 位以上地址；②**段寻址**，增设段寄存器，物理地址 = 段基址 × 段长 + 段内地址；③**页面寻址**，增设页面寄存器，用页面号与形式地址拼接成 24 位地址。",
       "analysis": "与例 10 同源：先由“操作数种类”定 OP 位数，再由“寻址方式数”定 M 位数，剩余位给 A。注意题中“配有基址和变址寄存器”意味着实际有 4 种方式，若只按“直接/间接”2 种则 A 为 8 位、答案会不同——审题时必须把题目给的硬件条件全部计入。",
       "keyPointIds": [
-        "ch07-kp03",
-        "ch07-kp01",
-        "ch07-kp05"
+        "ch07-kp07"
+      ],
+      "relatedKeyPointIds": [
+        "ch07-kp06"
       ]
     },
     {
@@ -2649,12 +4921,13 @@
       "chapterTitle": "第7章 指令系统",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第7章指令系统.pptx",
+      "source": "第7章指令系统.pptx · 第42页 · 例题 3",
       "reviewSet": "chapter-slides",
       "tags": [
         "指令格式设计",
         "例题3",
-        "双字长"
+        "双字长",
+        "例题 3"
       ],
       "stem": "某模型机共有 64 种操作，操作码位数固定，且具有以下特点：（1）采用一地址或二地址格式；（2）有寄存器寻址、直接寻址和相对寻址（位移量 $-128\\sim+127$）三种寻址方式；（3）有 16 个通用寄存器，算术运算和逻辑运算的操作数均在寄存器中；（4）取数、存数指令在通用寄存器与存储器之间传送；（5）存储容量 1MB，按字节编址。要求设计算逻指令、取数/存数指令和相对转移指令的格式，并简述理由。",
       "options": [],
@@ -2662,9 +4935,7 @@
       "answer": "基本参数：64 种操作 → OP 6 位；16 个寄存器 → 寄存器号 4 位；3 种寻址方式 → M 2 位；1MB 按字节编址 → 地址 20 位；相对位移 $-128\\sim+127$ → 位移量 8 位。\n\n**（1）算逻指令（寄存器寻址二地址）**：**OP(6) | M(2) | Ri(4) | Rj(4)**，共 16 位（单字长）。因为两个操作数均在寄存器中，无需地址码，16 位恰好容纳。\n\n**（2）取数/存数指令**：**OP(6) | M(2) | Ri(4) | A高(4) | A低(16)**，共 32 位（双字长）。因为需 20 位主存地址，单字长放不下，故采用双字长，形式地址共 20 位。\n\n**（3）相对转移指令**：**OP(6) | M(2) | A(8)**，共 16 位（单字长）。位移量 8 位补码正好覆盖 $-128\\sim+127$，转移目标在当前指令附近，无需 20 位全地址。\n\n理由：按“操作数在哪里、地址需要多少位”分别确定字段；能单字长则不浪费，地址不够则用双字长。",
       "analysis": "设计类题的标准套路：①统计操作种类 → OP 位数；②统计寄存器数 → 寄存器字段位数；③统计寻址方式 → M 位数；④由存储容量与编址单位 → 地址位数；⑤按每类指令的实际需要拼字段并说明单/双字长理由。易错：忘记 1MB 按字节编址是 20 位（$2^{20}$ B）而非 16 位；或把相对转移也做成双字长造成浪费。",
       "keyPointIds": [
-        "ch07-kp05",
-        "ch07-kp07",
-        "ch07-kp06"
+        "ch07-kp07"
       ]
     },
     {
@@ -2674,7 +4945,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第7章指令系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "寻址方式",
         "访存次数"
@@ -2700,7 +4971,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "第7章指令系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "立即寻址"
       ],
@@ -2715,8 +4986,7 @@
       "answer": "B",
       "analysis": "立即寻址的形式地址字段本身就是操作数，取指阶段把指令读入 IR 后操作数即可用，无需额外访存，故速度最快，常用于提供常数、初始值。缺点是操作数位数受地址码字段长度限制，表示范围小。",
       "keyPointIds": [
-        "ch07-kp05",
-        "ch07-kp06"
+        "ch07-kp05"
       ]
     },
     {
@@ -2726,7 +4996,7 @@
       "type": "单选题",
       "difficulty": 3,
       "source": "第7章指令系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "变址寻址",
         "基址寻址"
@@ -2752,7 +5022,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第7章指令系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "扩展操作码"
       ],
@@ -2765,9 +5035,7 @@
       "answer": "正确",
       "analysis": "扩展操作码让地址码多的指令使用较短操作码、地址码少的指令使用较长操作码，从而在有限指令字长内兼顾指令条数与寻址范围。设计时必须保证任一操作码都不是另一操作码的前缀，否则译码歧义。",
       "keyPointIds": [
-        "ch07-kp02",
-        "ch07-kp01",
-        "ch07-kp07"
+        "ch07-kp02"
       ]
     },
     {
@@ -2777,7 +5045,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第7章指令系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "指令格式",
         "直接寻址范围"
@@ -2793,9 +5061,7 @@
       "answer": "C",
       "analysis": "地址码位数 $=16-6=10$，直接寻址范围 $=2^{10}=1024$。若还有 M 位寻址特征，则要再减去 M 的位数（如 M=2 时地址码 8 位、范围 256）。",
       "keyPointIds": [
-        "ch07-kp01",
-        "ch07-kp03",
-        "ch07-kp07"
+        "ch07-kp01"
       ]
     },
     {
@@ -2805,7 +5071,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第7章指令系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "RISC"
       ],
@@ -2818,8 +5084,7 @@
       "answer": "正确",
       "analysis": "这些正是 RISC 的典型特征，其目的是便于流水线实现、提高主频与 CPI 表现。RISC 还通常只有 Load/Store 访存，运算在寄存器之间进行。",
       "keyPointIds": [
-        "ch07-kp08",
-        "ch07-kp05"
+        "ch07-kp08"
       ]
     },
     {
@@ -2829,7 +5094,7 @@
       "type": "填空题",
       "difficulty": 2,
       "source": "第7章指令系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "有效地址",
         "寻址方式"
@@ -2840,7 +5105,6 @@
       "answer": "$EA=A$；$EA=(A)$；$EA=(IX)+A$；$EA=(PC)+A$；$EA=(BR)+A$",
       "analysis": "记忆要点：直接给 A、间接取 (A)、变址加 IX、相对加 PC、基址加 BR。间接寻址的括号表示“取该单元的内容作为地址”，多次间址则再取一次。相对寻址中的 PC 通常指取指后的下一条指令地址。",
       "keyPointIds": [
-        "ch07-kp05",
         "ch07-kp06"
       ]
     },
@@ -2851,7 +5115,7 @@
       "type": "单选题",
       "difficulty": 3,
       "source": "第7章指令系统.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "指令执行",
         "访存次数"
@@ -2867,9 +5131,149 @@
       "answer": "D",
       "analysis": "取指令 1 次 + 取操作数 A 1 次 + 取操作数 B 1 次 + 写回结果 A 1 次 = 4 次。若采用寄存器寻址或增加寄存器，可显著减少访存次数，这正是 RISC “只有 Load/Store 访存”的设计动机。",
       "keyPointIds": [
-        "ch07-kp05",
-        "ch07-kp01",
+        "ch07-kp01"
+      ]
+    },
+    {
+      "id": "q-ch07-019",
+      "chapterId": "ch07",
+      "chapterTitle": "第7章 指令系统",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第7章指令系统.pptx · 第3–4页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "扩展操作码"
+      ],
+      "stem": "16 位指令分成 4 个 4 位字段。每级保留一个全 1 编码向下扩展，最多各有多少条三、二、一、零地址指令？少用一种三地址操作码能增加多少种二地址指令？",
+      "options": [],
+      "images": [],
+      "answer": "三、二、一地址各 15 条，零地址 16 条。少一种三地址操作码可多 16 种二地址指令。",
+      "analysis": "每级有 16 个编码，除最后一级外留 1 个作为扩展前缀。再利用下一个 4 位地址字段，便有 16 种新组合。",
+      "keyPointIds": [
+        "ch07-kp02"
+      ]
+    },
+    {
+      "id": "q-ch07-020",
+      "chapterId": "ch07",
+      "chapterTitle": "第7章 指令系统",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第7章指令系统.pptx · 第7页 · 课堂图示改编",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "指令字长"
+      ],
+      "stem": "哪些字段决定指令字长？机器字长和存储字长都是 16 位时，32 位指令占几个存储字？这三个字长是否必须相等？",
+      "options": [],
+      "images": [],
+      "answer": "操作码长度、地址字段个数及每个字段的长度共同决定指令字长。32 位指令占两个 16 位存储字，三种字长可以不同。",
+      "analysis": "机器字长描述处理数据的基本宽度，存储字长描述每个存储字的位数。定长、变长均可用于指令编码。",
+      "keyPointIds": [
+        "ch07-kp03"
+      ]
+    },
+    {
+      "id": "q-ch07-021",
+      "chapterId": "ch07",
+      "chapterTitle": "第7章 指令系统",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第7章指令系统.pptx · 第10页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "边界对准"
+      ],
+      "stem": "按字节编址，存储字长 32 位，每次只读一个对齐的存储字。一个 32 位字从地址 4 或地址 2 开始各需读几次？若按十进制编号，半字地址 20、22 及双字地址 24、32 是否自然对齐？",
+      "options": [],
+      "images": [],
+      "answer": "起始地址 4 需读一次，地址 2 需读两次。两个半字和两个双字均自然对齐。",
+      "analysis": "地址 2～5 跨越 0～3 与 4～7 两个存储字。半字地址须为 2 的倍数，双字地址须为 8 的倍数。",
+      "keyPointIds": [
         "ch07-kp04"
+      ]
+    },
+    {
+      "id": "q-ch07-022",
+      "chapterId": "ch07",
+      "chapterTitle": "第7章 指令系统",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第7章指令系统.pptx · 第27、29页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "变址寻址"
+      ],
+      "stem": "数据块首地址为 D，内含 N 个连续的数。分别用直接寻址和变址寻址设计求平均值的程序，结果存入 ANS，比较程序所占的指令条数。若循环起点为 M，转移时 PC 的值为 M+3，用相对寻址跳回 M 需要的位移量是多少？程序整体搬移时是否需要修改？",
+      "options": [],
+      "images": [],
+      "answer": "直接寻址用 LDA D，再对 D+1 至 D+N−1 逐一 ADD，最后 DIV #N、STA ANS，共 N+2 条。变址寻址只用 8 条。相对位移为 −3，程序整体搬移后不变。",
+      "analysis": "变址程序依次为 LDA #0、LDX #0、M 处 ADD X,D、INX、CPX #N、BNE M、DIV #N、STA ANS。循环体重复执行，8 是静态指令数。按课件给定的 PC 基准，位移为 M − (M+3)。搬移时目标地址和基准地址同步变化，两者之差不变。",
+      "keyPointIds": [
+        "ch07-kp06"
+      ]
+    },
+    {
+      "id": "q-ch07-023",
+      "chapterId": "ch07",
+      "chapterTitle": "第7章 指令系统",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第7章指令系统.pptx · 第32页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "堆栈寻址"
+      ],
+      "stem": "堆栈向低地址增长，SP 指向栈顶。初始 SP = 200H，ACC = X。执行 PUSH A，随后 ACC 被改为 Y，再执行 POP A。分别说明两条指令后的 SP 和保存的数据。",
+      "options": [],
+      "images": [],
+      "answer": "压栈后 SP = 1FFH，内存 1FFH 保存 X。弹栈后 ACC = X，SP = 200H。",
+      "analysis": "入栈先将 SP 减 1，再写数据。出栈先读出栈顶内容，再将 SP 加 1。",
+      "keyPointIds": [
+        "ch07-kp06"
+      ]
+    },
+    {
+      "id": "q-ch07-024",
+      "chapterId": "ch07",
+      "chapterTitle": "第7章 指令系统",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第7章指令系统.pptx · 第43页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "RISC",
+        "指令使用频度"
+      ],
+      "stem": "课件用“80–20 规律”解释 RISC 的产生。能否用少量常用的简单指令组合出不常用的复杂功能？这样设计有何取舍？",
+      "options": [],
+      "images": [],
+      "answer": "许多复杂功能可以用多条简单指令实现。简化常用指令的译码和执行有利于流水化，但部分程序需要执行更多指令。",
+      "analysis": "“80–20”表示常用指令集中的经验现象。比较设计时要同时考虑动态指令条数、平均 CPI 和时钟周期。",
+      "keyPointIds": [
+        "ch07-kp08"
+      ]
+    },
+    {
+      "id": "q-ch07-025",
+      "chapterId": "ch07",
+      "chapterTitle": "第7章 指令系统",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第7章指令系统.pptx · 第21页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "间接寻址",
+        "子程序返回"
+      ],
+      "stem": "同一子程序在两处被调用。若调用者依次把返回地址 81 和 202 存入单元 A，子程序末尾都执行 JMP @A，两次分别跳到哪里？为什么能共用一条返回指令？",
+      "options": [],
+      "images": [],
+      "answer": "第一次返回地址 81，第二次返回地址 202。JMP @A 以单元 A 的内容作为跳转目标。",
+      "analysis": "A 是保存返回地址的位置。只要每次进入前保存相应的返回地址，就可以共用相同的返回代码。若允许递归或嵌套，需另行保存多层返回地址。",
+      "keyPointIds": [
+        "ch07-kp05"
       ]
     },
     {
@@ -2878,19 +5282,22 @@
       "chapterTitle": "第8章 CPU的结构和功能",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第16页",
       "reviewSet": "final-review",
       "tags": [
         "指令流水",
         "流水受阻",
         "高频考点"
       ],
-      "stem": "指令流水受阻一般有哪些情况？请举例说明。",
+      "stem": "什么是指令流水？指令流水受阻一般有哪些情况？请举例说明。",
       "options": [],
       "images": [],
-      "answer": "流水受阻（相关）有三类：\n1. **结构相关（资源相关）**：多条指令在同一时刻争用同一功能部件。例如指令存储器只有一个端口，取指与访存同时发生就会冲突；又如只有一套乘法器，两条乘法指令不能重叠执行。解决：增加部件或分设指令/数据 Cache、让指令停顿一拍。\n2. **数据相关**：后一条指令需要用到前一条指令尚未写回的结果，分为写后读（RAW）、读后写（WAR）、写后写（WAW）。例如 $ADD\\ R1,R2,R3$ 之后紧跟 $SUB\\ R4,R1,R5$，SUB 必须等 ADD 写回 R1。解决：**旁路/转发**、编译器调度、插入停顿。\n3. **控制相关**：转移指令改变执行流，使已预取的指令作废。例如条件转移指令之后的指令在转移结果确定前不能确定是否执行。解决：**分支预测**、延迟转移（延迟槽）、提前形成转移地址。",
+      "answer": "指令流水把执行过程分为若干阶段，让不同指令在不同阶段重叠执行，以提高吞吐率。\n\n流水受阻（相关）有三类：\n1. **结构相关（资源相关）**：多条指令在同一时刻争用同一功能部件。例如指令存储器只有一个端口，取指与访存同时发生就会冲突；又如只有一套乘法器，两条乘法指令不能重叠执行。解决：增加部件或分设指令/数据 Cache、让指令停顿一拍。\n2. **数据相关**：后一条指令需要用到前一条指令尚未写回的结果，分为写后读（RAW）、读后写（WAR）、写后写（WAW）。例如 $ADD\\ R1,R2,R3$ 之后紧跟 $SUB\\ R4,R1,R5$，SUB 必须等 ADD 写回 R1。解决：**旁路/转发**、编译器调度、插入停顿。\n3. **控制相关**：转移指令改变执行流，使已预取的指令作废。例如条件转移指令之后的指令在转移结果确定前不能确定是否执行。解决：**分支预测**、延迟转移（延迟槽）、提前形成转移地址。",
       "analysis": "答题要点：三类相关的名称 + 一个具体例子 + 一种解决方法。注意 RAW/WAR/WAW 属于数据相关；结构相关是硬件资源冲突；控制相关由转移/中断引起。流水线越深，相关造成的损失越大。",
       "keyPointIds": [
+        "ch08-kp04"
+      ],
+      "relatedKeyPointIds": [
         "ch08-kp03"
       ]
     },
@@ -2900,7 +5307,7 @@
       "chapterTitle": "第8章 CPU的结构和功能",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第17页",
       "reviewSet": "final-review",
       "tags": [
         "CPU功能",
@@ -2922,7 +5329,7 @@
       "chapterTitle": "第8章 CPU的结构和功能",
       "type": "简答题",
       "difficulty": 3,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第17页",
       "reviewSet": "final-review",
       "tags": [
         "指令周期",
@@ -2936,6 +5343,9 @@
       "analysis": "记忆：指令周期四段“取指—间址—执行—中断”。中断周期夹在“执行”与“下一条取指”之间，是最典型的插入位置。DMA 则插在“存取周期”这一级，属于执行周期内部的停顿，前后都还是执行周期。答题时务必写清“前/后各是什么”，这是本题的给分点。",
       "keyPointIds": [
         "ch08-kp02"
+      ],
+      "relatedKeyPointIds": [
+        "ch08-kp06"
       ]
     },
     {
@@ -2944,7 +5354,7 @@
       "chapterTitle": "第8章 CPU的结构和功能",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第17页",
       "reviewSet": "final-review",
       "tags": [
         "指令周期",
@@ -2966,23 +5376,24 @@
       "chapterTitle": "第8章 CPU的结构和功能",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第8章CPU的结构和功能.pptx",
+      "source": "第8章CPU的结构和功能.pptx · 第52–53页 · 例8.2",
       "reviewSet": "chapter-slides",
       "tags": [
         "例8.2",
         "中断屏蔽字",
         "中断优先级"
       ],
-      "stem": "设某机有 4 个中断源 1、2、3、4，其硬件排队优先次序按 1→2→3→4 降序排列，各中断源服务程序中所对应的屏蔽字如下表（1 表示屏蔽，0 表示开放）：\n\n| 中断源 | 屏蔽 1 | 屏蔽 2 | 屏蔽 3 | 屏蔽 4 |\n| --- | --- | --- | --- | --- |\n| 1 | 1 | 1 | 0 | 1 |\n| 2 | 0 | 1 | 0 | 0 |\n| 3 | 1 | 1 | 1 | 1 |\n| 4 | 0 | 1 | 1 | 1 |\n\n（1）给出上述 4 个中断源的中断处理次序；（2）若 4 个中断源同时有中断请求，画出 CPU 执行程序的轨迹。",
+      "stem": "设某机有 4 个中断源 1、2、3、4，其硬件排队优先次序按 1→2→3→4 降序排列，各中断源服务程序中所对应的屏蔽字如下表（1 表示屏蔽，0 表示开放）：\n\n| 中断源 | 屏蔽 1 | 屏蔽 2 | 屏蔽 3 | 屏蔽 4 |\n| --- | --- | --- | --- | --- |\n| 1 | 1 | 1 | 0 | 1 |\n| 2 | 0 | 1 | 0 | 0 |\n| 3 | 1 | 1 | 1 | 1 |\n| 4 | 0 | 1 | 0 | 1 |\n\n（1）给出上述 4 个中断源的中断处理次序；（2）若 4 个中断源同时有中断请求，画出 CPU 执行程序的轨迹。",
       "options": [],
       "images": [
         "images/cpu-slide-054.png"
       ],
-      "answer": "（1）中断处理次序（由高到低）为 **3 → 1 → 4 → 2**。\n\n（2）执行轨迹：\n① 1、2、3、4 同时请求，按硬件排队先响应优先级最高的 **1**，进入程序 1；\n② 1 的屏蔽字 $1101$ 屏蔽 1、2、4、开放 3，故 **3** 的请求被响应，嵌套进入程序 3；\n③ 3 的屏蔽字 $1111$ 屏蔽全部，程序 3 不被嵌套，执行完毕后返回程序 1；\n④ 1 继续执行至结束，然后响应 **2**（此时 4 被 2 的屏蔽字屏蔽）；\n⑤ 2 的屏蔽字 $0100$ 只屏蔽自身，开放 1、3、4，故 **4** 嵌套进入程序 4；\n⑥ 4 执行完毕返回 2，2 执行完毕后整个中断处理结束。\n轨迹顺序：程序1 →（嵌套）程序3 → 回程序1 → 程序2 →（嵌套）程序4 → 回程序2。",
-      "analysis": "屏蔽字的作用是**动态改变中断处理次序**：某位为 1 表示本服务程序屏蔽该中断源，为 0 表示允许其嵌套。判断优先级的实用方法是“屏蔽字中 1 的个数越多，级别越高；个数相同则按硬件排队次序”。本题 3 的屏蔽字全 1（级别最高）、2 的屏蔽字只屏蔽自身（级别最低）。注意：原始课件表格在文本提取时把中断源 3 一行的末位显示为 0，若按 0 解释则 3 可被 4 打断，与官方答案 3→1→4→2 矛盾，故按官方结论应取 1（即 3 屏蔽所有源）。",
+      "answer": "（1）中断处理次序（由高到低）为 **3 → 1 → 4 → 2**。\n\n（2）执行轨迹：\n① 1、2、3、4 同时请求，按硬件排队先响应优先级最高的 **1**，进入程序 1；\n② 1 的屏蔽字 $1101$ 屏蔽 1、2、4、开放 3，故 **3** 的请求被响应，嵌套进入程序 3；\n③ 3 的屏蔽字 $1111$ 屏蔽全部，程序 3 不被嵌套，执行完毕后返回程序 1；\n④ 1 继续执行至结束，返回主程序后，2、4 仍在请求，按硬件排队次序先响应 **2**；\n⑤ 2 的屏蔽字 $0100$ 只屏蔽自身，开放 1、3、4，故 **4** 嵌套进入程序 4；\n⑥ 4 执行完毕返回 2，2 执行完毕后整个中断处理结束。\n轨迹顺序：程序1 →（嵌套）程序3 → 回程序1 → 程序2 →（嵌套）程序4 → 回程序2。",
+      "analysis": "按列读每一行，0 表示相应中断源能打断当前服务程序。3 的屏蔽字 1111 不允许任何嵌套。1 只允许 3 打断，4 允许 1 和 3 打断，2 允许其余三者打断。因此处理优先级为 3、1、4、2。同时请求时先按硬件排队顺序响应，再按当前屏蔽字决定能否嵌套。",
       "keyPointIds": [
         "ch08-kp07"
-      ]
+      ],
+      "promptImageCount": 0
     },
     {
       "id": "q-ch08-006",
@@ -2990,8 +5401,8 @@
       "chapterTitle": "第8章 CPU的结构和功能",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "第8章CPU的结构和功能.pptx",
-      "reviewSet": "chapter-slides",
+      "source": "第8章CPU的结构和功能.pptx · 考点自测",
+      "reviewSet": "",
       "tags": [
         "流水线",
         "吞吐率",
@@ -3013,7 +5424,7 @@
       "chapterTitle": "第8章 CPU的结构和功能",
       "type": "单选题",
       "difficulty": 1,
-      "source": "第8章CPU的结构和功能.pptx",
+      "source": "第8章CPU的结构和功能.pptx · 第57页",
       "reviewSet": "chapter-slides",
       "tags": [
         "CPU组成"
@@ -3029,8 +5440,7 @@
       "answer": "C",
       "analysis": "CPU 内含 PC、IR、MAR、MDR、ALU、通用寄存器、控制单元等；地址译码器属于**存储器**内部部件（用于把地址译为存储单元选择信号）。这是常见的“CPU 与主存边界”考点。",
       "keyPointIds": [
-        "ch08-kp01",
-        "ch08-kp02"
+        "ch08-kp01"
       ]
     },
     {
@@ -3039,7 +5449,7 @@
       "chapterTitle": "第8章 CPU的结构和功能",
       "type": "单选题",
       "difficulty": 3,
-      "source": "第8章CPU的结构和功能.pptx",
+      "source": "第8章CPU的结构和功能.pptx · 第58页",
       "reviewSet": "chapter-slides",
       "tags": [
         "PC",
@@ -3057,9 +5467,7 @@
       "answer": "B",
       "analysis": "4GB 按字节编址需 32 位字节地址；但指令按 4 字节边界对齐，可寻址的指令单元数为 $2^{32}/4=2^{30}$，故 PC 只需 30 位（低 2 位恒为 0）。指令字长 32 位，IR 需保存整条指令，故 32 位。选 B。",
       "keyPointIds": [
-        "ch08-kp01",
-        "ch08-kp05",
-        "ch08-kp06"
+        "ch08-kp01"
       ]
     },
     {
@@ -3069,7 +5477,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第8章CPU的结构和功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "寄存器功能"
       ],
@@ -3094,7 +5502,7 @@
       "type": "单选题",
       "difficulty": 3,
       "source": "第8章CPU的结构和功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "中断周期",
         "中断隐指令"
@@ -3110,8 +5518,7 @@
       "answer": "B",
       "analysis": "中断周期即响应中断的阶段，硬件自动完成三件事：关中断、保存断点（PC 入栈或存入约定单元）、引出中断服务程序（形成向量地址并送入 PC）。保护现场/恢复现场/置屏蔽字属于中断服务程序（软件）的工作。",
       "keyPointIds": [
-        "ch08-kp06",
-        "ch08-kp02"
+        "ch08-kp06"
       ]
     },
     {
@@ -3121,7 +5528,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第8章CPU的结构和功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "数据相关",
         "RAW"
@@ -3145,7 +5552,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第8章CPU的结构和功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "流水线分类"
       ],
@@ -3160,9 +5567,7 @@
       "answer": "C",
       "analysis": "按级别分：部件级（运算操作流水，如浮点加法器）、处理机级（指令流水，如取指/译码/执行重叠）、处理机间（宏流水，多个处理机串行处理同一数据流）。A 按功能、B 按工作时能否重组、D 按是否有反馈回路分类。",
       "keyPointIds": [
-        "ch08-kp03",
-        "ch08-kp05",
-        "ch08-kp04"
+        "ch08-kp03"
       ]
     },
     {
@@ -3172,7 +5577,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第8章CPU的结构和功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "中断屏蔽",
         "优先级"
@@ -3198,7 +5603,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第8章CPU的结构和功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "超标量",
         "多发技术"
@@ -3222,7 +5627,7 @@
       "type": "填空题",
       "difficulty": 2,
       "source": "第8章CPU的结构和功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "流水线",
         "公式"
@@ -3243,7 +5648,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第8章CPU的结构和功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "中断",
         "异常"
@@ -3259,8 +5664,116 @@
       "answer": "C",
       "analysis": "异常由 CPU 内部执行指令引起（除零、溢出、缺页、非法指令、断点），与当前指令相关，在指令执行过程中检测；中断由外部设备或时钟引起（键盘、打印机、磁盘、定时器），与当前指令无关，在指令执行结束时检测。",
       "keyPointIds": [
-        "ch08-kp06",
+        "ch08-kp06"
+      ]
+    },
+    {
+      "id": "q-ch08-017",
+      "chapterId": "ch08",
+      "chapterTitle": "第8章 CPU的结构和功能",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第8章CPU的结构和功能.pptx · 第48–50页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "屏蔽字",
+        "嵌套中断"
+      ],
+      "stem": "A、B、C、D 的硬件响应优先级依次降低，四者同时请求。按 ABCD 排位，1 表示屏蔽。分别写出处理优先级为 A>B>C>D 和 A>D>C>B 时的屏蔽字，说明允许嵌套后的执行轨迹。",
+      "options": [],
+      "images": [],
+      "answer": "按 A、B、C、D 列出屏蔽字。原方案为 1111、0111、0011、0001，依次处理完 A、B、C、D。新方案为 1111、0100、0110、0111，完成次序为 A、D、C、B。",
+      "analysis": "新方案中 A 返回后，硬件先选 B。B 开中断后可被 C 抢占，C 又可被 D 抢占。轨迹为主程序 → A → 主程序 → B → C → D → C → B → 主程序。区分进入服务程序与完成服务的次序。",
+      "keyPointIds": [
         "ch08-kp07"
+      ]
+    },
+    {
+      "id": "q-ch08-018",
+      "chapterId": "ch08",
+      "chapterTitle": "第8章 CPU的结构和功能",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第8章CPU的结构和功能.pptx · 第55页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "断点保护"
+      ],
+      "stem": "若中断隐指令总把断点写入主存 0 号单元，连续发生三级嵌套时怎样保证断点不丢失？",
+      "options": [],
+      "images": [],
+      "answer": "每次进入服务程序后，先在关中断状态下把 0 号单元的断点保存到栈或本级专用区，再允许嵌套。退出时逆序恢复。",
+      "analysis": "若先开中断，下一层会覆盖上一层断点。也可让硬件在响应中断时直接把返回地址压栈。",
+      "keyPointIds": [
+        "ch08-kp07"
+      ]
+    },
+    {
+      "id": "q-ch08-019",
+      "chapterId": "ch08",
+      "chapterTitle": "第8章 CPU的结构和功能",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第8章CPU的结构和功能.pptx · 第59页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "指令周期"
+      ],
+      "stem": "（2011 年真题）不采用 Cache 和指令预取技术，且机器处于开中断状态。下列有关指令执行的叙述中，错误的是哪项？",
+      "options": [
+        "A. 每个指令周期中 CPU 至少访存一次",
+        "B. 每个指令周期大于或等于一个 CPU 时钟周期",
+        "C. 空操作指令的指令周期中任何寄存器的内容都不会改变",
+        "D. 当前程序在每条指令执行结束时都可能被外部中断打断"
+      ],
+      "images": [],
+      "answer": "C",
+      "analysis": "即使是空操作也要取指，PC 等寄存器仍会变化。开中断时，指令结束处可能响应外部中断。",
+      "keyPointIds": [
+        "ch08-kp02"
+      ]
+    },
+    {
+      "id": "q-ch08-020",
+      "chapterId": "ch08",
+      "chapterTitle": "第8章 CPU的结构和功能",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第8章CPU的结构和功能.pptx · 第19页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "流水线",
+        "取指缓冲",
+        "控制相关"
+      ],
+      "stem": "取指和执行两段流水线中，执行比取指慢、遇到条件转移指令这两种情况各有什么影响？怎样缓解？",
+      "options": [],
+      "images": [],
+      "answer": "执行段较慢会让已取出的指令排队，可在两段间加缓冲区。分支方向和目标未定时，后续取指可能走错路径，可采用分支预测。",
+      "analysis": "缓冲区可吸收短时间的速度波动，长期吞吐率仍受较慢段限制。预测错误时要取消错误路径上的指令，从正确目标重新取指。",
+      "keyPointIds": [
+        "ch08-kp04"
+      ]
+    },
+    {
+      "id": "q-ch08-021",
+      "chapterId": "ch08",
+      "chapterTitle": "第8章 CPU的结构和功能",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第8章CPU的结构和功能.pptx · 第35页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "中断系统",
+        "中断响应"
+      ],
+      "stem": "从外设发出请求到 CPU 返回原程序，中断系统要解决哪七个问题？分别说明请求、判优、响应、保护现场、入口定位、返回和嵌套的处理方法。",
+      "options": [],
+      "images": [],
+      "answer": "① 接口记录请求并送出信号。② 对同时到来的请求判优。③ 在允许中断且存在有效请求时，CPU 通常在指令结束处响应。④ 硬件保存断点，服务程序按需保存寄存器。⑤ 由中断向量或软件查询找到入口。⑥ 恢复现场并执行中断返回。⑦ 设置屏蔽字并在合适时机开中断，允许更高处理优先级的请求嵌套。",
+      "analysis": "硬件响应时先保存返回所必需的信息并控制中断使能。允许嵌套前要保护好现场，返回时按后进先出的顺序恢复。",
+      "keyPointIds": [
+        "ch08-kp06"
       ]
     },
     {
@@ -3269,7 +5782,7 @@
       "chapterTitle": "第9章 控制单元的功能",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第21页 · 例13",
       "reviewSet": "classic-examples",
       "tags": [
         "例13",
@@ -3285,10 +5798,13 @@
       "answer": "**取指周期（各指令相同）**\n$T_0$：$PC\\to MAR$，$1\\to R$\n$T_1$：$M(MAR)\\to MDR$，$(PC)+1\\to PC$\n$T_2$：$MDR\\to IR$，$OP(IR)\\to CU$\n\n**（1）ADD R1, X 执行周期**\n$T_0$：$Ad(IR)\\to MAR$，$1\\to R$\n$T_1$：$M(MAR)\\to MDR$\n$T_2$：$(MDR)+(R1)\\to R1$\n\n**（2）ISZ X 执行周期**\n$T_0$：$Ad(IR)\\to MAR$，$1\\to R$\n$T_1$：$M(MAR)\\to MDR$\n$T_2$：$(MDR)+1\\to MDR$\n$T_3$：$MDR\\to M(MAR)$，$1\\to W$（写回主存）\n$T_4$：若结果为零（$Z=1$），则 $(PC)+1\\to PC$，跳过下一条指令。\n\n即末节拍规范写法为：写回 $MDR\\to M(MAR),\\ 1\\to W$；条件跳过为 $Z\\cdot((PC)+1\\to PC)$。",
       "analysis": "①取指微操作与具体指令无关，只取决于 CPU 结构，故所有指令共用。②ADD 的结果写回寄存器，执行阶段只需一次访存取操作数。③ISZ 要“读—改—写”，故比 ADD 多一个写回节拍；同时“结果为 0 则跳过”是**条件**微操作，用结果标志 Z 控制。④**原始课件第 22 页（纯图答案页）末行印作 $Z\\cdot(PC\\to PC)+\\bar Z\\cdot(MDR\\to M(MAR),1\\to W)$，其中 $PC\\to PC$ 是明显笔误（空操作），应为 $(PC)+1\\to PC$；并且把“写回主存”放在 $\\bar Z$ 分支下、把“跳过”放在 $Z$ 分支下，属于把两个独立动作强行二选一的写法。按教材规范，应写回主存后再按 $Z$ 条件决定是否跳过下一条指令。**",
       "keyPointIds": [
-        "ch09-kp02",
+        "ch09-kp02"
+      ],
+      "relatedKeyPointIds": [
         "ch09-kp01",
-        "ch09-kp03"
-      ]
+        "ch09-kp05"
+      ],
+      "promptImageCount": 0
     },
     {
       "id": "q-ch09-002",
@@ -3296,7 +5812,7 @@
       "chapterTitle": "第9章 控制单元的功能",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "典型例题解析.pptx",
+      "source": "典型例题解析.pptx · 第23页 · 例14",
       "reviewSet": "classic-examples",
       "tags": [
         "例14",
@@ -3312,9 +5828,10 @@
       "answer": "| 机器周期 | 微操作 | 操作控制信号 |\n| --- | --- | --- |\n| 取指 | $PC\\to MAR$ | PCo，G，MARi |\n|  | $M(MAR)\\to MDR$ | R/W=R |\n|  | $MDR\\to IR$ | MDRo，G，IRi |\n|  | $(PC)+1\\to PC$ | +1 |\n| 计算 | $R2\\to Y$ | R2o，G，Yi |\n|  | $R0\\to X$ | **R0o，G，Xi** |\n|  | $(R2)-(R0)\\to R2$ | −，G，R2i |",
       "analysis": "双总线结构下，X、Y 作为 ALU 的两个输入锁存器：先把两个源操作数分别送入 Y、X，再由 ALU 做减法，结果经 G 门送回 R2。**原课件第 24 页表格中“R0→X”一行印作 R1o, G, Xi，属幻灯片笔误——源操作数是 R0 而不是 R1，正确控制信号应为 R0o, G, Xi。** 另注意：取指阶段 $M(MAR)\\to MDR$ 只需 $R/W=R$（读），写回才用 $R/W=W$；$(PC)+1\\to PC$ 由 +1 信号完成，不占 ALU 的 +/- 运算。",
       "keyPointIds": [
-        "ch09-kp01",
-        "ch09-kp04",
-        "ch09-kp02"
+        "ch09-kp04"
+      ],
+      "relatedKeyPointIds": [
+        "ch09-kp01"
       ]
     },
     {
@@ -3323,7 +5840,7 @@
       "chapterTitle": "第9章 控制单元的功能",
       "type": "简答题",
       "difficulty": 2,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第17页",
       "reviewSet": "final-review",
       "tags": [
         "同步控制",
@@ -3345,7 +5862,7 @@
       "chapterTitle": "第9章 控制单元的功能",
       "type": "简答题",
       "difficulty": 2,
-      "source": "第9章控制单元的功能.pptx",
+      "source": "第9章控制单元的功能.pptx · 第19页 · 例9.1",
       "reviewSet": "chapter-slides",
       "tags": [
         "例9.1",
@@ -3359,9 +5876,10 @@
       "answer": "（1）取指周期：$PC\\to MAR$；$1\\to R$；$M(MAR)\\to MDR$；$MDR\\to IR$；$OP(IR)\\to CU$；$(PC)+1\\to PC$。\n\n（2）执行阶段：\nLDA M：$Ad(IR)\\to MAR$，$1\\to R$；$M(MAR)\\to MDR$；$MDR\\to ACC$。\nSTA M：$Ad(IR)\\to MAR$，$1\\to W$；$ACC\\to MDR$；$MDR\\to M(MAR)$。\nADD M：$Ad(IR)\\to MAR$，$1\\to R$；$M(MAR)\\to MDR$；$(ACC)+(MDR)\\to ACC$。\n\n（3）间接寻址时，先取出有效地址再执行：$Ad(IR)\\to MAR$，$1\\to R$；$M(MAR)\\to MDR$；$MDR\\to MAR$，$1\\to R$；$M(MAR)\\to MDR$；此后按（2）中 LDA/STA/ADD 的后续微操作执行。\n\n（4）JMP Y：$Ad(IR)\\to PC$。\nBAZ Y：$Z\\cdot Ad(IR)+\\bar Z\\cdot(PC)\\to PC$（结果为 0 时转移，否则顺序执行）。",
       "analysis": "非总线结构中各寄存器之间通过专用通路直接传送，微操作写法为“源→目的”。要点：①取指微操作固定不变；②访存指令执行阶段必须给出 $1\\to R$ 或 $1\\to W$；③间址要重复“取地址—送 MAR—访存”一次；④条件转移用结果标志 Z 控制 PC 的输入选择。",
       "keyPointIds": [
-        "ch09-kp02",
-        "ch09-kp01",
-        "ch09-kp03"
+        "ch09-kp02"
+      ],
+      "relatedKeyPointIds": [
+        "ch09-kp01"
       ]
     },
     {
@@ -3370,22 +5888,25 @@
       "chapterTitle": "第9章 控制单元的功能",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第9章控制单元的功能.pptx",
+      "source": "第9章控制单元的功能.pptx · 第23–24页 · 例9.2",
       "reviewSet": "chapter-slides",
       "tags": [
         "例9.2",
         "单总线",
         "控制信号序列"
       ],
-      "stem": "已知单总线计算机结构，其中 M 为主存，XR 为变址寄存器，EAR 为有效地址寄存器，LATCH 为锁存器，各寄存器的输入输出均受控制信号控制（如 PCi、MDRo）。假设指令已存于 PC 中，画出 ADD X, D（X 为变址寄存器，D 为形式地址）和 STA *D（* 表示相对寻址，D 为相对位移量）两条指令的指令周期信息流程图，并列出相应的控制信号序列。",
+      "stem": "已知单总线计算机结构，其中 M 为主存，XR 为变址寄存器，EAR 为有效地址寄存器，LATCH 为锁存器，各寄存器的输入输出均受控制信号控制（如 PCi、MDRo）。假设 PC 中存放当前指令的地址，画出 ADD X, D（X 为变址寄存器，D 为形式地址）和 STA *D（* 表示相对寻址，D 为相对位移量）两条指令的指令周期信息流程图，并列出相应的控制信号序列。",
       "options": [],
-      "images": [],
+      "images": [
+        "images/control-unit-functions-slide-024.png"
+      ],
       "answer": "**取指周期（公共）**\n$PC\\to bus\\to MAR$：PCo, MARi；\n$M(MAR)\\to MDR$：MARo, R/W=R, MDRi；\n$MDR\\to bus\\to IR$：MDRo, IRi；\n$(PC)+1\\to PC$：+1。\n\n**（1）ADD X, D 执行周期（变址寻址）**\n$(XR)+Ad(IR)\\to EAR$：XRo, Ad(IR)o, +, EARi；\n$EAR\\to bus\\to MAR$：EARo, MARi；\n$M(MAR)\\to MDR$：MARo, R/W=R, MDRi；\n$MDR\\to bus\\to X$：MDRo, Xi；\n$(ACC)+(X)\\to LATCH$：ACCo, Xo, K=+, LATCHi；\n$LATCH\\to bus\\to ACC$：LATCHo, ACCi。\n\n**（2）STA *D 执行周期（相对寻址）**\n$(PC)+Ad(IR)\\to EAR$：PCo, Ad(IR)o, +, EARi；\n$EAR\\to bus\\to MAR$：EARo, MARi；\n$ACC\\to bus\\to MDR$：ACCo, MDRi；\n$MDR\\to M(MAR)$：MDRo, MARo, R/W=W。",
       "analysis": "单总线结构下每一步只能有一个数据送上总线，故指令周期被拆成许多节拍，且大量使用 EAR、LATCH 等暂存器。答题要点：①取指信号序列固定；②变址：$EA=(XR)+D$；相对：$EA=(PC)+D$，两者的区别只在参与相加的寄存器是 XR 还是 PC；③写主存时 $R/W=W$，且 MDR 的内容直接写入 MAR 所指单元（MARo 与 MDRo 同时有效）。",
       "keyPointIds": [
-        "ch09-kp04",
-        "ch09-kp01",
-        "ch09-kp03"
+        "ch09-kp02"
+      ],
+      "relatedKeyPointIds": [
+        "ch09-kp01"
       ]
     },
     {
@@ -3394,7 +5915,7 @@
       "chapterTitle": "第9章 控制单元的功能",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "第9章控制单元的功能.pptx",
+      "source": "第9章控制单元的功能.pptx · 第33页 · 例9.3",
       "reviewSet": "chapter-slides",
       "tags": [
         "例9.3",
@@ -3417,7 +5938,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第9章控制单元的功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "取指周期",
         "微操作"
@@ -3433,8 +5954,7 @@
       "answer": "B",
       "analysis": "取指周期固定为“送指令地址—读主存—送 IR—PC 加 1”。A 是 LDA 的执行阶段；C 是 STA 的执行阶段；D 是中断周期（保存断点）。取指微操作与具体指令无关，这是控制单元设计“公共取指微程序”的依据。",
       "keyPointIds": [
-        "ch09-kp01",
-        "ch09-kp02"
+        "ch09-kp01"
       ]
     },
     {
@@ -3444,7 +5964,7 @@
       "type": "单选题",
       "difficulty": 1,
       "source": "第9章控制单元的功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "多级时序"
       ],
@@ -3469,7 +5989,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第9章控制单元的功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "控制单元功能"
       ],
@@ -3494,7 +6014,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第9章控制单元的功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "取指周期"
       ],
@@ -3517,7 +6037,7 @@
       "type": "填空题",
       "difficulty": 1,
       "source": "第9章控制单元的功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "控制方式"
       ],
@@ -3527,8 +6047,7 @@
       "answer": "**同步**控制、**异步**控制、**联合**控制",
       "analysis": "同步控制用统一时标；异步控制用应答（握手）；联合控制是二者的结合（机器周期级同步、周期内异步，或对慢速操作插入等待）。答题时各补一句特点即可。",
       "keyPointIds": [
-        "ch09-kp06",
-        "ch09-kp01"
+        "ch09-kp06"
       ]
     },
     {
@@ -3538,7 +6057,7 @@
       "type": "单选题",
       "difficulty": 3,
       "source": "第9章控制单元的功能.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "中断周期",
         "微操作"
@@ -3554,9 +6073,7 @@
       "answer": "B",
       "analysis": "中断周期由硬件自动完成：把断点（PC 内容）存入主存的约定单元（如 0 地址）。标准微操作：$0\\to MAR$（地址 0）、$1\\to W$（写）、$PC\\to MDR$（断点送 MDR）、$MDR\\to M(MAR)$（写入），随后形成中断服务程序入口地址送 PC。A 是读操作；C 是取指/间址；D 写的是 ACC 而非 PC。",
       "keyPointIds": [
-        "ch09-kp03",
-        "ch09-kp01",
-        "ch09-kp02"
+        "ch09-kp03"
       ]
     },
     {
@@ -3565,7 +6082,7 @@
       "chapterTitle": "第10章 控制单元的设计",
       "type": "简答题",
       "difficulty": 3,
-      "source": "复习课.pptx",
+      "source": "复习课.pptx · 第17页",
       "reviewSet": "final-review",
       "tags": [
         "概念辨析",
@@ -3578,9 +6095,11 @@
       "answer": "1. **组合逻辑控制单元 / 微程序控制单元**：前者用门电路（或 PLA）直接对指令译码产生微命令，速度快但设计复杂、修改困难；后者把微命令编成微指令存入控存，按微程序逐条执行，规整、易扩展、速度稍慢。\n2. **机器语言程序 / 微程序**：机器语言程序是指令的序列，面向程序员、存于主存；微程序是微指令的序列，解释机器指令，存于控存、面向硬件。\n3. **机器指令 / 微指令**：机器指令是 CPU 执行的基本命令（含操作码与地址码）；微指令是控制单元内部一组同时发出的微命令，是微程序的基本单位。\n4. **微指令 / 毫微指令**：微指令控制一个节拍内的若干微操作；毫微指令（纳指令）是比微指令更细一级的控制信息，用于毫微程序设计，进一步细分控制时序。\n5. **微操作命令 / 微操作**：微操作命令是控制器发出的控制信号（如 $PC\\to MAR$ 中的 PCo、MARi）；微操作是在该信号作用下执行部件完成的具体动作（如地址由 PC 送入 MAR）。\n6. **主存储器 / 控制存储器**：主存存放程序和数据，容量大、可读写、速度较慢；控存存放微程序，容量小、速度快，通常为 ROM（只读）。\n7. **MAR / CMAR**：MAR 存放要访问的主存单元地址；CMAR（控存地址寄存器）存放要读取的微指令在控存中的地址。\n8. **串行微程序设计 / 并行微程序设计**：串行方式逐条先取后执行；并行方式将当前微指令的执行和下一条微指令的读取重叠。\n9. **水平型微指令 / 垂直型微指令**：水平型一次可定义并执行多个并行微命令，微指令长、并行性好、效率高；垂直型类似机器指令，用微操作码编码、需译码，微指令短、并行性差。\n10. **静态微程序设计 / 动态微程序设计**：静态微程序固定不变，用 ROM 实现；动态微程序可重写（EPROM），能改变机器指令系统、便于仿真其他机器。",
       "analysis": "这 10 组概念是第 10 章简答的高频题，答题关键是“每组两句话：各是什么 + 区别在哪”。可按“硬件/软件”“主存/控存”“水平/垂直”“静态/动态”成对记忆。特别注意：微程序是硬件实现手段，不是用户程序；控存通常只读；水平型并行但长、垂直型短但需译码。",
       "keyPointIds": [
-        "ch10-kp03",
-        "ch10-kp02",
-        "ch10-kp07"
+        "ch10-kp03"
+      ],
+      "relatedKeyPointIds": [
+        "ch10-kp01",
+        "ch10-kp02"
       ]
     },
     {
@@ -3589,7 +6108,7 @@
       "chapterTitle": "第10章 控制单元的设计",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第10章控制单元的设计.pptx",
+      "source": "第10章控制单元的设计.pptx · 第11页 · 例10.1",
       "reviewSet": "chapter-slides",
       "tags": [
         "例10.1",
@@ -3613,7 +6132,7 @@
       "chapterTitle": "第10章 控制单元的设计",
       "type": "简答题",
       "difficulty": 3,
-      "source": "第10章控制单元的设计.pptx",
+      "source": "第10章控制单元的设计.pptx · 第13页 · 例10.2",
       "reviewSet": "chapter-slides",
       "tags": [
         "例10.2",
@@ -3628,8 +6147,7 @@
       "answer": "取指可共用三拍：$T_0$：$PC\\to MAR$，$1\\to R$；$T_1$：$M(MAR)\\to MDR$，PC 自加一；$T_2$：$MDR\\to IR$，指令译码。以下分别列执行阶段。\n\n**（1）ADD B, C**：$T_0$：$B\\to R1$；$T_1$：$(R1)+(C)\\to R2$；$T_2$：$R2\\to B$。\n\n**（2）SUB E, @H**：$T_0$：$H\\to MAR$，$1\\to R$；$T_1$：$M(MAR)\\to MDR$，$E\\to R1$；$T_2$：$(R1)-(MDR)\\to R2$；$T_3$：$R2\\to E$。\n\n**（3）STA @mem**：$T_0$：$Ad(IR)\\to MAR$，$1\\to R$；$T_1$：$M(MAR)\\to MDR$；$T_2$：$MDR\\to MAR$；$T_3$：$ACC\\to MDR$；$T_4$：$1\\to W$，$MDR\\to M(MAR)$。",
       "analysis": "单总线每拍由一个源驱动。ALU 一个输入来自 R1，另一个来自总线，输出锁存 R2。@H 是寄存器间接寻址，H 已给出有效地址；@mem 是存储器间接寻址，要先读主存取得有效地址，再把 ACC 写到该地址。",
       "keyPointIds": [
-        "ch10-kp01",
-        "ch10-kp07"
+        "ch10-kp01"
       ]
     },
     {
@@ -3638,7 +6156,7 @@
       "chapterTitle": "第10章 控制单元的设计",
       "type": "计算与设计题",
       "difficulty": 2,
-      "source": "第10章控制单元的设计.pptx",
+      "source": "第10章控制单元的设计.pptx · 第33页 · 例10.4",
       "reviewSet": "chapter-slides",
       "tags": [
         "例10.4",
@@ -3660,7 +6178,7 @@
       "chapterTitle": "第10章 控制单元的设计",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第10章控制单元的设计.pptx",
+      "source": "第10章控制单元的设计.pptx · 第39页 · 例10.5",
       "reviewSet": "chapter-slides",
       "tags": [
         "例10.5",
@@ -3673,9 +6191,10 @@
       "answer": "水平型微指令由**操作控制字段、判别测试字段、下地址字段**三部分组成。\n① 直接控制方式下每个微命令占 1 位 → 操作控制字段 **28 位**；\n② 6 个互斥的可判定条件需编码 → $\\lceil\\log_2 6\\rceil=3$ 位（判别测试字段 **3 位**）；\n③ 控存容量 512 字 $=2^{9}$ → 下地址字段 **9 位**。\n合计 $28+3+9=40$ 位，正好等于控存字长 40 位。\n微指令格式：**操作控制 28 | 判断 3 | 下地址 9**。",
       "analysis": "设计步骤：①由微命令数定操作控制字段（直接控制=信号数）；②由可判定条件数定判别字段（$\\lceil\\log_2 n\\rceil$，若还需“不转移”状态则再 +1 后取对数）；③由控存容量定下地址字段（$\\lceil\\log_2 512\\rceil=9$）；④三者之和应与控存字长一致，可用来检验。",
       "keyPointIds": [
-        "ch10-kp05",
-        "ch10-kp04",
-        "ch10-kp02"
+        "ch10-kp05"
+      ],
+      "relatedKeyPointIds": [
+        "ch10-kp04"
       ]
     },
     {
@@ -3684,7 +6203,7 @@
       "chapterTitle": "第10章 控制单元的设计",
       "type": "计算与设计题",
       "difficulty": 3,
-      "source": "第10章控制单元的设计.pptx",
+      "source": "第10章控制单元的设计.pptx · 第41页 · 例10.6",
       "reviewSet": "chapter-slides",
       "tags": [
         "例10.6",
@@ -3698,6 +6217,9 @@
       "analysis": "注意两点：①15 个微命令加 1 为 16 种状态，$\\log_2 16=4$ 位（不是 5 位），22 个加 1 为 23 种，需 5 位；②“2 个外部条件 + 不转移”共 3 种状态，需 2 位。控存容量 = 单元数 × 字长，单元数由下地址位数决定（$2^8$）。",
       "keyPointIds": [
         "ch10-kp05"
+      ],
+      "relatedKeyPointIds": [
+        "ch10-kp04"
       ]
     },
     {
@@ -3706,21 +6228,20 @@
       "chapterTitle": "第10章 控制单元的设计",
       "type": "单选题",
       "difficulty": 2,
-      "source": "第10章控制单元的设计.pptx · 考点自测",
+      "source": "第10章控制单元的设计.pptx · 第58页 · 习题 1",
       "reviewSet": "chapter-slides",
       "tags": [
         "水平型微指令"
       ],
       "stem": "水平型微指令的特点是（　）。",
       "options": [
-        "A. 一次可以完成多个操作，微指令较长，并行性好",
-        "B. 微指令的操作控制字段不进行编码，因此微指令很短",
-        "C. 采用微操作码，需译码后才能产生控制信号",
-        "D. 微指令格式简短，执行速度快"
+        "A. 一次可以完成多个操作",
+        "B. 微指令的操作控制字段不进行编码",
+        "C. 微指令的格式简短"
       ],
       "images": [],
       "answer": "A",
-      "analysis": "水平型微指令一次可定义并并行执行多个微命令，微指令较长（直接控制时尤其长），并行性高、执行效率高；B 前半句对（不编码）但结论错（微指令长而非短）；C、D 描述的是垂直型微指令。",
+      "analysis": "水平型微指令能并行发出多个相容的微命令。既可直接控制，也可采用字段编码，字长通常较长。",
       "keyPointIds": [
         "ch10-kp06"
       ]
@@ -3731,21 +6252,20 @@
       "chapterTitle": "第10章 控制单元的设计",
       "type": "单选题",
       "difficulty": 2,
-      "source": "第10章控制单元的设计.pptx · 考点自测",
+      "source": "第10章控制单元的设计.pptx · 第58页 · 习题 2（选项重排）",
       "reviewSet": "chapter-slides",
       "tags": [
         "垂直型微指令"
       ],
       "stem": "垂直型微指令的特点是（　）。",
       "options": [
-        "A. 微指令格式垂直表示，与机器指令无关",
-        "B. 采用微操作码，控制信号经编码后产生，微指令较短",
-        "C. 一次可以完成多个并行操作",
-        "D. 不需要任何译码"
+        "A. 微指令格式垂直表示",
+        "B. 采用微操作码",
+        "C. 控制信号经编码产生"
       ],
       "images": [],
       "answer": "B",
-      "analysis": "垂直型微指令类似机器指令：用微操作码指明做什么，控制信号由译码产生，因此微指令短、编写方便，但并行性差、需译码、执行速度较慢。A 中“垂直表示”是望文生义；C 是水平型特点；D 错误，垂直型必须译码。",
+      "analysis": "垂直型微指令的典型特征是采用微操作码，控制器对它译码后产生控制信号。按本题选项顺序选 B，对应课件原题的 C。",
       "keyPointIds": [
         "ch10-kp06"
       ]
@@ -3757,7 +6277,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第10章控制单元的设计.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "微程序",
         "机器指令"
@@ -3771,9 +6291,7 @@
       "answer": "正确",
       "analysis": "微程序控制的基本思想：把每条机器指令的微操作序列编成微程序存入控存（ROM），执行机器指令时逐条取出微指令并产生控制信号。因此“机器指令 → 微程序 → 微指令 → 微命令”是逐级解释关系。注意“微程序控制器”的处理器不等于“微处理器”（后者指 CPU 芯片），这是常见混淆项。",
       "keyPointIds": [
-        "ch10-kp02",
-        "ch10-kp07",
-        "ch10-kp03"
+        "ch10-kp02"
       ]
     },
     {
@@ -3783,7 +6301,7 @@
       "type": "单选题",
       "difficulty": 2,
       "source": "第10章控制单元的设计.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "CMAR",
         "控存"
@@ -3799,8 +6317,7 @@
       "answer": "B",
       "analysis": "CMAR（μPC/控存地址寄存器）存放微指令地址，用于从控存读出微指令；读出的微指令送入微指令寄存器 CMDR（或 μIR）。A 是 PC 的作用，C 是 MDR，D 是微指令寄存器中的字段。",
       "keyPointIds": [
-        "ch10-kp02",
-        "ch10-kp03"
+        "ch10-kp02"
       ]
     },
     {
@@ -3810,7 +6327,7 @@
       "type": "填空题",
       "difficulty": 1,
       "source": "第10章控制单元的设计.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "微指令格式"
       ],
@@ -3830,7 +6347,7 @@
       "type": "判断题",
       "difficulty": 2,
       "source": "第10章控制单元的设计.pptx · 考点自测",
-      "reviewSet": "chapter-slides",
+      "reviewSet": "",
       "tags": [
         "动态微程序",
         "静态微程序"
@@ -3845,6 +6362,116 @@
       "analysis": "静态微程序的微指令固定、用 ROM 实现，成本低但不能修改；动态微程序用 EPROM 等可写控存，可在运行前重写微程序，从而改变指令系统、实现向上兼容或仿真其他体系结构，代价是控存成本较高、速度略低。",
       "keyPointIds": [
         "ch10-kp06"
+      ]
+    },
+    {
+      "id": "q-ch10-013",
+      "chapterId": "ch10",
+      "chapterTitle": "第10章 控制单元的设计",
+      "type": "计算与设计题",
+      "difficulty": 2,
+      "source": "第10章控制单元的设计.pptx · 第20页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "组合逻辑"
+      ],
+      "stem": "控制命令 M(MAR) → MDR 在取指 FE 的 T1、ADD/STA/LDA/JMP/BAN 间址 IND 的 T1 和 ADD/LDA 执行 EX 的 T1 有效。写出化简后的逻辑表达式。",
+      "options": [],
+      "images": [],
+      "answer": "读数命令 = T1 · [FE + IND · (ADD + STA + LDA + JMP + BAN) + EX · (ADD + LDA)]。",
+      "analysis": "将同一阶段的各指令译码输出取逻辑或，与阶段信号相与。三个阶段再取或，提取公共节拍 T1。",
+      "keyPointIds": [
+        "ch10-kp01"
+      ]
+    },
+    {
+      "id": "q-ch10-014",
+      "chapterId": "ch10",
+      "chapterTitle": "第10章 控制单元的设计",
+      "type": "计算与设计题",
+      "difficulty": 3,
+      "source": "第10章控制单元的设计.pptx · 第46–56页",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "微程序设计"
+      ],
+      "stem": "用直接控制设计取指及 CLA、COM、SHR、CSL、STP、ADD、STA、LDA、JMP、BAN 的微程序。列出关键微操作。原有 20 个微操作、38 条微指令。若后继地址直接送控存，省去 19 条微指令和 2 个微操作，比较两种格式的最小字长，并给出留有余量的方案。",
+      "options": [],
+      "images": [],
+      "answer": "原方案至少 20 + 6 = 26 位，简化后至少 18 + 5 = 23 位。可用 24 位操作控制和 6 位下地址，共 30 位。",
+      "analysis": "取指依次为 PC → MAR、读存储器到 MDR 并递增 PC、MDR → IR，再按操作码分派。CLA 清零，COM 取反，SHR 右移，CSL 循环左移，STP 停机。访存时地址先入 MAR，ADD 和 LDA 读入 MDR 后分别相加、装入 AC，STA 将 AC 送 MDR 后写存储器。JMP 直接更新 PC，BAN 在 AC 为负时更新 PC。直接控制每个微操作占一位，38 条和 19 条微指令分别需要 6 位和 5 位地址。",
+      "keyPointIds": [
+        "ch10-kp05"
+      ]
+    },
+    {
+      "id": "q-ch10-015",
+      "chapterId": "ch10",
+      "chapterTitle": "第10章 控制单元的设计",
+      "type": "简答题",
+      "difficulty": 2,
+      "source": "第10章控制单元的设计.pptx · 第57页 · 分析题",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "控制器选型"
+      ],
+      "stem": "课堂分析题。鲲鹏、飞腾、海光、兆芯、龙芯、申威中，哪些更可能使用微程序，哪些更可能用组合逻辑？能否只看指令系统就确定控制器实现？",
+      "options": [],
+      "images": [],
+      "answer": "按教材简化模型，海光、兆芯的 x86 复杂指令可联系微程序控制，鲲鹏、飞腾、龙芯和申威的精简指令路径可联系硬布线控制。具体型号的实际实现不能只凭 ISA 判定。",
+      "analysis": "微程序便于组织复杂操作，硬布线便于快速产生常用控制信号。两者可以混用。作答应说明推断依据，实际归类须有具体微架构资料。",
+      "keyPointIds": [
+        "ch10-kp07"
+      ]
+    },
+    {
+      "id": "q-ch10-016",
+      "chapterId": "ch10",
+      "chapterTitle": "第10章 控制单元的设计",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第10章控制单元的设计.pptx · 第59页 · 习题 3",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "取指控制"
+      ],
+      "stem": "在课件的指令周期模型中，下列叙述错误的是哪项？",
+      "options": [
+        "A. 取指是控制器固有功能，不需要在操作码控制下完成",
+        "B. 所有指令的取指操作都相同",
+        "C. 指令长度相同时，各指令取指操作相同",
+        "D. 中断周期在指令执行后出现"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "不同长度的指令可能需要不同次数的取指访存。按课件所用的定长指令模型，取指可由固定时序统一完成。",
+      "keyPointIds": [
+        "ch10-kp01"
+      ]
+    },
+    {
+      "id": "q-ch10-017",
+      "chapterId": "ch10",
+      "chapterTitle": "第10章 控制单元的设计",
+      "type": "单选题",
+      "difficulty": 2,
+      "source": "第10章控制单元的设计.pptx · 第60页 · 习题 4",
+      "reviewSet": "chapter-slides",
+      "tags": [
+        "微程序控制"
+      ],
+      "stem": "微程序控制方式中，哪些说法正确？Ⅰ 采用微程序控制器的处理器称为微处理器。Ⅱ 每条机器指令由一段微程序解释执行。Ⅲ 微指令编码中效率最低的是直接编码法。Ⅳ 水平型微指令能充分利用数据通路的并行结构。",
+      "options": [
+        "A. Ⅰ、Ⅱ",
+        "B. Ⅱ、Ⅳ",
+        "C. Ⅰ、Ⅲ",
+        "D. Ⅲ、Ⅳ"
+      ],
+      "images": [],
+      "answer": "B",
+      "analysis": "微处理器的名称与是否使用微程序无关。直接控制虽占位多，但无须额外译码，执行效率高。Ⅱ、Ⅳ 正确。",
+      "keyPointIds": [
+        "ch10-kp02"
       ]
     }
   ]
