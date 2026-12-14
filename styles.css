@@ -688,6 +688,7 @@ img { max-width: 100%; display: block; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
+.sprint-card[data-open-set="homework"] { grid-column: 1 / -1; }
 .sprint-card {
   padding: 20px;
   display: flex;

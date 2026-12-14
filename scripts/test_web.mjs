@@ -37,7 +37,7 @@ const md = sandbox.COMarkdown;
 assert(data && data.knowledge && data.questions && data.reviewSets, 'CO_REVIEW_DATA incomplete');
 assert.equal(data.knowledge.chapters.length, 10, 'Expected 10 chapters');
 assert.equal(data.stats.totalKeyPoints, 76, 'Expected 76 keyPoints');
-assert.equal(data.questions.questions.length, 281, 'Expected 281 questions');
+assert.equal(data.questions.questions.length, 379, 'Expected 379 questions');
 const byId = new Map();
 const stems = new Map();
 const owners = new Map();
@@ -62,7 +62,7 @@ for (const q of data.questions.questions) {
   const links = [...q.keyPointIds, ...(q.relatedKeyPointIds || [])];
   assert.equal(new Set(links).size, links.length, 'Duplicate knowledge link ' + q.id);
   for (const id of links) assert.equal(owners.get(id), q.chapterId, 'Wrong chapter for ' + q.id);
-  if (q.reviewSet) assert.match(q.source, /第\d+[、–\d]*页/, q.id + ' missing page');
+  if (q.reviewSet && q.reviewSet !== 'homework') assert.match(q.source, /第\d+[、–\d]*页/, q.id + ' missing page');
 }
 assert.equal(covered.size, owners.size, 'Practice missing for one or more subsections');
 for (const [id, kp] of Object.entries({
@@ -84,12 +84,48 @@ for (const [, page, id, ch, point] of report.matchAll(/^\| (第[^|]+页[^|]*) \|
   assert.equal(q.keyPointIds[0], 'ch' + ch.padStart(2, '0') + '-kp' + point.padStart(2, '0'), 'Check subsection for ' + id);
   indexed.add(id);
 }
-assert.deepEqual(indexed, new Set(questions.filter(q => q.reviewSet).map(q => q.id)), 'Incomplete source index');
+assert.deepEqual(indexed, new Set(questions.filter(q => q.reviewSet && q.reviewSet !== 'homework').map(q => q.id)), 'Incomplete source index');
 const sets = new Map(data.reviewSets.sets.map(s => [s.id, [...s.questionIds]]));
 for (const [id, ids] of sets) {
   assert.equal(new Set(ids).size, ids.length, 'Repeated entry in ' + id);
   assert(ids.every(qid => byId.has(qid)), 'Missing entry in ' + id);
 }
+const homework = sets.get('homework').map(id => byId.get(id));
+assert.equal(homework.length, 128);
+assert.equal(questions.filter(q => q.homework).length, 128);
+assert.equal(homework.filter(q => q.reviewSet === 'homework').length, 98);
+assert.equal(homework.filter(q => q.homework.type === '单选题').length, 75);
+const homeworkReport = fs.readFileSync(path.join(repo, 'data/homework_coverage.md'), 'utf8');
+const assignmentNames = ['第一次作业', '第四章作业', '第五六章作业', '第六七章作业', '第八九十章作业'];
+const homeworkStems = new Set();
+let offset = 0;
+for (const [index, count] of [25, 25, 25, 26, 27].entries()) {
+  let score = 0;
+  for (let n = 1; n <= count; n++) {
+    const q = homework[offset++];
+    const h = q.homework;
+    assert.deepEqual([h.assignment, h.name, h.number], [index + 1, assignmentNames[index], n], q.id);
+    assert(q.source.includes(h.name + ' · 第' + n + '题'), 'Missing homework source ' + q.id);
+    const point = q.keyPointIds[0].match(/\d+/g).map(Number).join(' / ');
+    const action = q.reviewSet === 'homework' ? '新增' : '复用';
+    assert(homeworkReport.includes('| ' + [h.name, n, q.id, point, action].join(' | ') + ' |'), 'Check homework report ' + q.id);
+    score += h.score;
+    const stem = (h.stem ?? q.stem).normalize('NFKC').replace(/\s+/g, '');
+    assert(stem && !homeworkStems.has(stem), 'Duplicate homework stem ' + q.id);
+    homeworkStems.add(stem);
+    if (h.type === '单选题') {
+      assert.equal(q.type, '单选题');
+      assert.equal((h.options ?? q.options).length, 4);
+      assert.match(q.answer, /^[ABCD]$/);
+      assert.equal(h.answer ?? q.answer, q.answer);
+    } else {
+      assert(['简答题', '论述题', '计算题'].includes(h.type));
+      assert((h.answer ?? q.answer).trim());
+    }
+  }
+  assert.equal(score, 100, assignmentNames[index]);
+}
+
 for (const [id, count] of [['classic-examples', 14], ['final-review', 28]]) {
   const expected = questions.filter(q => q.reviewSet === id).map(q => q.id);
   assert.equal(expected.length, count, 'Missing source question in ' + id);
@@ -140,6 +176,10 @@ for (const q of data.questions.questions) {
   for (const o of q.options || []) checkRendered(md.renderInline(o), `${q.id}.option`);
   checkRendered(md.renderMarkdown(q.answer), `${q.id}.answer`);
   checkRendered(md.renderMarkdown(q.analysis), `${q.id}.analysis`);
+  const h = q.homework;
+  if (h?.stem) checkRendered(md.renderMarkdown(h.stem), q.id + '.homework.stem');
+  if (h?.answer) checkRendered(md.renderMarkdown(h.answer), q.id + '.homework.answer');
+  for (const o of h?.options || []) checkRendered(md.renderInline(o), q.id + '.homework.option');
   for (const im of q.images || []) imgSet.add(im);
 }
 
@@ -159,6 +199,7 @@ console.log(JSON.stringify({
   questions: data.questions.questions.length,
   reviewSets: data.reviewSets.sets.length,
   indexedQuestions: indexed.size,
+  homeworkQuestions: homework.length,
   renderedBlocks,
   verifiedImages: imgSet.size,
 }, null, 2));

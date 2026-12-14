@@ -210,6 +210,47 @@ async def verify(url):
           }
           return seen.size === questions.length && !qaErrors.length;
         })()""", 'every subsection shows exactly its own questions with no repeats')
+        await click('[data-view=home]')
+        await click('[data-open-set=homework]')
+        await check("pracAssignmentSel.options.length===6 && document.querySelector('.question-card__counter').textContent==='1 / 128'", 'homework includes every assignment')
+        await check("""(() => {
+          const ids = CO_REVIEW_DATA.reviewSets.sets.find(s => s.id === 'homework').questionIds;
+          let offset = 0;
+          for (const [index, size] of [25, 25, 25, 26, 27].entries()) {
+            const select = document.querySelector('#pracAssignmentSel');
+            select.selectedIndex = index + 1;
+            const name = select.value;
+            select.dispatchEvent(new Event('change'));
+            for (let n = 1; n <= size; n++) {
+              const card = document.querySelector('#activeQuestionCard');
+              if (card.dataset.questionId !== ids[offset++] ||
+                  card.querySelector('.question-card__counter').textContent !== n + ' / ' + size ||
+                  !card.textContent.includes(name + ' · 第' + n + '题')) throw new Error(name + ' #' + n);
+              if (index === 0 && n === 10) {
+                if (!card.textContent.includes('通用寄存器')) throw new Error('Missing homework option');
+                card.querySelector('[data-choose-opt=C]').click();
+                if (!document.querySelector('[data-choose-opt=C].is-correct')) throw new Error('Invalid grade');
+              }
+              if (index === 1 && n === 3 && card.querySelectorAll('.option-btn .katex').length !== 4) {
+                throw new Error('Missing formula options');
+              }
+              if (n < size) document.querySelector('#nextQBtn').click();
+            }
+          }
+          return offset === ids.length && !qaErrors.length;
+        })()""", 'all five homework filters preserve numbering, source, choices and formula options')
+        await click('[data-prac-type=计算题]')
+        await check("!!document.querySelector('#subjectiveScratch')", 'homework type filter uses original categories')
+        await click('[data-prac-mode=chapter]')
+        await select('#pracChapterSel', 'ch08')
+        await click('#openSheetBtn')
+        await click('[data-sheet-idx="6"]')
+        await check("activeQuestionCard.dataset.questionId==='q-ch08-007' && !!document.querySelector('[data-choose-opt=C].is-correct') && !document.querySelector('#pracAssignmentSel')", 'chapter and homework share the same answer and reset incompatible filters')
+        await click('#openSearchBtn')
+        await evaluate("globalSearchInput.value='第一次作业第10题';globalSearchInput.dispatchEvent(new Event('input'))")
+        await check("document.querySelectorAll('[data-hit-q]').length===1", 'homework search does not duplicate lecture hits')
+        await click('[data-hit-q="q-ch08-007"]')
+        await check("pracAssignmentSel.value==='第一次作业' && activeQuestionCard.textContent.includes('通用寄存器') && document.querySelector('.question-card__counter').textContent==='10 / 25'", 'search opens the original assignment number and wording')
         # Seed a nearly completed session in this disposable browser profile.
         await evaluate("(()=>{const s=JSON.parse(localStorage.co_review_state_v1);CO_REVIEW_DATA.questions.questions.slice(1).forEach(q=>s.answers[q.id]={grade:'ok'});delete s.answers[CO_REVIEW_DATA.questions.questions[0].id];localStorage.co_review_state_v1=JSON.stringify(s);})()")
         await command('Page.reload')
@@ -222,6 +263,9 @@ async def verify(url):
         await click('#nextQBtn')
         await check("document.querySelector('.empty-state__title').textContent.includes('没有匹配题目')", 'finish leaves completed filtered session')
         await check('qaErrors.length===0', 'no JavaScript errors')
+        await command('Page.navigate', url=site.as_uri() + '?set=homework')
+        await asyncio.sleep(1)
+        await check("pracSetSel.value==='homework' && pracAssignmentSel.options.length===6 && !qaErrors.length", 'direct homework link opens all five assignments')
         print('Screenshot:', Path(tempfile.gettempdir()) / 'co-review-mobile-after.png')
 
 

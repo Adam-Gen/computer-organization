@@ -46,6 +46,17 @@
     QS_BY_KP.get(q.keyPointIds[0]).push(q);
   });
 
+  // Keep stable objects for navigation and share progress by canonical ID.
+  const HOMEWORK_TYPES = ['全部', '单选题', '简答题', '论述题', '计算题'];
+  const assignments = new Map();
+  const homeworkIds = REVIEW_SETS.find((set) => set.id === 'homework')?.questionIds || [];
+  const homeworkQuestions = homeworkIds.map((id) => {
+    const q = Q_BY_ID.get(id);
+    const h = q.homework;
+    assignments.set(h.name, (assignments.get(h.name) || 0) + 1);
+    return { ...q, type: h.type, stem: h.stem ?? q.stem, options: h.options ?? q.options, answer: h.answer ?? q.answer };
+  });
+
   // Persistent State
   function loadState() {
     const fallback = {
@@ -83,6 +94,7 @@
     practiceSet: REVIEW_SETS[0] ? REVIEW_SETS[0].id : 'classic-examples',
     practiceKpId: '',
     practiceType: '全部',
+    practiceAssignment: 'all',
     practiceDiff: 'all',
     practiceStatus: 'all', // 'all' | 'unanswered' | 'wrong' | 'bookmarked'
     practiceIndex: 0,
@@ -287,6 +299,7 @@
     if (opts.chapterId !== undefined) ui.practiceChapter = opts.chapterId;
     if (opts.setId !== undefined) ui.practiceSet = opts.setId;
     ui.practiceKpId = opts.kpId || '';
+    ui.practiceAssignment = opts.assignment ?? 'all';
     ui.practiceType = opts.type ?? '全部';
     ui.practiceStatus = opts.status ?? 'all';
     ui.practiceDiff = opts.diff ?? 'all';
@@ -390,7 +403,7 @@
               <button type="button" class="btn btn--surface" id="heroSprintBtn">${m.wrong ? `复习 ${m.wrong} 道错题` : '练典型例题'}</button>
               <button type="button" class="btn btn--tinted" id="heroExamBtn">查看考前重点</button>
             </div>
-            <p class="hero-resources">${DATA.stats.totalChapters} 章 · ${DATA.stats.totalKeyPoints} 个考点 · ${DATA.stats.totalQuestions} 道题 · ${DATA.stats.totalImages} 张课件原图 · 支持离线</p>
+            <p class="hero-resources">${DATA.stats.totalChapters} 章 · ${DATA.stats.totalKeyPoints} 个考点 · ${DATA.stats.totalQuestions} 道题 · ${DATA.stats.totalImages} 张课件及习题配图 · 支持离线</p>
           </div>
           <aside class="hero-plate" aria-label="课程数据">
             <div class="hero-plate__head">
@@ -401,7 +414,7 @@
               <div><dt>章节</dt><dd>${DATA.stats.totalChapters}</dd></div>
               <div><dt>核心考点</dt><dd>${DATA.stats.totalKeyPoints}</dd></div>
               <div><dt>精解题目</dt><dd>${DATA.stats.totalQuestions}</dd></div>
-              <div><dt>课件原图</dt><dd>${DATA.stats.totalImages}</dd></div>
+              <div><dt>课程配图</dt><dd>${DATA.stats.totalImages}</dd></div>
               <div><dt>已演练</dt><dd>${m.answered}</dd></div>
             </dl>
             <div class="hero-plate__foot">
@@ -465,7 +478,7 @@
           <div class="section-head">
             <div>
               <div class="section-eyebrow">Curated Sprints</div>
-              <h2 class="section-title">四大考前专练集</h2>
+              <h2 class="section-title">考前专练与课程作业</h2>
               <p class="section-sub">按题源与压轴题型精准切分，支持立即判分、原图对照与关联考点一键抽屉速查。</p>
             </div>
           </div>
@@ -815,9 +828,15 @@
   // ========================================================================
   // VIEW 3: PRACTICE ARENA (4 Curated Sets + Directional Slide)
   // ========================================================================
+  function inHomework() {
+    return ui.practiceMode === 'set' && ui.practiceSet === 'homework';
+  }
+
   function getFilteredQuestions() {
     let base = QUESTIONS;
-    if (ui.practiceMode === 'set') {
+    if (inHomework()) {
+      base = homeworkQuestions.filter((q) => ui.practiceAssignment === 'all' || q.homework.name === ui.practiceAssignment);
+    } else if (ui.practiceMode === 'set') {
       const setObj = REVIEW_SETS.find((s) => s.id === ui.practiceSet);
       base = setObj ? setObj.questionIds.map((id) => Q_BY_ID.get(id)).filter(Boolean) : [];
     } else if (ui.practiceMode === 'kp' && ui.practiceKpId) {
@@ -874,6 +893,16 @@
           `).join('')}
         </select>
       `;
+      if (inHomework()) {
+        scopeSelectorHtml += `
+          <select class="filter-select" id="pracAssignmentSel" aria-label="选择作业">
+            <option value="all">全部作业 (${homeworkQuestions.length} 题)</option>
+            ${[...assignments].map(([name, count]) => `
+              <option value="${MD.escapeHtml(name)}" ${ui.practiceAssignment === name ? 'selected' : ''}>${MD.escapeHtml(name)} (${count} 题)</option>
+            `).join('')}
+          </select>
+        `;
+      }
     } else if (activeKp) {
       scopeSelectorHtml = `
         <span class="pill pill--blue">本节练习 · ${MD.escapeHtml(activeKp.title)}</span>
@@ -961,7 +990,8 @@
       const analysisHtml = revealed ? `
         <div class="analysis-panel">
           ${isObjective(q) ? `<div class="analysis-panel__label" role="status">${rec.choice === q.answer ? '回答正确' : '回答有误'} · 你的答案：${MD.escapeHtml(rec.choice ?? '')}</div>` : ''}
-          <div class="analysis-panel__label">标准答案</div>
+          <div class="analysis-panel__label">${q.homework ? '参考答案' : '标准答案'}</div>
+          ${q.homework?.note ? `<p class="section-sub">${MD.escapeHtml(q.homework.note)}</p>` : ''}
           <div class="analysis-panel__answer">${MD.renderMarkdown(q.answer)}</div>
           <div class="analysis-panel__label">分步精解</div>
           <div>${MD.renderMarkdown(q.analysis)}</div>
@@ -988,7 +1018,7 @@
             </div>
 
             <div class="question-card__source">
-              <span>题源：${MD.escapeHtml(q.source)}</span>
+              <span>题源：${MD.escapeHtml(q.source)}${inHomework() ? ' · ' + q.homework.score + ' 分' : ''}</span>
               ${(q.tags || []).map((t) => `<span class="pill">${MD.escapeHtml(t)}</span>`).join('')}
             </div>
 
@@ -1015,7 +1045,7 @@
             <div class="chip-bar">
               ${exitButton}
               <button type="button" class="chip ${ui.practiceMode === 'chapter' ? 'is-active' : ''}" data-prac-mode="chapter">按章节刷题</button>
-              <button type="button" class="chip ${ui.practiceMode === 'set' ? 'is-active' : ''}" data-prac-mode="set">四大精选专练</button>
+              <button type="button" class="chip ${ui.practiceMode === 'set' ? 'is-active' : ''}" data-prac-mode="set">精选专练与作业</button>
               ${activeKp ? `<button type="button" class="chip ${ui.practiceMode === 'kp' ? 'is-active' : ''}" data-prac-mode="kp">考点专项</button>` : ''}
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1036,7 +1066,7 @@
           </div>
           <div class="practice-controls__row">
             <div class="chip-bar">
-              ${Q_TYPES.map((t) => `<button type="button" class="chip ${ui.practiceType === t ? 'is-active' : ''}" data-prac-type="${t}">${t}</button>`).join('')}
+              ${(inHomework() ? HOMEWORK_TYPES : Q_TYPES).map((t) => `<button type="button" class="chip ${ui.practiceType === t ? 'is-active' : ''}" data-prac-type="${t}">${t}</button>`).join('')}
             </div>
             <span style="font-size:13px;color:var(--ink-muted);">共匹配 <strong>${matchingCount}</strong> 题${ui.retainedQuestion ? ' · 已保留当前题供回顾' : ''}${ui.practiceMode === 'set' && activeSet ? ' · ' + MD.escapeHtml(activeSet.source) : ''}</span>
           </div>
@@ -1071,9 +1101,7 @@
     appRoot.querySelectorAll('[data-prac-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         ui.practiceMode = btn.getAttribute('data-prac-mode');
-        ui.practiceIndex = 0;
-        ui.practiceDir = '';
-        renderPracticeView();
+        resetPracticeScope();
       });
     });
 
@@ -1081,7 +1109,23 @@
     if (chSel) chSel.addEventListener('change', () => { ui.practiceChapter = chSel.value; ui.practiceIndex = 0; ui.practiceDir = ''; renderPracticeView(); });
 
     const setSel = document.getElementById('pracSetSel');
-    if (setSel) setSel.addEventListener('change', () => { ui.practiceSet = setSel.value; ui.practiceIndex = 0; ui.practiceDir = ''; renderPracticeView(); });
+    if (setSel) setSel.addEventListener('change', () => {
+      ui.practiceSet = setSel.value;
+      ui.practiceAssignment = 'all';
+      resetPracticeScope();
+    });
+    const assignmentSel = document.getElementById('pracAssignmentSel');
+    if (assignmentSel) assignmentSel.addEventListener('change', () => {
+      ui.practiceAssignment = assignmentSel.value;
+      resetPracticeScope();
+    });
+
+    function resetPracticeScope() {
+      ui.practiceType = '全部';
+      ui.practiceIndex = 0;
+      ui.practiceDir = '';
+      renderPracticeView();
+    }
 
     const clearKp = document.getElementById('clearKpScopeBtn');
     if (clearKp) clearKp.addEventListener('click', () => { ui.practiceMode = 'chapter'; ui.practiceKpId = ''; ui.practiceChapter = 'all'; ui.practiceIndex = 0; renderPracticeView(); });
@@ -1471,10 +1515,19 @@
       if (hay.includes(q)) kpHits.push(kp);
     });
 
-    const qHits = QUESTIONS.filter((item) => {
-      const hay = `${item.stem} ${item.chapterTitle} ${item.source} ${(item.tags || []).join(' ')}`.toLowerCase();
-      return hay.includes(q);
+    // Search the original assignment wording without listing the same ID twice.
+    const compactQuery = q.replace(/[\s·]+/g, '');
+    const homeworkHits = homeworkQuestions.filter((item) => {
+      const h = item.homework;
+      const label = `${h.name}第${h.number}题`;
+      return (compactQuery && label.includes(compactQuery)) ||
+        (h.stem && h.stem.toLowerCase().includes(q) && !Q_BY_ID.get(item.id).stem.toLowerCase().includes(q));
     });
+    const homeworkMatches = new Set(homeworkHits.map((item) => item.id));
+    const qHits = homeworkHits.concat(QUESTIONS.filter((item) => {
+      const hay = `${item.stem} ${item.chapterTitle} ${item.source} ${(item.tags || []).join(' ')}`.toLowerCase();
+      return !homeworkMatches.has(item.id) && hay.includes(q);
+    }));
 
     kpHits.slice(0, 10).forEach((kp) => {
       hits.push(`
@@ -1508,7 +1561,12 @@
     globalSearchResults.querySelectorAll('[data-hit-q]').forEach((b) => {
       b.addEventListener('click', () => {
         closeSearch();
-        openPractice({ mode: 'chapter', chapterId: b.getAttribute('data-hit-qch'), type: '全部', status: 'all', questionId: b.getAttribute('data-hit-q') });
+        const questionId = b.getAttribute('data-hit-q');
+        if (homeworkMatches.has(questionId)) {
+          openPractice({ mode: 'set', setId: 'homework', assignment: Q_BY_ID.get(questionId).homework.name, questionId });
+        } else {
+          openPractice({ chapterId: b.getAttribute('data-hit-qch'), questionId });
+        }
       });
     });
   }
@@ -1752,6 +1810,10 @@
     document.getElementById('openSearchBtn').title = '搜索 (⌘K)';
   }
   applyTheme(store.theme);
-  renderCurrentView();
+  if (new URLSearchParams(location.search).get('set') === 'homework') {
+    openPractice({ mode: 'set', setId: 'homework' });
+  } else {
+    renderCurrentView();
+  }
   requestAnimationFrame(updateNavPill);
 })(window);
