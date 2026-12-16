@@ -16,7 +16,7 @@
 
   const STORAGE_KEY = 'co_review_state_v1';
   const MODULES = ['全部', '系统概论', '总线与存储I/O', '运算与指令', 'CPU与控制单元'];
-  const Q_TYPES = ['全部', '单选题', '判断题', '填空题', '简答题', '计算与设计题'];
+  const Q_TYPES = ['全部', '单选题', '简答题', '计算与设计题'];
 
   const CHAPTERS = DATA.knowledge.chapters || [];
   const QUESTIONS = DATA.questions.questions || [];
@@ -134,7 +134,7 @@
   }
 
   function isObjective(q) {
-    return q.type === '单选题' || q.type === '多选题' || q.type === '判断题';
+    return q.type === '单选题' || q.type === '多选题';
   }
 
   function weightClass(w) {
@@ -568,19 +568,19 @@
   }
 
   // ========================================================================
-  // VIEW 2: KNOWLEDGE STUDIO (4 Modules -> 10 Chapters -> 76 Key Points)
+  // VIEW 2: KNOWLEDGE STUDIO (4 Modules -> 10 Chapters -> 73 Key Points)
   // ========================================================================
   function renderKpInnerHtml(kp, inDrawer = false) {
     const labLink = {
       'ch01-kp04': ['cpuCycleLab', '打开 CPU 指令周期动画', 'fetch'],
       'ch03-kp04': ['busArbLab', '打开总线判优动态演示', ''],
-      'ch04-kp09': ['cacheLab', '打开 Cache 映射与替换动画', ''],
+      'ch04-kp08': ['cacheLab', '打开 Cache 映射与替换动画', ''],
       'ch05-kp03': ['ioDmaLab', '打开程序查询流程动画', 'polling'],
       'ch05-kp04': ['ioDmaLab', '打开程序中断响应动画', 'interrupt'],
       'ch05-kp07': ['ioDmaLab', '打开 DMA 传送流程动画', 'dma'],
       'ch05-kp08': ['ioDmaLab', '打开三种 I/O 方式对比动画', 'dma'],
       'ch06-kp03': ['ieeeLab', '打开 IEEE 754 编码实验', ''],
-      'ch06-kp07': ['boothLab', '打开 Booth 补码乘法动画', ''],
+      'ch06-kp06': ['boothLab', '打开 Booth 补码乘法动画', ''],
       'ch08-kp02': ['cpuCycleLab', '打开指令周期信息流动画', 'indirect'],
       'ch08-kp03': ['pipelineLab', '打开指令流水线时空图动画', 'ideal'],
       'ch08-kp04': ['pipelineLab', '打开流水线三大相关动画', 'hazard'],

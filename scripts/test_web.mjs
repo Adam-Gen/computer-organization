@@ -37,8 +37,9 @@ const data = sandbox.CO_REVIEW_DATA;
 const md = sandbox.COMarkdown;
 assert(data && data.knowledge && data.questions && data.reviewSets, 'CO_REVIEW_DATA incomplete');
 assert.equal(data.knowledge.chapters.length, 10, 'Expected 10 chapters');
-assert.equal(data.stats.totalKeyPoints, 76, 'Expected 76 keyPoints');
-assert.equal(data.questions.questions.length, 379, 'Expected 379 questions');
+assert.equal(data.stats.totalKeyPoints, 73, 'Expected 73 keyPoints');
+assert.equal(data.questions.questions.length, 326, 'Expected 326 questions');
+assert(data.questions.questions.every(q => !['判断题', '填空题'].includes(q.type)), 'Non-exam question types should be removed');
 const byId = new Map();
 const stems = new Map();
 const owners = new Map();
@@ -69,9 +70,9 @@ assert.equal(covered.size, owners.size, 'Practice missing for one or more subsec
 for (const [id, kp] of Object.entries({
   'q-ch01-005': 'ch01-kp06', // CPU speedup
   'q-ch03-002': 'ch03-kp04', // arbitration
-  'q-ch04-010': 'ch04-kp09', // address mapping
+  'q-ch04-010': 'ch04-kp08', // address mapping
   'q-ch05-021': 'ch05-kp02', // I/O interface
-  'q-ch06-047': 'ch06-kp09', // signed division
+  'q-ch06-047': 'ch06-kp08', // signed division
 })) assert.equal(byId.get(id)?.keyPointIds[0], kp, 'Wrong practice subsection for ' + id);
 
 const questions = [...byId.values()];
@@ -134,7 +135,7 @@ for (const [id, count] of [['classic-examples', 14], ['final-review', 28]]) {
 }
 sets.get('classic-examples').forEach((id, i) => assert(byId.get(id).tags.includes('例' + (i + 1)), id));
 for (const [chapter, numbers] of [
-  [4, [1, 2, 3, 4, 5]], [5, [1]], [6, Array.from({length: 28}, (_, i) => i + 1)],
+  [4, [1, 2, 3, 4, 5]], [5, [1]], [6, Array.from({length: 28}, (_, i) => i + 1).filter(n => n !== 16 && n !== 17)],
   [8, [2]], [9, [1, 2, 3]], [10, [1, 2, 4, 5, 6]],
 ]) {
   for (const n of numbers) {

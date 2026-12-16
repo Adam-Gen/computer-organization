@@ -129,7 +129,7 @@ async def verify(url):
         await click('[data-open-lab=cacheLab]')
         await check("!!document.querySelector('#cacheLab #returnFromLabBtn') && !!document.querySelector('#cacheReadout')", 'Cache experiment has return action')
         await click('#returnFromLabBtn')
-        await check("document.activeElement.matches('[data-open-lab=cacheLab]') && !!document.querySelector('#ch04-kp09')", 'experiment returns to chapter and focus')
+        await check("document.activeElement.matches('[data-open-lab=cacheLab]') && !!document.querySelector('#ch04-kp08')", 'experiment returns to chapter and focus')
         await click('[data-view=home]')
         await check("heroStartStudyBtn.textContent==='继续第 4 章'", 'home reflects last chapter')
         await command('Page.reload')
