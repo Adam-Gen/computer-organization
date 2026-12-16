@@ -20,8 +20,8 @@
             <p class="section-sub">拖动参数或一键载入《典型例题解析 · 例3》，动态观察主存地址 Tag、组号/块号与块内地址的位宽演变。</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn--tinted btn--sm" type="button" data-cache-preset="ex3-word">例3 按字寻址</button>
-            <button class="btn btn--tinted btn--sm" type="button" data-cache-preset="ex3-byte">例3 按字节寻址</button>
+            <button class="btn btn--primary btn--sm" type="button" data-cache-preset="ex3-word">例3 按字寻址</button>
+            <button class="btn btn--surface btn--sm" type="button" data-cache-preset="ex3-byte">例3 按字节寻址</button>
             <button class="btn btn--surface btn--sm" type="button" data-cache-preset="modern">4GB / 64KB 经典</button>
           </div>
         </div>
@@ -93,6 +93,7 @@
 
         <div class="lab-readout" id="cacheReadout"></div>
         <div class="callout-box callout-box--formula" style="margin-top:16px;" id="cacheFormulaBox"></div>
+        ${global.COAnim ? global.COAnim.renderCacheSimHtml() : ''}
       </section>
     `;
   }
@@ -141,17 +142,32 @@
   }
 
   function renderLabView() {
+    const anim = global.COAnim;
     return `
       <div class="container lab-shell view-enter">
         <div class="section-head">
           <div>
-            <div class="section-eyebrow">Interactive Hardware Lab</div>
-            <h1 class="section-title">核心计算交互实验室</h1>
-            <p class="section-sub">把第 4 章 Cache 地址映射与第 6 章数制浮点编码做成可实时推演的视觉沙盒，考前验算一步到位。</p>
+            <div class="section-eyebrow">Interactive Principle Lab</div>
+            <h1 class="section-title">复习课动态原理实验室</h1>
+            <p class="section-sub">围绕《复习课》高频计算、简答与应用大题，提供可单步推演、可调参数、可对照例题的硬件原理动画与实时编码实验。</p>
           </div>
         </div>
+        <nav class="lab-jump-bar" aria-label="实验项目快速跳转">
+          <button type="button" class="chip" data-lab-jump="cpuCycleLab">第8-9章 CPU 指令周期</button>
+          <button type="button" class="chip" data-lab-jump="pipelineLab">第8章 指令流水线</button>
+          <button type="button" class="chip" data-lab-jump="cacheLab">第4章 Cache 映射与替换</button>
+          <button type="button" class="chip" data-lab-jump="ioDmaLab">第5章 查询 / 中断 / DMA</button>
+          <button type="button" class="chip" data-lab-jump="boothLab">第6章 Booth 乘法</button>
+          <button type="button" class="chip" data-lab-jump="busArbLab">第3章 总线判优</button>
+          <button type="button" class="chip" data-lab-jump="ieeeLab">第6章 IEEE 754 编码</button>
+        </nav>
         <div class="lab-grid">
+          ${anim ? anim.renderCpuCycleHtml() : ''}
+          ${anim ? anim.renderPipelineHtml() : ''}
           ${renderCacheLabHtml()}
+          ${anim ? anim.renderIoDmaHtml() : ''}
+          ${anim ? anim.renderBoothHtml() : ''}
+          ${anim ? anim.renderBusArbHtml() : ''}
           ${renderIeeeLabHtml()}
         </div>
       </div>
@@ -238,9 +254,15 @@
     }
 
     [mmEl, cEl, bEl, aEl, uEl].forEach((el) => el.addEventListener('change', update));
-    root.querySelectorAll('[data-cache-preset]').forEach((btn) => {
+    const presetBtns = [...root.querySelectorAll('[data-cache-preset]')];
+    presetBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const p = btn.getAttribute('data-cache-preset');
+        presetBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('btn--primary', on);
+          b.classList.toggle('btn--surface', !on);
+        });
         if (p === 'ex3-word') {
           mmEl.value = '18'; cEl.value = '11'; bEl.value = '2'; aEl.value = '4'; uEl.value = '字';
         } else if (p === 'ex3-byte') {
@@ -386,11 +408,43 @@
     updateFixed();
   }
 
+  let activePlayers = [];
+
+  function registerPlayer(player) {
+    if (player && typeof player.destroy === 'function') activePlayers.push(player);
+  }
+
+  function unmount() {
+    activePlayers.forEach((p) => { try { p.destroy(); } catch (_) {} });
+    activePlayers = [];
+  }
+
   global.COLab = {
     renderLabView,
-    mount(root) {
+    unmount,
+    mount(root, presetOpt) {
+      unmount();
+      root.querySelectorAll('[data-lab-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = root.querySelector('#' + btn.dataset.labJump);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.focus({ preventScroll: true });
+          }
+        });
+      });
       mountCacheLab(root);
       mountIeeeLab(root);
+      const anim = global.COAnim;
+      if (anim) {
+        const pFor = (id) => (presetOpt && presetOpt.labId === id ? presetOpt.preset : '');
+        anim.mountCpuCycle(root, registerPlayer, pFor('cpuCycleLab'));
+        anim.mountPipeline(root, registerPlayer, pFor('pipelineLab'));
+        anim.mountCacheSim(root, registerPlayer);
+        anim.mountIoDma(root, registerPlayer, pFor('ioDmaLab'));
+        anim.mountBooth(root, registerPlayer);
+        anim.mountBusArb(root, registerPlayer);
+      }
     }
   };
 })(window);

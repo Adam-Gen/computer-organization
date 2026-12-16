@@ -24,6 +24,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node -c markdown.js
+          node -c animations.js
           node -c lab.js
           node -c app.js
           node -c data/bundle.js

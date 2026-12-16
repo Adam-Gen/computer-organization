@@ -15,6 +15,7 @@ for (const ref of [
   'styles.css',
   'data/bundle.js',
   'markdown.js',
+  'animations.js',
   'lab.js',
   'app.js',
 ]) {
@@ -27,7 +28,7 @@ sandbox.globalThis = sandbox;
 sandbox.window = sandbox;
 vm.createContext(sandbox);
 
-for (const jsFile of ['assets/katex/katex.min.js', 'data/bundle.js', 'markdown.js']) {
+for (const jsFile of ['assets/katex/katex.min.js', 'data/bundle.js', 'markdown.js', 'animations.js']) {
   const code = fs.readFileSync(path.join(ROOT, jsFile), 'utf8');
   vm.runInContext(code, sandbox, { filename: jsFile });
 }
@@ -192,6 +193,81 @@ const dv = new DataView(new ArrayBuffer(4));
 dv.setFloat32(0, -13.625, false);
 assert.equal(dv.getUint32(0, false).toString(16).toUpperCase().padStart(8, '0'), 'C15A0000');
 
+// Verify all 6 interactive animation pure simulation engines
+const eng = sandbox.COAnim?.engines;
+assert(eng, 'COAnim.engines missing');
+
+// 1. CPU instruction cycle engine
+const cpuAddInd = eng.buildCpuCycleSteps({ instr: 'ADD_IND', interruptMode: 'none' });
+assert.equal(cpuAddInd.steps.length, 14, 'ADD @X should have 6 FE + 4 IND + 4 EX = 14 steps');
+assert.equal(cpuAddInd.steps.at(-1).regs.ACC, '+35');
+const cpuWithInt = eng.buildCpuCycleSteps({ instr: 'ADD_IND', interruptMode: 'stack' });
+assert.equal(cpuWithInt.steps.length, 20, 'ADD @X + stack interrupt should have 20 steps');
+assert.equal(cpuWithInt.steps.at(-1).regs.EINT, '0');
+assert.equal(cpuWithInt.steps.at(-1).regs.PC, '800H');
+
+// 2. Pipeline engine (course 6-stage order FI/DI/CO/FO/EI/WO & hazard mitigations)
+const pipe6 = eng.buildPipelineSteps({ scenario: 'ideal', stagesMode: '6' });
+assert.equal(pipe6.stages.map(s => s.id).join(','), 'FI,DI,CO,FO,EI,WO');
+assert.equal(pipe6.totalCycles, 11, '6 stages x 6 instrs = 11 cycles');
+const pipeRawStall = eng.buildPipelineSteps({ scenario: 'data', mitigation: 'stall' });
+const pipeRawSolve = eng.buildPipelineSteps({ scenario: 'data', mitigation: 'solve' });
+assert(pipeRawStall.totalCycles > pipeRawSolve.totalCycles, 'Forwarding must shorten RAW cycles');
+assert.equal(pipeRawSolve.metrics.bubbles, 0, 'Forwarding must eliminate bubbles');
+const pipeCtrlStall = eng.buildPipelineSteps({ scenario: 'control', mitigation: 'stall' });
+const pipeCtrlSolve = eng.buildPipelineSteps({ scenario: 'control', mitigation: 'solve' });
+assert(pipeCtrlStall.metrics.flushes > 0 && pipeCtrlSolve.metrics.flushes === 0);
+
+// 3. Cache replacement engine (textbook LRU vs LFU vs FIFO + edge cases)
+const seq = 'a,b,c,d,b,b,c,c,d,d,a,e';
+const cacheLru = eng.buildCacheSimSteps({ mapping: 'full', policy: 'LRU', sequenceText: seq });
+const cacheLfu = eng.buildCacheSimSteps({ mapping: 'full', policy: 'LFU', sequenceText: seq });
+const cacheFifo = eng.buildCacheSimSteps({ mapping: 'full', policy: 'FIFO', sequenceText: seq });
+assert.equal(cacheLru.steps.at(-1).evicted.label, 'b', 'LRU must evict b');
+assert.equal(cacheLfu.steps.at(-1).evicted.label, 'a', 'LFU must evict a');
+assert.equal(cacheFifo.steps.at(-1).evicted.label, 'a', 'FIFO must evict a');
+const cacheThrash = eng.buildCacheSimSteps({ mapping: 'direct', policy: 'LRU', sequenceText: '0,4,0,4,0,4,0,4' });
+const cache2Way = eng.buildCacheSimSteps({ mapping: '2way', policy: 'LRU', sequenceText: '0,4,0,4,0,4,0,4' });
+assert.equal(cacheThrash.summary.hits, 0);
+assert.equal(cache2Way.summary.hits, 6);
+const cacheEdge = eng.buildCacheSimSteps({ mapping: '2way', policy: 'LRU', sequenceText: ' , A , B ,  , ' + Array(30).fill('9').join(' ') });
+assert.equal(cacheEdge.steps.length, 24, 'Sequence should clamp at 24 tokens without NaN');
+assert(cacheEdge.steps.every(s => Number.isInteger(s.setIdx) && s.setIdx >= 0 && s.setIdx < 2));
+
+// 4. I/O & DMA engine
+assert.equal(eng.buildIoDmaSteps({ mode: 'polling' }).steps.length, 6);
+assert.equal(eng.buildIoDmaSteps({ mode: 'interrupt' }).steps.length, 7);
+const dmaSim = eng.buildIoDmaSteps({ mode: 'dma' });
+assert.equal(dmaSim.steps.length, 12, 'DMA has preprocess + 10 transfer steps + postprocess');
+assert.equal(dmaSim.steps[10].regs.WC, '0');
+
+// 5. Booth two's complement multiplication engine (Example 6.23 & edge inputs)
+const ex623 = eng.buildBoothSteps({ xSign: 1, xMag: '0011', ySign: -1, yMag: '1011' });
+assert.equal(ex623.finalComp, '1.11011111', 'Example 6.23 must equal 1.11011111');
+assert.equal(ex623.verified, true);
+assert.equal(ex623.ledger.length, 5);
+assert.equal(ex623.steps.at(-1).shifted, false, 'Last Booth step must not shift');
+for (const [xs, xm, ys, ym] of [[-1, '1101', 1, '1011'], [-1, '1011', -1, '1101'], [1, '0000', -1, '1010'], [-1, 'abc1', 1, '11']]) {
+  const res = eng.buildBoothSteps({ xSign: xs, xMag: xm, ySign: ys, yMag: ym });
+  assert.equal(res.verified, true, `Booth failed verification for ${xm} x ${ym}`);
+}
+
+// 6. Bus arbitration engine (daisy fault blockage, counter cyclic, independent, empty)
+const busDaisy = eng.buildBusArbSteps({ mode: 'daisy', requests: [false, true, false, true], faultAt1: false });
+assert.equal(busDaisy.winner, 1);
+const busFault = eng.buildBusArbSteps({ mode: 'daisy', requests: [false, false, false, true], faultAt1: true });
+assert.equal(busFault.winner, -1);
+assert.equal(busFault.blockedByFault, true);
+const busFaultD0 = eng.buildBusArbSteps({ mode: 'daisy', requests: [true, false, false, true], faultAt1: true });
+assert.equal(busFaultD0.winner, 0, 'D0 is upstream of fault at D1 so D0 still wins');
+const busCyclic = eng.buildBusArbSteps({ mode: 'counter', requests: [false, true, false, true], counterMode: 'cyclic', lastWinner: 1 });
+assert.equal(busCyclic.winner, 3, 'Cyclic counter after D1 should pick D3');
+const busInd = eng.buildBusArbSteps({ mode: 'independent', requests: [false, true, true, false] });
+assert.equal(busInd.winner, 1);
+assert.equal(busInd.steps.length, 2);
+const busEmpty = eng.buildBusArbSteps({ mode: 'daisy', requests: [false, false, false, false] });
+assert.equal(busEmpty.winner, -1);
+
 console.log(JSON.stringify({
   ok: true,
   chapters: data.knowledge.chapters.length,
@@ -202,4 +278,5 @@ console.log(JSON.stringify({
   homeworkQuestions: homework.length,
   renderedBlocks,
   verifiedImages: imgSet.size,
+  verifiedAnimEngines: 6,
 }, null, 2));

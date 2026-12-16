@@ -211,8 +211,8 @@
     document.documentElement.setAttribute('data-theme', store.theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', store.theme === 'dark' ? '#000000' : '#fbfbfd');
-    document.getElementById('themeIconSun').hidden = store.theme !== 'dark';
-    document.getElementById('themeIconMoon').hidden = store.theme === 'dark';
+    document.getElementById('themeIconSun').toggleAttribute('hidden', store.theme !== 'dark');
+    document.getElementById('themeIconMoon').toggleAttribute('hidden', store.theme === 'dark');
     saveState();
   }
 
@@ -257,15 +257,19 @@
       try {
         const vt = document.startViewTransition(() => fn());
         vt.finished.catch(() => {});
-        return;
+        return vt;
       } catch (_) {}
     }
     fn();
+    return null;
   }
 
   function navigate(view, opts = {}) {
     const viewChanged = ui.view !== view;
-    if (viewChanged && ui.view === 'lab') returnFromLab = null;
+    if (viewChanged && ui.view === 'lab') {
+      LAB.unmount?.();
+      returnFromLab = null;
+    }
     ui.view = view;
     if (opts.chapterId && CHAPTER_BY_ID.has(opts.chapterId)) {
       ui.chapterId = opts.chapterId;
@@ -280,7 +284,7 @@
     });
     updateNavPill();
 
-    runWithTransition(() => {
+    const vt = runWithTransition(() => {
       if (view === 'practice') renderPracticeView(opts.retainQuestion);
       else renderCurrentView();
       if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -292,6 +296,9 @@
         });
       }
     }, { instant: !viewChanged && !opts.transition });
+    if (vt && opts.afterTransition) {
+      vt.finished.finally(opts.afterTransition);
+    }
   }
 
   function openPractice(opts = {}) {
@@ -565,8 +572,22 @@
   // ========================================================================
   function renderKpInnerHtml(kp, inDrawer = false) {
     const labLink = {
-      'ch04-kp09': ['cacheLab', '打开 Cache 地址映射实验'],
-      'ch06-kp03': ['ieeeLab', '打开 IEEE 754 编码实验']
+      'ch01-kp04': ['cpuCycleLab', '打开 CPU 指令周期动画', 'fetch'],
+      'ch03-kp04': ['busArbLab', '打开总线判优动态演示', ''],
+      'ch04-kp09': ['cacheLab', '打开 Cache 映射与替换动画', ''],
+      'ch05-kp03': ['ioDmaLab', '打开程序查询流程动画', 'polling'],
+      'ch05-kp04': ['ioDmaLab', '打开程序中断响应动画', 'interrupt'],
+      'ch05-kp07': ['ioDmaLab', '打开 DMA 传送流程动画', 'dma'],
+      'ch05-kp08': ['ioDmaLab', '打开三种 I/O 方式对比动画', 'dma'],
+      'ch06-kp03': ['ieeeLab', '打开 IEEE 754 编码实验', ''],
+      'ch06-kp07': ['boothLab', '打开 Booth 补码乘法动画', ''],
+      'ch08-kp02': ['cpuCycleLab', '打开指令周期信息流动画', 'indirect'],
+      'ch08-kp03': ['pipelineLab', '打开指令流水线时空图动画', 'ideal'],
+      'ch08-kp04': ['pipelineLab', '打开流水线三大相关动画', 'hazard'],
+      'ch08-kp06': ['ioDmaLab', '打开中断响应四步动画', 'interrupt'],
+      'ch09-kp01': ['cpuCycleLab', '打开取指与间址微操作动画', 'indirect'],
+      'ch09-kp02': ['cpuCycleLab', '打开执行周期微操作动画', 'fetch'],
+      'ch09-kp03': ['cpuCycleLab', '打开中断周期微操作动画', 'interrupt']
     }[kp.id];
     const formulasHtml = (kp.formulas && kp.formulas.length) ? `
       <div class="callout-box callout-box--formula">
@@ -630,7 +651,7 @@
     return `
       ${kp.importance === 3 ? '<p class="memory-note">重点记忆 · 金色标记为原文重点，蓝色为公式，朱红色为易错提醒。</p>' : ''}
       <div class="kp-card__body ${kp.importance === 3 ? 'kp-card__body--priority' : ''}">${MD.renderMarkdown(kp.contentMarkdown)}</div>
-      ${labLink ? `<button type="button" class="btn btn--tinted btn--sm" data-open-lab="${labLink[0]}">${labLink[1]}</button>` : ''}
+      ${labLink ? `<button type="button" class="btn btn--tinted btn--sm" data-open-lab="${labLink[0]}" data-open-lab-kp="${kp.id}"${labLink[2] ? ` data-lab-preset="${labLink[2]}"` : ''}>${labLink[1]}</button>` : ''}
       <div class="kp-blocks">
         ${formulasHtml}
         ${stepsHtml}
@@ -1229,6 +1250,7 @@
   // VIEW 4: INTERACTIVE VISUAL LAB
   // ========================================================================
   let returnFromLab = null;
+  let pendingLabPreset = null;
 
   function bindLabLinks(container, kpId) {
     container.querySelectorAll('[data-open-lab]').forEach((button) => {
@@ -1237,17 +1259,36 @@
         const scrollY = window.scrollY;
         const retainQuestion = ui.retainedQuestion;
         const labId = button.dataset.openLab;
-        const returnFocus = `[data-open-lab="${labId}"]`;
+        const sourceKpId = kpId || button.dataset.openLabKp || '';
+        const preset = button.dataset.labPreset || '';
+        const returnFocus = sourceKpId
+          ? `#${CSS.escape(sourceKpId)} [data-open-lab="${labId}"]`
+          : `[data-open-lab="${labId}"]`;
         const opener = document.activeElement;
         if (kpId) closeKpDrawer();
-        returnFromLab = () => navigate(view, { retainQuestion, afterRender: () => {
-          window.scrollTo(0, scrollY);
-          if (kpId) {
-            appRoot.querySelector(`[data-open-kp-drawer="${CSS.escape(kpId)}"]`)?.focus({ preventScroll: true });
-            openKpDrawer(kpId);
-          }
-          (opener.isConnected ? opener : container.querySelector(returnFocus))?.focus({ preventScroll: true });
-        } });
+        pendingLabPreset = { labId, preset };
+        returnFromLab = () => {
+          const restoreFocus = () => {
+            const target = opener.isConnected
+              ? opener
+              : (container.querySelector(returnFocus) || container.querySelector(`[data-open-lab="${labId}"]`));
+            target?.focus({ preventScroll: true });
+          };
+          navigate(view, {
+            retainQuestion,
+            afterRender: () => {
+              window.scrollTo(0, scrollY);
+              if (kpId) {
+                appRoot.querySelector(`[data-open-kp-drawer="${CSS.escape(kpId)}"]`)?.focus({ preventScroll: true });
+                openKpDrawer(kpId);
+              }
+              restoreFocus();
+            },
+            afterTransition: () => {
+              if (!kpId && document.activeElement === document.body) restoreFocus();
+            }
+          });
+        };
         navigate('lab', { afterRender: () => {
           const experiment = document.getElementById(labId);
           experiment.querySelector('.section-head').append(document.getElementById('returnFromLabBtn'));
@@ -1259,6 +1300,9 @@
   }
 
   function renderLab() {
+    LAB.unmount?.();
+    const presetOpt = pendingLabPreset;
+    pendingLabPreset = null;
     appRoot.innerHTML = LAB.renderLabView();
     if (returnFromLab) {
       const button = document.createElement('button');
@@ -1269,7 +1313,7 @@
       button.addEventListener('click', returnFromLab);
       appRoot.querySelector('.section-head').append(button);
     }
-    LAB.mount(appRoot);
+    LAB.mount(appRoot, presetOpt);
     observeReveals();
   }
 
